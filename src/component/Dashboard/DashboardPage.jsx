@@ -100,6 +100,7 @@ export default function DashboardPage() {
   const [inventorySource, setInventorySource] = useState(null);
   const [loadingInventory, setLoadingInventory] = useState(true);
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState('');
   const [orders, setOrders] = useState([]);
   const [loadingOrders, setLoadingOrders] = useState(true);
   const [ordersError, setOrdersError] = useState('');
@@ -185,6 +186,7 @@ export default function DashboardPage() {
 
   const handleQuantityChange = useCallback((type, index, category, value, colorIndex) => {
     setSaved(false);
+    setSaveError('');
     setProducts((prev) => {
       const next = JSON.parse(JSON.stringify(prev));
       if (type === 'case') {
@@ -211,6 +213,7 @@ export default function DashboardPage() {
 
   const handleSave = useCallback(async () => {
     setLoadingInventory(true);
+    setSaveError('');
     try {
       const payload = buildInventoryPayload(products);
       const res = await fetch(getApiUrl('/api/inventory'), {
@@ -218,14 +221,16 @@ export default function DashboardPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
         setSaved(true);
       } else {
         console.error('Save failed:', data);
+        setSaveError(data?.error || data?.message || `Save failed (HTTP ${res.status})`);
       }
     } catch (err) {
       console.error('Save error:', err);
+      setSaveError(err.message || 'Could not reach the server');
     } finally {
       setLoadingInventory(false);
     }
@@ -262,6 +267,7 @@ export default function DashboardPage() {
             inventorySource={inventorySource}
             loadingInventory={loadingInventory}
             saved={saved}
+            saveError={saveError}
             onRefresh={fetchInventory}
             onSave={handleSave}
             onQuantityChange={handleQuantityChange}

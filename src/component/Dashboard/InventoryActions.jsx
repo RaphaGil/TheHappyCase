@@ -4,10 +4,12 @@ const InventoryActions = ({
   onRefresh, 
   onSave, 
   loadingInventory, 
-  saved 
+  saved,
+  saveError,
 }) => {
   return (
-    <div className="flex justify-between items-center mb-6">
+    <div className="mb-6">
+    <div className="flex justify-between items-center">
       <button
         onClick={onRefresh}
         disabled={loadingInventory}
@@ -29,6 +31,12 @@ const InventoryActions = ({
       >
         {loadingInventory ? 'Loading...' : saved ? '✓ Saved to Supabase' : 'Save Changes to Supabase'}
       </button>
+    </div>
+    {saveError && (
+      <p role="alert" className="mt-3 text-right text-sm text-red-600 font-inter">
+        Not saved: {saveError}
+      </p>
+    )}
     </div>
   );
 };

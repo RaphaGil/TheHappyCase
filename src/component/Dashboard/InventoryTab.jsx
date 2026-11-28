@@ -9,6 +9,7 @@ const InventoryTab = ({
   inventorySource,
   loadingInventory,
   saved,
+  saveError,
   onRefresh,
   onSave,
   onQuantityChange,
@@ -26,6 +27,7 @@ const InventoryTab = ({
         onSave={onSave}
         loadingInventory={loadingInventory}
         saved={saved}
+        saveError={saveError}
       />
 
       <CasesSection 

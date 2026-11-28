@@ -10,6 +10,41 @@
  */
 
 const { createClient } = require("@supabase/supabase-js");
+const { buildAllInventoryItems } = require("./utils/buildInventoryItems.cjs");
+
+const toQty = (value) => {
+  if (value === null || value === undefined || value === "") return null;
+  const n = parseInt(value, 10);
+  return Number.isNaN(n) ? null : n;
+};
+
+/**
+ * Turn the dashboard payload ({ cases, caseColors, pins }, all index-based arrays
+ * that follow products.json order) into inventory_items rows.
+ */
+const buildRowsFromPayload = (Products, payload) => {
+  const { cases = [], caseColors = [], pins = {} } = payload || {};
+  const qtyById = new Map();
+
+  Products.cases.forEach((caseItem, caseIndex) => {
+    (caseItem.colors || []).forEach((color, colorIndex) => {
+      const overall = toQty(cases[caseIndex]);
+      const perColour = toQty(caseColors[caseIndex]?.[colorIndex]);
+      qtyById.set(`case-${caseItem.id}-color-${color.color}`, overall ?? perColour);
+    });
+  });
+
+  ["flags", "colorful", "bronze"].forEach((category) => {
+    (Products.pins[category] || []).forEach((pin, index) => {
+      qtyById.set(`pin-${category}-${pin.id}`, toQty(pins[category]?.[index]));
+    });
+  });
+
+  return buildAllInventoryItems(Products).map((item) => ({
+    ...item,
+    qty_in_stock: qtyById.has(item.item_id) ? qtyById.get(item.item_id) : null,
+  }));
+};
 
 // --------------------
 // Helper: Send JSON response
@@ -20,7 +55,7 @@ const sendResponse = (statusCode, body, headers = {}) => ({
     "Content-Type": "application/json",
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     ...headers,
   },
   body: JSON.stringify(body),
@@ -67,18 +102,56 @@ const loadProductsJson = () => {
 };
 
 // --------------------
+// POST: save quantities from the dashboard
+// --------------------
+const saveInventory = async (event) => {
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !supabaseKey) {
+    return sendResponse(500, { success: false, error: "Supabase credentials missing" });
+  }
+
+  const Products = loadProductsJson();
+  if (!Products?.cases || !Products?.pins) {
+    return sendResponse(500, { success: false, error: "products.json missing or invalid" });
+  }
+
+  let payload;
+  try {
+    payload = JSON.parse(event.body || "{}");
+  } catch {
+    return sendResponse(400, { success: false, error: "Invalid JSON body" });
+  }
+
+  try {
+    const rows = buildRowsFromPayload(Products, payload);
+    const supabase = createClient(supabaseUrl, supabaseKey);
+    const { error } = await supabase
+      .from("inventory_items")
+      .upsert(rows, { onConflict: "item_id", ignoreDuplicates: false });
+    if (error) throw error;
+
+    return sendResponse(200, { success: true, updated: rows.length });
+  } catch (err) {
+    console.error("[API INVENTORY] Save failed:", err);
+    return sendResponse(500, { success: false, error: err.message || "Failed to save inventory" });
+  }
+};
+
+// --------------------
 // Main handler
 // --------------------
 exports.handler = async (event) => {
   // CORS preflight
   if (event.httpMethod === "OPTIONS") return sendResponse(200, {});
 
-  // Only GET allowed
+  if (event.httpMethod === "POST") return saveInventory(event);
+
   if (event.httpMethod !== "GET") {
     return sendResponse(405, {
       success: false,
       error: "Method not allowed",
-      message: "Only GET requests are allowed",
+      message: "Only GET and POST requests are allowed",
     });
   }
 
