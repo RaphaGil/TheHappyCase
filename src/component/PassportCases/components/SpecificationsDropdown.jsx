@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 // Inline SVG chevron - avoids FontAwesome flash (big black tick) on page load
 const ChevronIcon = ({ isOpen }) => (
@@ -13,12 +13,66 @@ const ChevronIcon = ({ isOpen }) => (
   </svg>
 );
 
-const SpecificationsDropdown = ({ 
-  specifications, 
-  isOpen, 
-  onToggle 
+const SpecificationsDropdown = ({
+  specifications,
+  isOpen,
+  onToggle,
+  variant = 'dropdown', // 'card' = rounded "Details" card that opens and closes on its own
 }) => {
+  const [cardOpen, setCardOpen] = useState(false);
+
   if (!specifications) return null;
+
+  // Capacity and RFID protection are already shown in the highlights box above,
+  // so they are left out here (and "RFID Protection" is dropped from Features).
+  const hasRfid = specifications.rfid?.toLowerCase() === 'yes';
+  const features = (specifications.features || '')
+    .split(',')
+    .map((f) => f.trim())
+    .filter((f) => f && !(hasRfid && /rfid/i.test(f)))
+    .join(', ');
+  const rows = [
+    ['Dimensions', specifications.dimensions],
+    ['Weight', specifications.weight],
+    // Genuine leather is promoted to the highlights box, so only list other materials here
+    ['Material', /genuine leather/i.test(specifications.material || '') ? null : specifications.material],
+    ['Closure', specifications.closure],
+    ['Card slots', specifications.cardSlots],
+    ['Interior', specifications.interior?.trim()],
+    ['RFID protection', hasRfid ? null : specifications.rfid],
+    ['Features', features],
+    ['Care', specifications.care],
+  ].filter(([, value]) => value);
+
+  if (variant === 'card') {
+    return (
+      <section className="rounded-3xl bg-[#fffbd6]">
+        <button
+          type="button"
+          onClick={() => setCardOpen((o) => !o)}
+          aria-expanded={cardOpen}
+          aria-controls="case-details-list"
+          className="flex w-full items-center justify-between rounded-3xl px-5 py-3 text-left sm:px-6"
+        >
+          <h2 id="case-details-title" className="text-lg text-[#30279f]">Details</h2>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white">
+            <ChevronIcon isOpen={cardOpen} />
+          </span>
+        </button>
+        {cardOpen && (
+          <dl id="case-details-list" className="flex flex-col px-5 pb-4 sm:px-6">
+            {rows.map(([label, value]) => (
+              <div key={label} className="flex items-start justify-between gap-6 border-t border-[#30279f]/10 py-2">
+                <dt className="text-xs text-gray-600 font-inter">{label}</dt>
+                <dd className="text-right text-xs font-medium text-gray-900 font-inter">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </section>
+    );
+  }
+
 
   return (
     <div className="border-y border-[#30279f]/10">
@@ -31,74 +85,14 @@ const SpecificationsDropdown = ({
         <ChevronIcon isOpen={isOpen} />
       </button>
       {isOpen && (
-        <div className="flex flex-col pb-4">
-          {specifications.passportCapacity && (
-            <div className="flex justify-between items-center py-2 border-b border-[#30279f]/5">
-              <span className="text-sm text-gray-500 font-inter">Capacity</span>
-              <span className="text-sm text-gray-900 font-inter">{specifications.passportCapacity}</span>
+        <dl className="flex flex-col pb-4">
+          {rows.map(([label, value]) => (
+            <div key={label} className="flex items-start justify-between gap-6 border-b border-[#30279f]/5 py-2">
+              <dt className="text-sm text-gray-500 font-inter">{label}</dt>
+              <dd className="text-right text-sm text-gray-900 font-inter">{value}</dd>
             </div>
-          )}
-          {specifications.dimensions && (
-            <div className="flex justify-between items-center py-2 border-b border-[#30279f]/5">
-              <span className="text-sm text-gray-500 font-inter">Dimensions</span>
-              <span className="text-sm text-gray-900 font-inter">{specifications.dimensions}</span>
-            </div>
-          )}
-          {specifications.weight && (
-            <div className="flex justify-between items-center py-2 border-b border-[#30279f]/5">
-              <span className="text-sm text-gray-500 font-inter">Weight</span>
-              <span className="text-sm text-gray-900 font-inter">{specifications.weight}</span>
-            </div>
-          )}
-          {specifications.material && (
-            <div className="flex justify-between items-center py-2 border-b border-[#30279f]/5">
-              <span className="text-sm text-gray-500 font-inter">Material</span>
-              <span className="text-sm text-gray-900 font-inter">{specifications.material}</span>
-            </div>
-          )}
-          {specifications.closure && (
-            <div className="flex justify-between items-center py-2 border-b border-[#30279f]/5">
-              <span className="text-sm text-gray-500 font-inter">Closure</span>
-              <span className="text-sm text-gray-900 font-inter">{specifications.closure}</span>
-            </div>
-          )}
-          {specifications.cardSlots && (
-            <div className="flex justify-between items-center py-2 border-b border-[#30279f]/5">
-              <span className="text-sm text-gray-500 font-inter">Card Slots</span>
-              <span className="text-sm text-gray-900 font-inter">{specifications.cardSlots}</span>
-            </div>
-          )}
-          {specifications.interior && (
-            <div className="flex justify-between items-start py-2 border-b border-[#30279f]/5">
-              <span className="text-sm text-gray-500 font-inter">Interior</span>
-              <span className="text-sm text-gray-900 text-right font-inter">{specifications.interior}</span>
-            </div>
-          )}
-          {specifications.rfid && (
-            <div className="flex justify-between items-center py-2 border-b border-[#30279f]/5">
-              <span className="text-sm text-gray-500 font-inter">RFID Protection</span>
-              <span className="text-sm text-gray-900 font-inter">{specifications.rfid}</span>
-            </div>
-          )}
-          {specifications.features && (
-            <div className="flex justify-between items-start py-2 border-b border-[#30279f]/5">
-              <span className="text-sm text-gray-500 font-inter">Features</span>
-              <span className="text-sm text-gray-900 text-right font-inter">{specifications.features}</span>
-            </div>
-          )}
-          {specifications.care && (
-            <div className="flex justify-between items-start py-2 border-b border-[#30279f]/5">
-              <span className="text-sm text-gray-500 font-inter">Care Instructions</span>
-              <span className="text-sm text-gray-900 text-right font-inter">{specifications.care}</span>
-            </div>
-          )}
-          {specifications.warranty && (
-            <div className="flex justify-between items-center py-2">
-              <span className="text-sm text-gray-500 font-inter">Warranty</span>
-              <span className="text-sm text-gray-900 font-inter">{specifications.warranty}</span>
-            </div>
-          )}
-        </div>
+          ))}
+        </dl>
       )}
     </div>
   );

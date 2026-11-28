@@ -1,8 +1,8 @@
 import React from 'react';
 
-const AddToCartButton = ({ product, onAdd, className, disabled = false }) => {
+const AddToCartButton = ({ product, onAdd, className, disabled = false, label = 'Add to Cart' }) => {
   const baseClasses =
-    'btn-happy btn-sunny w-full py-3 text-sm font-inter';
+    'btn-happy btn-sunny w-full px-4 py-3 text-sm font-inter';
 
   return (
     <button
@@ -10,7 +10,7 @@ const AddToCartButton = ({ product, onAdd, className, disabled = false }) => {
       onClick={() => !disabled && onAdd(product)}
       disabled={disabled}
     >
-      Add to Cart
+      {label}
     </button>
   );
 };

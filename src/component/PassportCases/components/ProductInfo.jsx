@@ -18,17 +18,19 @@ const PassportsIcon = () => (
     <circle cx="13.5" cy="9.5" r="2" />
   </svg>
 );
-const TagIcon = () => (
-  <svg className="w-5 h-5 text-[#30279f] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+
+const LeatherIcon = () => (
+  <svg className="w-5 h-5 text-[#30279f] flex-shrink-0" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
+    <path d="M12 3c-3 2.5-7 3-7 3v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6s-4-.5-7-3z" />
+    <path d="M9 12c1 1 2 1.5 3 1.5s2-.5 3-1.5" />
   </svg>
 );
 
-const ProductInfo = ({ specifications }) => {
+const ProductInfo = ({ specifications, plain = false }) => {
   if (!specifications) return null;
 
   return (
-    <ul className="space-y-3 rounded-2xl bg-[#eef0ff] p-5 text-sm text-gray-800 font-inter">
+    <ul className={`space-y-3 text-sm text-gray-800 font-inter ${plain ? '' : 'rounded-2xl bg-[#eef0ff] p-5'}`}>
       {specifications.passportCapacity && (
         <li className="flex items-center gap-3">
           <PassportsIcon />
@@ -41,15 +43,15 @@ const ProductInfo = ({ specifications }) => {
           <span><span className="font-semibold">RFID protection</span> keeps your details safe</span>
         </li>
       )}
-      {specifications.material && (
+      {/genuine leather/i.test(specifications.material || '') && (
         <li className="flex items-center gap-3">
-          <TagIcon />
-          <span><span className="font-semibold">Material:</span> {specifications.material}</span>
+          <LeatherIcon />
+          <span><span className="font-semibold">Genuine leather</span>, soft and made to last</span>
         </li>
       )}
       <li className="flex items-center gap-3">
         <TruckIcon />
-        <span><span className="font-semibold">UK delivery</span> in 2–4 days</span>
+        <span><span className="font-semibold">UK delivery £3</span>, arrives in 2–4 days</span>
       </li>
     </ul>
   );

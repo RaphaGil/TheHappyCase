@@ -27,7 +27,28 @@ const PriceAndCTA = ({
         </div>
       )}
       
-      {/* Quantity Controls and Add to Cart */}
+      {/* Main action: personalise in the designer */}
+      <div>
+        <button
+          onClick={() => {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            router.push(`/custom-passport?case=${selectedCaseType}&color=${selectedColor}`);
+          }}
+          disabled={isSelectedColorSoldOut()}
+          className="btn-happy w-full py-3.5 text-[15px] font-inter"
+        >
+          Personalise with charms &amp; name
+          <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
+            <path d="M11 2.5l1.9 4.9 4.9 1.9-4.9 1.9L11 16.1l-1.9-4.9L4.2 9.3l4.9-1.9z" />
+            <path d="M18.5 14l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" />
+          </svg>
+        </button>
+        <p className="mt-2 text-center text-xs text-gray-500 font-inter">
+          Pick your charms and add a name in our designer, or add the plain case below.
+        </p>
+      </div>
+
+      {/* Secondary action: plain case straight to the basket */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-3">
           {/* Quantity Controls */}
@@ -57,7 +78,7 @@ const PriceAndCTA = ({
           </div>
 
           {/* Add to Cart Button */}
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <AddToCartBtn
               product={{
                 name: selectedCase?.name || 'Passport Case',
@@ -74,6 +95,7 @@ const PriceAndCTA = ({
               }}
               disabled={isSelectedColorSoldOut()}
               onAdd={onAddToCart}
+              label={`Add to Cart · £${((selectedCase?.basePrice || 0) * (quantity || 1)).toFixed(2)}`}
               className=""
             />
           </div>
@@ -87,15 +109,6 @@ const PriceAndCTA = ({
         )}
       </div>
 
-      <button
-        onClick={() => {
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          router.push(`/custom-passport?case=${selectedCaseType}&color=${selectedColor}`);
-        }}
-        className="btn-happy w-full py-3 text-sm font-inter"
-      >
-        Personalise
-      </button>
     </div>
   );
 };
