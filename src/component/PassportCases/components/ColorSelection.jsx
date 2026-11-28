@@ -8,19 +8,17 @@ const ColorSelection = ({
   getColorName 
 }) => {
   return (
-    <div>
-      <h3 className="mb-4 text-sm text-gray-600 font-inter">
-        Colour:{' '}
-        <span className="font-semibold text-gray-900">
-          {getColorName(colors.find((c) => c.color === selectedColor)?.image) || ''}
-        </span>
-      </h3>
-      <div className="grid grid-cols-6 sm:grid-cols-7 md:grid-cols-6 lg:grid-cols-8 gap-x-2 gap-y-3">
+    <div role="group" aria-label="Colour">
+      {/* Phones: swatches sit close together and wrap, centred. Tablet/desktop: balanced grid rows. */}
+      <div
+        className="flex flex-wrap justify-center gap-x-1 gap-y-3 md:grid md:justify-normal md:gap-x-2"
+        style={{ gridTemplateColumns: `repeat(${colors.length <= 6 ? colors.length : Math.ceil(colors.length / 2)}, minmax(0, 1fr))` }}
+      >
         {colors.map((colorOption, index) => {
           const colorSoldOut = isColorSoldOut(colorOption.color);
           const colorName = getColorName(colorOption.image);
           return (
-            <div key={index} className="flex flex-col items-center sm:gap-1">
+            <div key={index} className="flex w-16 flex-col items-center sm:gap-1 md:w-auto">
               <button
                 onClick={() => {
                   if (!colorSoldOut) {

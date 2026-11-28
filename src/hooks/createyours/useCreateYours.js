@@ -12,6 +12,7 @@ import { getCaseImages } from '../../utils/createyours/caseImages';
 import { normalizeImagePath } from '../../utils/imagePath';
 import { useInventoryCheck } from './useInventoryCheck';
 import { checkPinInventory, scrollToElement } from '../../utils/createyours/pinSelection';
+import { getCharmInventoryState } from '../../utils/charmInventory';
 import { 
   validateCaseInventory, 
   validateCharmInventory, 
@@ -57,6 +58,8 @@ export const useCreateYours = () => {
   const [showTermsError, setShowTermsError] = useState(false);
   const [showAddTextModal, setShowAddTextModal] = useState(false);
   const [isCaseImageLoading, setIsCaseImageLoading] = useState(false);
+  // Pop-up shown when a shopper clicks a charm that has run out
+  const [charmAlert, setCharmAlert] = useState('');
   const caseDropdownRef = useRef(null);
   const preloadedCaseImagesRef = useRef(new Set());
   const hasCompletedInitialCaseLoadRef = useRef(false);
@@ -196,22 +199,15 @@ export const useCreateYours = () => {
       selectedCategory
     );
     
-    if (!canAdd) {
-      setInventoryMessage(errorMessage);
-      setInventoryType('error');
-      setCharmInventoryError(errorMessage.replace('Oops! We don\'t have any more ', '').replace(' in stock right now, so you can\'t add more to your basket.', ''));
-      
-      if (isMobile && typeof window !== 'undefined') {
-        setMobileCurrentStep(null);
-        setTimeout(() => {
-          window.scrollTo({ 
-            top: document.body.scrollHeight, 
-            behavior: 'smooth' 
-          });
-        }, 300);
-      } else {
-        scrollToElement('[class*="PriceSummary"]', { block: 'center' });
-      }
+    const { isUnavailable } = getCharmInventoryState(pin, { selectedCategory, selectedPins, cart });
+
+    if (!canAdd || isUnavailable) {
+      const charmName = pin.name || 'this charm';
+      const message = errorMessage
+        || `Sorry, ${charmName} is out of stock right now, so you can't add any more to your design.`;
+      setCharmInventoryError(charmName);
+      // Show a pop-up straight away, where the shopper clicked (mobile overlay stays open)
+      setCharmAlert(message);
       return false;
     }
 
@@ -600,6 +596,8 @@ export const useCreateYours = () => {
     inventoryType,
     quantityError,
     charmInventoryError,
+    charmAlert,
+    setCharmAlert,
     
     // Handlers
     handleCaseTypeSelection,

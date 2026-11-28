@@ -250,8 +250,8 @@ const PinCard = ({ pin, isSelected, isSoldOut, isUnavailable = false, onClick, i
   return (
     <div
       data-first-pin={isFirst ? true : undefined}
-      className={`flex flex-col items-center justify-start text-center space-y-0.5 p-1 sm:p-1.5 h-full transition-colors group touch-manipulation ${
- disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
+      className={`flex flex-col items-center justify-start text-center space-y-0.5 p-1 sm:p-1.5 h-full transition-colors group touch-manipulation cursor-pointer ${
+ disabled ? "opacity-50" : ""
  }`}
       onClick={onClick}
     >
@@ -318,8 +318,8 @@ const PinGrid = ({ filteredPins, selectedPins, onSelect, onRemove, cart, selecte
           );
           const uniqueKey = `${selectedCategory}-${pin.id ?? pin.src ?? pin.name}`;
 
+          // Sold-out charms stay clickable so the page can explain why they can't be added
           const handleClick = () => {
-            if (isUnavailable) return;
             if (isSelected && onRemove && selectedPinEntry) {
               onRemove(selectedPinEntry.imgInstance);
             } else {

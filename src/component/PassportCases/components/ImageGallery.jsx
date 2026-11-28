@@ -14,12 +14,12 @@ const ImageGallery = ({
       {/* Main Image Display */}
       <div className="relative group">
         <div 
-          className={`relative overflow-hidden rounded-3xl bg-white p-6 md:p-10 ${isSelectedColorSoldOut() ? 'pointer-events-none cursor-not-allowed' : ''}`}
+          className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-3xl bg-white p-8 ring-1 ring-[#30279f]/10 md:p-12 ${isSelectedColorSoldOut() ? 'pointer-events-none cursor-not-allowed' : ''}`}
         >
           <img
             src={normalizeImagePath(currentImage)}
             alt={`${selectedCase.name} - View`}
-            className={`w-full h-[300px] lg:h-[400px] xl:h-[460px] object-contain transition-opacity duration-200 drop-shadow-xl ${isSelectedColorSoldOut() ? 'pointer-events-none cursor-not-allowed' : ''}`}
+            className={`h-full w-full object-contain transition-opacity duration-200 drop-shadow-xl ${isSelectedColorSoldOut() ? 'pointer-events-none cursor-not-allowed' : ''}`}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -51,8 +51,8 @@ const ImageGallery = ({
       </div>
       
       {/* Detail Images Gallery */}
-      <div className="mt-3">
-        <div className="grid grid-cols-5 lg:grid-cols-6 gap-2.5">
+      <div className="mt-4">
+        <div className="grid grid-cols-5 gap-3">
           {detailImages.map((image, index) => (
             <button
               key={index}

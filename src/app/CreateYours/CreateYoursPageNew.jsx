@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { useCreateYours } from '../../hooks/createyours/useCreateYours';
+import InventoryAlertModal from '../../component/InventoryAlertModal';
 import CreateYoursHeader from '../../component/CreateYours/CreateYoursHeader';
 import CanvasSectionCentered from '../../component/CreateYours/CanvasSectionCentered';
 import DesignOptionsPanel from '../../component/CreateYours/DesignOptionsPanel';
@@ -87,6 +88,8 @@ export default function CreateYoursPageNew() {
     handleColorSelection,
     handleCaseImageLoaded,
     handlePinSelection,
+    charmAlert,
+    setCharmAlert,
     handleIncrementQuantity,
     handleDecrementQuantity,
     handleMobileAddText,
@@ -401,6 +404,12 @@ export default function CreateYoursPageNew() {
           setSelectedModalImage={setSelectedModalImage}
         />
       )}
+      <InventoryAlertModal
+        show={!!charmAlert}
+        onClose={() => setCharmAlert('')}
+        message={charmAlert}
+        type="error"
+      />
     </div>
   );
 }
