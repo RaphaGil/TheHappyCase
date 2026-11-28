@@ -313,10 +313,10 @@ const MobileOverlay = ({
                         return (
                           <button
                             key={`${selectedCategory}-${pin.id ?? pin.src ?? pin.name}`}
-                            onClick={() => !isUnavailable && handlePinSelection(pin)}
-                            disabled={isUnavailable}
+                            onClick={() => handlePinSelection(pin)}
+                            aria-disabled={isUnavailable}
                             className={`p-1.5 xs:p-2 transition-all duration-200 flex flex-col items-center justify-start ${
- isUnavailable ? 'opacity-50 cursor-not-allowed' : ''
+ isUnavailable ? 'opacity-50' : ''
  }`}
                           >
                             <div className={`relative w-16 h-16 xs:w-20 xs:h-20 flex items-center justify-center transition-all duration-200 overflow-visible rounded-lg p-0.5 bg-transparent ${isSelected && !isUnavailable ? 'border-2 border-gray-900' : 'border-2 border-transparent'}`}>
