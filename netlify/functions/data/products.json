@@ -499,7 +499,7 @@
         "name": "Green Globe",
         "src": "/images/ColorfulPins/greenglobe.webp",
         "price": 2,
-        "size": 0.65,
+        "size": 0.55,
         "subCategory": "travel"
       },
       {
@@ -619,7 +619,7 @@
         "name": "Lighthouse",
         "src": "/images/ColorfulPins/lighthouse.webp",
         "price": 2,
-        "size": 0.75,
+        "size": 0.65,
         "subCategory": "travel"
       },
       {
@@ -868,7 +868,7 @@
         "name": "Martini",
         "src": "/images/ColorfulPins/martini.webp",
         "price": 2,
-        "size": 0.7,
+        "size": 0.6,
         "subCategory": "drinks"
       },
       {
@@ -986,7 +986,7 @@
         "name": "American Football",
         "src": "/images/ColorfulPins/americanfootball.webp",
         "price": 2,
-        "size": 0.65
+        "size": 0.58
       },
       {
         "id": 90,
@@ -1000,14 +1000,14 @@
         "name": "Tennis Racket",
         "src": "/images/ColorfulPins/tennisracket.webp",
         "price": 2,
-        "size": 0.75
+        "size": 0.65
       },
       {
         "id": 92,
         "name": "Go Tennis",
         "src": "/images/ColorfulPins/gotennis.webp",
         "price": 2,
-        "size": 0.65
+        "size": 0.55
       },
       {
         "id": 45,
@@ -1103,7 +1103,7 @@
         "name": "Green Backpack",
         "src": "/images/ColorfulPins/greenbackpack.webp",
         "price": 2,
-        "size": 0.6,
+        "size": 0.5,
         "subCategory": "travel"
       },
       {
