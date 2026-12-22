@@ -212,6 +212,14 @@
         "continent": "europe"
       },
       {
+        "id": 35,
+        "name": "Bolivia",
+        "src": "/images/Flags/bolivia.webp",
+        "price": 2,
+        "size": 0.5,
+        "continent": "americas"
+      },
+      {
         "id": 5,
         "name": "Bosnia",
         "src": "/images/Flags/bosnia.webp",
@@ -527,6 +535,14 @@
         "subCategory": "travel"
       },
       {
+        "id": 95,
+        "name": "Vacation Map",
+        "src": "/images/ColorfulPins/vacationmap.webp",
+        "price": 2,
+        "size": 0.65,
+        "subCategory": "travel"
+      },
+      {
         "id": 25,
         "name": "Passport",
         "src": "/images/ColorfulPins/passport.webp",
@@ -546,6 +562,14 @@
         "id": 29,
         "name": "Suitcase",
         "src": "/images/ColorfulPins/orangeluggage.webp",
+        "price": 2,
+        "size": 0.6,
+        "subCategory": "travel"
+      },
+      {
+        "id": 96,
+        "name": "Yellow Suitcase",
+        "src": "/images/ColorfulPins/yellowsuitcase.webp",
         "price": 2,
         "size": 0.6,
         "subCategory": "travel"
@@ -912,9 +936,25 @@
         "subCategory": "food"
       },
       {
+        "id": 97,
+        "name": "Fries",
+        "src": "/images/ColorfulPins/fries.webp",
+        "price": 2,
+        "size": 0.5,
+        "subCategory": "food"
+      },
+      {
         "id": 61,
         "name": "Croissant",
         "src": "/images/ColorfulPins/croissant.webp",
+        "price": 2,
+        "size": 0.5,
+        "subCategory": "food"
+      },
+      {
+        "id": 98,
+        "name": "Pretzel",
+        "src": "/images/ColorfulPins/pretzel.webp",
         "price": 2,
         "size": 0.5,
         "subCategory": "food"
@@ -1144,6 +1184,20 @@
         "src": "/images/ColorfulPins/controllervideogame.webp",
         "price": 2,
         "size": 0.55
+      },
+      {
+        "id": 99,
+        "name": "Dark Villain",
+        "src": "/images/ColorfulPins/darkvillain.webp",
+        "price": 2,
+        "size": 0.6
+      },
+      {
+        "id": 100,
+        "name": "Remember Me Helmet",
+        "src": "/images/ColorfulPins/rememberme.webp",
+        "price": 2,
+        "size": 0.6
       },
       {
         "id": 72,
