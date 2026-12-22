@@ -487,6 +487,22 @@
         "subCategory": "travel"
       },
       {
+        "id": 79,
+        "name": "Orange Globe",
+        "src": "/images/ColorfulPins/orangeglobe.webp",
+        "price": 2,
+        "size": 0.65,
+        "subCategory": "travel"
+      },
+      {
+        "id": 80,
+        "name": "Green Globe",
+        "src": "/images/ColorfulPins/greenglobe.webp",
+        "price": 2,
+        "size": 0.65,
+        "subCategory": "travel"
+      },
+      {
         "id": 6,
         "name": "Colorful Camera",
         "src": "/images/ColorfulPins/camera.webp",
@@ -551,11 +567,59 @@
         "subCategory": "travel"
       },
       {
+        "id": 81,
+        "name": "Brown Briefcase",
+        "src": "/images/ColorfulPins/brownbriefcase.webp",
+        "price": 2,
+        "size": 0.6,
+        "subCategory": "travel"
+      },
+      {
+        "id": 82,
+        "name": "Dad Briefcase",
+        "src": "/images/ColorfulPins/dadbriefcase.webp",
+        "price": 2,
+        "size": 0.65,
+        "subCategory": "travel"
+      },
+      {
         "id": 36,
         "name": "Combi",
         "src": "/images/ColorfulPins/combi.webp",
         "price": 2,
         "size": 0.65,
+        "subCategory": "travel"
+      },
+      {
+        "id": 83,
+        "name": "Bicycle",
+        "src": "/images/ColorfulPins/bicycle.webp",
+        "price": 2,
+        "size": 0.7,
+        "subCategory": "travel"
+      },
+      {
+        "id": 84,
+        "name": "Sailboat",
+        "src": "/images/ColorfulPins/sailboat.webp",
+        "price": 2,
+        "size": 0.65,
+        "subCategory": "travel"
+      },
+      {
+        "id": 85,
+        "name": "Balloon House",
+        "src": "/images/ColorfulPins/balloonhouse.webp",
+        "price": 2,
+        "size": 0.75,
+        "subCategory": "travel"
+      },
+      {
+        "id": 86,
+        "name": "Lighthouse",
+        "src": "/images/ColorfulPins/lighthouse.webp",
+        "price": 2,
+        "size": 0.75,
         "subCategory": "travel"
       },
       {
@@ -752,6 +816,14 @@
         "subCategory": "nature"
       },
       {
+        "id": 87,
+        "name": "Surfboard",
+        "src": "/images/ColorfulPins/surfboard.webp",
+        "price": 2,
+        "size": 0.75,
+        "subCategory": "nature"
+      },
+      {
         "id": 57,
         "name": "Flip Flop",
         "src": "/images/ColorfulPins/fliflop.webp",
@@ -789,6 +861,14 @@
         "src": "/images/ColorfulPins/wineglass.webp",
         "price": 2,
         "size": 0.4,
+        "subCategory": "drinks"
+      },
+      {
+        "id": 88,
+        "name": "Martini",
+        "src": "/images/ColorfulPins/martini.webp",
+        "price": 2,
+        "size": 0.7,
         "subCategory": "drinks"
       },
       {
@@ -902,6 +982,34 @@
         "size": 0.75
       },
       {
+        "id": 89,
+        "name": "American Football",
+        "src": "/images/ColorfulPins/americanfootball.webp",
+        "price": 2,
+        "size": 0.65
+      },
+      {
+        "id": 90,
+        "name": "Baseball",
+        "src": "/images/ColorfulPins/baseball.webp",
+        "price": 2,
+        "size": 0.55
+      },
+      {
+        "id": 91,
+        "name": "Tennis Racket",
+        "src": "/images/ColorfulPins/tennisracket.webp",
+        "price": 2,
+        "size": 0.75
+      },
+      {
+        "id": 92,
+        "name": "Go Tennis",
+        "src": "/images/ColorfulPins/gotennis.webp",
+        "price": 2,
+        "size": 0.65
+      },
+      {
         "id": 45,
         "name": "Happy",
         "src": "/images/ColorfulPins/happy.webp",
@@ -988,6 +1096,22 @@
         "src": "/images/ColorfulPins/backpack.webp",
         "price": 2,
         "size": 0.55,
+        "subCategory": "travel"
+      },
+      {
+        "id": 93,
+        "name": "Green Backpack",
+        "src": "/images/ColorfulPins/greenbackpack.webp",
+        "price": 2,
+        "size": 0.6,
+        "subCategory": "travel"
+      },
+      {
+        "id": 94,
+        "name": "Tent",
+        "src": "/images/ColorfulPins/tent.webp",
+        "price": 2,
+        "size": 0.7,
         "subCategory": "travel"
       },
       {
