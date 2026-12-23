@@ -51,20 +51,14 @@ export const carouselImages = [
 
 // Charms best sellers (name, image path, link to category)
 export const charmsBestSellers = [
-  { name: 'Airplane', src: '/images/ColorfulPins/airplane.webp', href: '/charms/colorful' },
+  { name: 'World Traveler', src: '/images/ColorfulPins/airplane.webp', href: '/charms/colorful' },
+  { name: 'Jet Airplane', src: '/images/ColorfulPins/newairplane.webp', href: '/charms/colorful' },
   { name: 'Heart Globe', src: '/images/ColorfulPins/heartglobe.webp', href: '/charms/colorful' },
-  // Use a pre-compressed, smaller passport asset to reduce download size
-  { name: 'Luggage', src: '/images/ColorfulPins/orangeluggage.webp', href: '/charms/colorful' },
-  {
-    name: 'Airplane',
-    src: '/images/BronzePins/airplane.webp',
-    href: '/charms/bronze',
-  },
-  {
-    name: 'Ticket to Happiness',
-    src: '/images/ColorfulPins/tickettohappiness.webp',
-    href: '/charms/colorful',
-  },
-  { name: 'Adventure Awaits', src: '/images/ColorfulPins/adventureawaits.webp', href: '/charms/bronze' },
+  { name: 'World', src: '/images/ColorfulPins/world.webp', href: '/charms/colorful' },
+  { name: 'Black Camera', src: '/images/ColorfulPins/camera.webp', href: '/charms/colorful' },
+  { name: 'Passport', src: '/images/ColorfulPins/passport.webp', href: '/charms/colorful' },
+  { name: 'Blue Luggage', src: '/images/ColorfulPins/blueluggage.webp', href: '/charms/colorful' },
+  { name: 'Adventure Awaits Ticket', src: '/images/ColorfulPins/adventureawaits.webp', href: '/charms/colorful' },
+  { name: 'Adventure Awaits Ticket', src: '/images/ColorfulPins/orangeticket.webp', href: '/charms/colorful' },
 ];
 

@@ -19,21 +19,22 @@ const CharmsBestSellers = () => (
         linkHref="/charms"
         linkLabel="View all charms"
       />
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:gap-6 xl:grid-cols-6">
+      <ul className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6">
         {charmsBestSellers.map((charm, i) => {
           return (
-            <li key={`${charm.src}-${i}`}>
+            <li
+              key={`${charm.src}-${i}`}
+              className="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-2rem)/3)] md:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-6rem)/5)]"
+            >
               <Link
                 href={charm.href}
                 className="card-happy group flex h-full flex-col overflow-hidden"
                 aria-label={`Shop ${charm.name} charm`}
               >
                 <div className="relative aspect-square bg-white">
-                  {i < 3 && (
-                    <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-[#30279f] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#ffd93d] font-inter sm:left-3 sm:top-3 sm:px-2.5">
-                      Bestseller
-                    </span>
-                  )}
+                  <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-[#30279f] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#ffd93d] font-inter sm:left-3 sm:top-3 sm:px-2.5">
+                    Bestseller
+                  </span>
                   <img
                     src={normalizeImagePath(charm.src)}
                     alt={charm.name}
