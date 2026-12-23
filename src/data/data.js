@@ -56,7 +56,7 @@ export const charmsBestSellers = [
   { name: 'Heart Globe', src: '/images/ColorfulPins/heartglobe.webp', href: '/charms/colorful' },
   { name: 'World', src: '/images/ColorfulPins/world.webp', href: '/charms/colorful' },
   { name: 'Black Camera', src: '/images/ColorfulPins/camera.webp', href: '/charms/colorful' },
-  { name: 'Passport', src: '/images/ColorfulPins/passport.webp', href: '/charms/colorful' },
+  { name: 'Red Passport', src: '/images/ColorfulPins/redpassport.webp', href: '/charms/colorful' },
   { name: 'Blue Luggage', src: '/images/ColorfulPins/blueluggage.webp', href: '/charms/colorful' },
   { name: 'Adventure Awaits Ticket', src: '/images/ColorfulPins/adventureawaits.webp', href: '/charms/colorful' },
   { name: 'Adventure Awaits Ticket', src: '/images/ColorfulPins/orangeticket.webp', href: '/charms/colorful' },
