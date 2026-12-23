@@ -7,11 +7,11 @@ const ReadyMadeSection = () => (
     <SectionHeader
       eyebrow="Ready to go"
       title="Already designed for you"
-      subtitle="Charms glued on, one fixed price."
+      subtitle="Charms glued on, one fixed price. Just choose your colour."
       linkHref="/ready-made"
       linkLabel="See all designs"
     />
-    <ReadyDesigns slugs={['disney', 'explorer', 'beach-vibes', 'london']} headingAs="h3" />
+    <ReadyDesigns slugs={['disney', 'explorer', 'beach-vibes', 'around-the-world']} />
   </section>
 );
 

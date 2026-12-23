@@ -1,6 +1,8 @@
 /**
- * Draws the picture of every ready-made design in src/data/readyDesigns.json.
+ * Draws every ready-made design in src/data/readyDesigns.json, on each colour its case comes in.
+ * The design's own colour is <slug>.webp; the others are <slug>/<colour code>.webp.
  * Run `node scripts/build-ready-designs.js` after changing a design's case, colour, charms or layout.
+ * Add design slugs to redraw only those: `node scripts/build-ready-designs.js summer dad`.
  * Charm x/y are the centre of the charm, as a fraction of the case photo.
  */
 import fs from 'fs';
@@ -17,10 +19,11 @@ const products = JSON.parse(fs.readFileSync('src/data/products.json', 'utf8'));
 const designs = JSON.parse(fs.readFileSync('src/data/readyDesigns.json', 'utf8'));
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-for (const design of designs) {
+const only = process.argv.slice(2);
+
+for (const design of designs.filter((d) => !only.length || only.includes(d.slug))) {
   const caseData = products.cases.find((c) => c.type === design.caseType);
-  const colour = caseData?.colors.find((c) => c.color === design.color);
-  if (!colour) throw new Error(`${design.slug}: case or colour not found`);
+  if (!caseData?.colors.some((c) => c.color === design.color)) throw new Error(`${design.slug}: case or colour not found`);
 
   const layers = await Promise.all(
     design.charms.map(async ({ category, id, x, y, rotate = 0 }) => {
@@ -43,7 +46,18 @@ for (const design of designs) {
     })
   );
 
-  const base = await sharp(path.join('public', colour.image)).resize(WIDTH, HEIGHT, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
-  await sharp(base).composite(layers).webp({ quality: 86 }).toFile(path.join(OUT_DIR, `${design.slug}.webp`));
-  console.log(`${design.slug}.webp`);
+  fs.mkdirSync(path.join(OUT_DIR, design.slug), { recursive: true });
+  for (const { color, image } of caseData.colors) {
+    const base = await sharp(path.join('public', image))
+      .resize(WIDTH, HEIGHT, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .png()
+      .toBuffer();
+    const picture = await sharp(base).composite(layers).png().toBuffer();
+    const isDefault = color === design.color;
+    await sharp(picture)
+      .resize(isDefault ? WIDTH : 600)
+      .webp({ quality: isDefault ? 86 : 82 })
+      .toFile(path.join(OUT_DIR, isDefault ? `${design.slug}.webp` : `${design.slug}/${color.slice(1)}.webp`));
+  }
+  console.log(`${design.slug}: ${caseData.colors.length} colours`);
 }
