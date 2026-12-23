@@ -81,7 +81,9 @@ const CaseItem = ({ item, index, formatPrice, onIncrement, onDecrement, onRemove
                 </span>
               )}
               {isCustom && (
-                <span className="rounded-full bg-[#eef0ff] px-2 py-0.5 font-semibold text-[#30279f]">Custom design</span>
+                <span className="rounded-full bg-[#eef0ff] px-2 py-0.5 font-semibold text-[#30279f]">
+                  {item.readyDesign ? 'Ready-made' : 'Custom design'}
+                </span>
               )}
             </div>
             {customText && (

@@ -7,6 +7,7 @@ export const routes = {
   myOrders: '/my-orders',
   dashboard: '/dashboard',
   customPassportHolder: '/custom-passport',
+  readyMade: '/ready-made',
   designIdeas: '/design-ideas',
   paymentSuccess: '/payment-success',
   checkout: '/checkout',

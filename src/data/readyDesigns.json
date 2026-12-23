@@ -1,0 +1,158 @@
+[
+  {
+    "slug": "disney",
+    "name": "Disney",
+    "description": "Mickey and friends, ready for the magic.",
+    "caseType": "business",
+    "color": "#d33d72",
+    "price": 27,
+    "charms": [
+      {"category": "colorful", "id": 35, "x": 0.31, "y": 0.23, "rotate": -6},
+      {"category": "colorful", "id": 62, "x": 0.68, "y": 0.23, "rotate": 6},
+      {"category": "colorful", "id": 17, "x": 0.32, "y": 0.5, "rotate": 0},
+      {"category": "colorful", "id": 76, "x": 0.68, "y": 0.5, "rotate": 0},
+      {"category": "colorful", "id": 32, "x": 0.31, "y": 0.77, "rotate": -5},
+      {"category": "colorful", "id": 85, "x": 0.68, "y": 0.77, "rotate": 5}
+    ]
+  },
+  {
+    "slug": "explorer",
+    "name": "Explorer",
+    "description": "Maps, mountains and the open road.",
+    "caseType": "business",
+    "color": "#c8b593",
+    "price": 27,
+    "charms": [
+      {"category": "colorful", "id": 22, "x": 0.32, "y": 0.23, "rotate": -6},
+      {"category": "colorful", "id": 69, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "colorful", "id": 94, "x": 0.33, "y": 0.5, "rotate": 0},
+      {"category": "colorful", "id": 68, "x": 0.69, "y": 0.5, "rotate": 6},
+      {"category": "colorful", "id": 67, "x": 0.32, "y": 0.77, "rotate": -4},
+      {"category": "colorful", "id": 2, "x": 0.68, "y": 0.77, "rotate": 8}
+    ]
+  },
+  {
+    "slug": "summer",
+    "name": "Summer",
+    "description": "Sunshine, ice cream and flamingos.",
+    "caseType": "economy",
+    "color": "#f49f90",
+    "price": 18,
+    "charms": [
+      {"category": "colorful", "id": 56, "x": 0.27, "y": 0.18, "rotate": 0},
+      {"category": "colorful", "id": 65, "x": 0.69, "y": 0.2, "rotate": 8},
+      {"category": "colorful", "id": 88, "x": 0.47, "y": 0.31, "rotate": -6},
+      {"category": "colorful", "id": 58, "x": 0.27, "y": 0.5, "rotate": 0},
+      {"category": "colorful", "id": 57, "x": 0.28, "y": 0.77, "rotate": -8}
+    ]
+  },
+  {
+    "slug": "beach-vibes",
+    "name": "Beach Vibes",
+    "description": "Surfboard packed, toes in the sand.",
+    "caseType": "economy",
+    "color": "#9cb4b8",
+    "price": 18,
+    "charms": [
+      {"category": "colorful", "id": 52, "x": 0.33, "y": 0.18, "rotate": 0},
+      {"category": "colorful", "id": 49, "x": 0.72, "y": 0.2, "rotate": 0},
+      {"category": "colorful", "id": 104, "x": 0.5, "y": 0.35, "rotate": 4},
+      {"category": "colorful", "id": 87, "x": 0.27, "y": 0.46, "rotate": -8},
+      {"category": "colorful", "id": 48, "x": 0.28, "y": 0.68, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "sea-vibes",
+    "name": "Sea Vibes",
+    "description": "Sails up, lighthouse on, waves ahead.",
+    "caseType": "economy",
+    "color": "#627386",
+    "price": 18,
+    "charms": [
+      {"category": "colorful", "id": 84, "x": 0.28, "y": 0.2, "rotate": -4},
+      {"category": "colorful", "id": 86, "x": 0.7, "y": 0.21, "rotate": 4},
+      {"category": "colorful", "id": 69, "x": 0.49, "y": 0.33, "rotate": 0},
+      {"category": "colorful", "id": 72, "x": 0.29, "y": 0.49, "rotate": 0},
+      {"category": "colorful", "id": 22, "x": 0.26, "y": 0.7, "rotate": -6}
+    ]
+  },
+  {
+    "slug": "boys",
+    "name": "Boys",
+    "description": "Heroes, games and match day.",
+    "caseType": "business",
+    "color": "#36312b",
+    "price": 27,
+    "charms": [
+      {"category": "colorful", "id": 100, "x": 0.32, "y": 0.23, "rotate": -4},
+      {"category": "colorful", "id": 8, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "colorful", "id": 71, "x": 0.32, "y": 0.5, "rotate": -8},
+      {"category": "colorful", "id": 99, "x": 0.68, "y": 0.5, "rotate": 0},
+      {"category": "colorful", "id": 60, "x": 0.32, "y": 0.77, "rotate": 0},
+      {"category": "colorful", "id": 90, "x": 0.68, "y": 0.77, "rotate": 8}
+    ]
+  },
+  {
+    "slug": "girls",
+    "name": "Girls",
+    "description": "Rainbows, kittens and all things sweet.",
+    "caseType": "business",
+    "color": "#da8ca6",
+    "price": 27,
+    "charms": [
+      {"category": "colorful", "id": 48, "x": 0.35, "y": 0.22, "rotate": -4},
+      {"category": "colorful", "id": 16, "x": 0.68, "y": 0.22, "rotate": 8},
+      {"category": "colorful", "id": 102, "x": 0.34, "y": 0.49, "rotate": 0},
+      {"category": "colorful", "id": 65, "x": 0.67, "y": 0.49, "rotate": 8},
+      {"category": "colorful", "id": 70, "x": 0.34, "y": 0.77, "rotate": -5},
+      {"category": "colorful", "id": 58, "x": 0.67, "y": 0.77, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "dad",
+    "name": "Dad",
+    "description": "For the best travel buddy there is.",
+    "caseType": "firstclass",
+    "color": "#d17956",
+    "price": 32,
+    "charms": [
+      {"category": "colorful", "id": 82, "x": 0.32, "y": 0.21, "rotate": -4},
+      {"category": "colorful", "id": 8, "x": 0.69, "y": 0.21, "rotate": 0},
+      {"category": "colorful", "id": 12, "x": 0.3, "y": 0.47, "rotate": 0},
+      {"category": "colorful", "id": 26, "x": 0.52, "y": 0.48, "rotate": 6},
+      {"category": "colorful", "id": 2, "x": 0.32, "y": 0.76, "rotate": -6},
+      {"category": "colorful", "id": 6, "x": 0.67, "y": 0.78, "rotate": 6}
+    ]
+  },
+  {
+    "slug": "couple",
+    "name": "Couple",
+    "description": "One case that holds two passports.",
+    "caseType": "economy",
+    "color": "#f49f90",
+    "price": 18,
+    "charms": [
+      {"category": "colorful", "id": 3, "x": 0.29, "y": 0.19, "rotate": -5},
+      {"category": "colorful", "id": 77, "x": 0.69, "y": 0.2, "rotate": 6},
+      {"category": "colorful", "id": 16, "x": 0.49, "y": 0.33, "rotate": 0},
+      {"category": "colorful", "id": 51, "x": 0.32, "y": 0.49, "rotate": -4},
+      {"category": "colorful", "id": 39, "x": 0.3, "y": 0.76, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "london",
+    "name": "London",
+    "description": "Hop on the bus and see the city.",
+    "caseType": "business",
+    "color": "#36312b",
+    "price": 23,
+    "charms": [
+      {"category": "bronze", "id": 9, "x": 0.33, "y": 0.23, "rotate": -4},
+      {"category": "flags", "id": 32, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "bronze", "id": 3, "x": 0.32, "y": 0.5, "rotate": -6},
+      {"category": "colorful", "id": 26, "x": 0.68, "y": 0.5, "rotate": 6},
+      {"category": "bronze", "id": 1, "x": 0.33, "y": 0.77, "rotate": 0},
+      {"category": "bronze", "id": 5, "x": 0.68, "y": 0.77, "rotate": 6}
+    ]
+  }
+]

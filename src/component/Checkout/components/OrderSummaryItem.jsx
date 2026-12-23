@@ -237,7 +237,7 @@ const OrderSummaryItem = ({ item, index, formatPrice, onIncrement, onDecrement, 
                         </span>
                       </div>
                       <span className="text-xs font-medium text-gray-900 font-inter">
-                        {formatPrice(pinLineTotal)}
+                        {item.readyDesign ? 'Included' : formatPrice(pinLineTotal)}
                       </span>
                     </div>
                   );

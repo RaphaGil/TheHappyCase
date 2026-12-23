@@ -36,6 +36,7 @@ const img = (path) => siteUrl + path;
 const PAGE_IMAGES = {
   '/': [img('/og-image.jpg'), img('/images/SmartCase/economycaselightpink.webp')],
   '/custom-passport': [img('/images/SmartCase/economycaselightpink.webp'), img('/images/FirstClassCase/firstclasscasebrown.webp')],
+  '/ready-made': [img('/images/ReadyDesigns/explorer.webp'), img('/images/ReadyDesigns/disney.webp'), img('/images/ReadyDesigns/london.webp')],
   '/design-ideas': [img('/images/Designideas/designidea1.webp'), img('/images/Designideas/designidea2.webp'), img('/images/Designideas/designidea3.webp')],
   '/passport-cases/economy': [img('/images/SmartCase/economycaselightpink.webp'), img('/images/SmartCase/economycasejeansblue.webp'), img('/images/SmartCase/economycaseblack.webp')],
   '/passport-cases/first-class': [img('/images/FirstClassCase/firstclasscasebrown.webp'), img('/images/FirstClassCase/firstclasscasepink.webp')],
@@ -54,6 +55,7 @@ const PRIORITY = {
   '/charms/colorful': 0.85,
   '/charms/bronze': 0.85,
   '/charms/flags': 0.85,
+  '/ready-made': 0.9,
   '/design-ideas': 0.85,
   '/about': 0.6,
   '/faq': 0.7,

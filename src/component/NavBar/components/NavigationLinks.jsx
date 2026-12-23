@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 const links = [
   { href: '/', label: 'Home' },
   { href: '/custom-passport', label: 'Create Yours' },
+  { href: '/ready-made', label: 'Ready to Go' },
   { href: '/passport-cases', label: 'Passport Cases' },
   { href: '/charms', label: 'Charms' },
   { href: '/design-ideas', label: 'Design Ideas' },
@@ -53,7 +54,7 @@ const NavigationLinks = ({ isMobile = false, onLinkClick }) => {
             <Link
               href={link.href}
               aria-current={active ? 'page' : undefined}
-              className={`relative block px-3.5 py-2 text-[15px] transition-colors duration-200 after:absolute after:left-3.5 after:right-3.5 after:-bottom-0.5 after:h-[3px] after:rounded-full after:transition-transform after:duration-200 after:origin-left after:bg-[#ffd93d] ${
+              className={`relative block whitespace-nowrap px-2 xl:px-3.5 py-2 text-[15px] transition-colors duration-200 after:absolute after:left-2 after:right-2 xl:after:left-3.5 xl:after:right-3.5 after:-bottom-0.5 after:h-[3px] after:rounded-full after:transition-transform after:duration-200 after:origin-left after:bg-[#ffd93d] ${
                 active
                   ? 'text-[#30279f] font-semibold after:scale-x-100'
                   : 'text-gray-700 font-medium hover:text-[#30279f] after:scale-x-0 hover:after:scale-x-100'
