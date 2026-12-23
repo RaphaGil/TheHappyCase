@@ -800,6 +800,14 @@
         "subCategory": "nature"
       },
       {
+        "id": 72,
+        "name": "Light Wave",
+        "src": "/images/ColorfulPins/lightbluewave.webp",
+        "price": 2,
+        "size": 0.55,
+        "subCategory": "nature"
+      },
+      {
         "id": 48,
         "name": "Rainbow",
         "src": "/images/ColorfulPins/rainbow.webp",
@@ -1198,15 +1206,6 @@
         "src": "/images/ColorfulPins/rememberme.webp",
         "price": 2,
         "size": 0.6
-      },
-      {
-        "id": 72,
-        "name": "Light Wave",
-        "src": "/images/ColorfulPins/lightwave.webp",
-        "price": 2,
-        "size": 0.55,
-        "subCategory": "nature",
-        "hidden": true
       },
       {
         "id": 74,
