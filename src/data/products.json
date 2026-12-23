@@ -204,6 +204,14 @@
         "continent": "europe"
       },
       {
+        "id": 36,
+        "name": "Australia",
+        "src": "/images/Flags/australia.webp",
+        "price": 2,
+        "size": 0.5,
+        "continent": "oceania"
+      },
+      {
         "id": 4,
         "name": "Belgium",
         "src": "/images/Flags/belgium.webp",
@@ -244,12 +252,28 @@
         "continent": "europe"
       },
       {
+        "id": 37,
+        "name": "Canada",
+        "src": "/images/Flags/canada.webp",
+        "price": 2,
+        "size": 0.5,
+        "continent": "americas"
+      },
+      {
         "id": 8,
         "name": "Chile",
         "src": "/images/Flags/chile.webp",
         "price": 2,
         "size": 0.5,
         "continent": "americas"
+      },
+      {
+        "id": 38,
+        "name": "China",
+        "src": "/images/Flags/china.webp",
+        "price": 2,
+        "size": 0.5,
+        "continent": "asia"
       },
       {
         "id": 9,
@@ -295,6 +319,14 @@
         "id": 14,
         "name": "Germany",
         "src": "/images/Flags/germany.webp",
+        "price": 2,
+        "size": 0.5,
+        "continent": "europe"
+      },
+      {
+        "id": 39,
+        "name": "Greece",
+        "src": "/images/Flags/greece.webp",
         "price": 2,
         "size": 0.5,
         "continent": "europe"
@@ -356,6 +388,14 @@
         "continent": "special"
       },
       {
+        "id": 40,
+        "name": "Mexico",
+        "src": "/images/Flags/mexico.webp",
+        "price": 2,
+        "size": 0.5,
+        "continent": "americas"
+      },
+      {
         "id": 22,
         "name": "Netherlands",
         "src": "/images/Flags/netherlands.webp",
@@ -371,6 +411,14 @@
         "size": 0.5,
         "continent": "europe",
         "hidden": true
+      },
+      {
+        "id": 41,
+        "name": "Peru",
+        "src": "/images/Flags/peru.webp",
+        "price": 2,
+        "size": 0.5,
+        "continent": "americas"
       },
       {
         "id": 24,
@@ -405,6 +453,14 @@
         "continent": "europe"
       },
       {
+        "id": 42,
+        "name": "Singapore",
+        "src": "/images/Flags/singapure.webp",
+        "price": 2,
+        "size": 0.5,
+        "continent": "asia"
+      },
+      {
         "id": 28,
         "name": "South Africa",
         "src": "/images/Flags/southafrica.webp",
@@ -437,6 +493,14 @@
         "continent": "europe"
       },
       {
+        "id": 43,
+        "name": "Ukraine",
+        "src": "/images/Flags/ukraine.webp",
+        "price": 2,
+        "size": 0.5,
+        "continent": "europe"
+      },
+      {
         "id": 32,
         "name": "United Kingdon",
         "src": "/images/Flags/uk.webp",
@@ -458,6 +522,14 @@
         "src": "/images/Flags/thailand.webp",
         "price": 2,
         "size": 0.55,
+        "continent": "asia"
+      },
+      {
+        "id": 44,
+        "name": "Vietnam",
+        "src": "/images/Flags/vietnam.webp",
+        "price": 2,
+        "size": 0.5,
         "continent": "asia"
       }
     ],
