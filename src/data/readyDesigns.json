@@ -321,5 +321,235 @@
       {"category": "bronze", "id": 37, "x": 0.32, "y": 0.77, "rotate": 0},
       {"category": "bronze", "id": 23, "x": 0.68, "y": 0.77, "rotate": -5}
     ]
+  },
+  {
+    "slug": "italy",
+    "name": "Italy",
+    "description": "Pizza, gelato and one more espresso.",
+    "collection": "countries",
+    "caseType": "economy",
+    "color": "#cb0025",
+    "price": 17,
+    "charms": [
+      {"category": "flags", "id": 18, "x": 0.29, "y": 0.19, "rotate": -4},
+      {"category": "colorful", "id": 65, "x": 0.7, "y": 0.2, "rotate": 8},
+      {"category": "colorful", "id": 26, "x": 0.5, "y": 0.34, "rotate": 0},
+      {"category": "colorful", "id": 40, "x": 0.28, "y": 0.48, "rotate": -6},
+      {"category": "bronze", "id": 8, "x": 0.27, "y": 0.73, "rotate": -4}
+    ]
+  },
+  {
+    "slug": "brazil",
+    "name": "Brazil",
+    "description": "Football, sunshine and flip flops.",
+    "collection": "countries",
+    "caseType": "economy",
+    "color": "#9cb4b8",
+    "price": 17,
+    "charms": [
+      {"category": "flags", "id": 6, "x": 0.29, "y": 0.19, "rotate": -4},
+      {"category": "colorful", "id": 8, "x": 0.7, "y": 0.2, "rotate": 0},
+      {"category": "colorful", "id": 57, "x": 0.5, "y": 0.34, "rotate": 8},
+      {"category": "colorful", "id": 87, "x": 0.28, "y": 0.48, "rotate": -8},
+      {"category": "bronze", "id": 37, "x": 0.27, "y": 0.73, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "france",
+    "name": "France",
+    "description": "Croissants, red wine and the Eiffel Tower.",
+    "collection": "countries",
+    "caseType": "business",
+    "color": "#c8b593",
+    "price": 24,
+    "charms": [
+      {"category": "flags", "id": 13, "x": 0.32, "y": 0.23, "rotate": -4},
+      {"category": "bronze", "id": 12, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "colorful", "id": 61, "x": 0.32, "y": 0.5, "rotate": 0},
+      {"category": "bronze", "id": 21, "x": 0.68, "y": 0.5, "rotate": 0},
+      {"category": "colorful", "id": 37, "x": 0.32, "y": 0.77, "rotate": -4},
+      {"category": "bronze", "id": 23, "x": 0.68, "y": 0.77, "rotate": -5}
+    ]
+  },
+  {
+    "slug": "germany",
+    "name": "Germany",
+    "description": "Pretzels, a cold beer and a football match.",
+    "collection": "countries",
+    "caseType": "business",
+    "color": "#36312b",
+    "price": 25,
+    "charms": [
+      {"category": "flags", "id": 14, "x": 0.32, "y": 0.23, "rotate": -4},
+      {"category": "colorful", "id": 98, "x": 0.68, "y": 0.23, "rotate": 6},
+      {"category": "colorful", "id": 101, "x": 0.32, "y": 0.5, "rotate": 0},
+      {"category": "bronze", "id": 3, "x": 0.68, "y": 0.5, "rotate": 6},
+      {"category": "bronze", "id": 1, "x": 0.32, "y": 0.77, "rotate": 0},
+      {"category": "colorful", "id": 8, "x": 0.68, "y": 0.77, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "spain",
+    "name": "Spain",
+    "description": "Long lunches and late sunsets.",
+    "collection": "countries",
+    "caseType": "economy",
+    "color": "#cb0025",
+    "price": 17,
+    "charms": [
+      {"category": "flags", "id": 29, "x": 0.29, "y": 0.19, "rotate": -4},
+      {"category": "bronze", "id": 37, "x": 0.7, "y": 0.2, "rotate": 0},
+      {"category": "colorful", "id": 57, "x": 0.5, "y": 0.34, "rotate": 8},
+      {"category": "colorful", "id": 37, "x": 0.28, "y": 0.48, "rotate": -4},
+      {"category": "colorful", "id": 8, "x": 0.27, "y": 0.73, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "portugal",
+    "name": "Portugal",
+    "description": "Surf, sun and sails on the horizon.",
+    "collection": "countries",
+    "caseType": "economy",
+    "color": "#627386",
+    "price": 17,
+    "charms": [
+      {"category": "flags", "id": 24, "x": 0.29, "y": 0.19, "rotate": -4},
+      {"category": "bronze", "id": 37, "x": 0.7, "y": 0.2, "rotate": 0},
+      {"category": "colorful", "id": 26, "x": 0.5, "y": 0.34, "rotate": 0},
+      {"category": "colorful", "id": 84, "x": 0.28, "y": 0.48, "rotate": -4},
+      {"category": "colorful", "id": 87, "x": 0.27, "y": 0.73, "rotate": -8}
+    ]
+  },
+  {
+    "slug": "greece",
+    "name": "Greece",
+    "description": "Blue water and island hopping.",
+    "collection": "countries",
+    "caseType": "economy",
+    "color": "#9cb4b8",
+    "price": 17,
+    "charms": [
+      {"category": "flags", "id": 39, "x": 0.29, "y": 0.19, "rotate": -4},
+      {"category": "bronze", "id": 37, "x": 0.7, "y": 0.2, "rotate": 0},
+      {"category": "colorful", "id": 59, "x": 0.5, "y": 0.34, "rotate": 0},
+      {"category": "colorful", "id": 84, "x": 0.28, "y": 0.48, "rotate": -4},
+      {"category": "colorful", "id": 72, "x": 0.27, "y": 0.73, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "ireland",
+    "name": "Ireland",
+    "description": "A lucky clover and a rainbow to follow.",
+    "collection": "countries",
+    "caseType": "economy",
+    "color": "#f49f90",
+    "price": 17,
+    "charms": [
+      {"category": "flags", "id": 10, "x": 0.29, "y": 0.19, "rotate": -4},
+      {"category": "colorful", "id": 12, "x": 0.7, "y": 0.2, "rotate": 4},
+      {"category": "colorful", "id": 11, "x": 0.5, "y": 0.34, "rotate": 0},
+      {"category": "bronze", "id": 10, "x": 0.28, "y": 0.48, "rotate": 8},
+      {"category": "colorful", "id": 48, "x": 0.27, "y": 0.73, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "netherlands",
+    "name": "Netherlands",
+    "description": "See it all by bicycle.",
+    "collection": "countries",
+    "caseType": "business",
+    "color": "#da8ca6",
+    "price": 25,
+    "charms": [
+      {"category": "flags", "id": 22, "x": 0.32, "y": 0.23, "rotate": -4},
+      {"category": "colorful", "id": 83, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "colorful", "id": 26, "x": 0.32, "y": 0.5, "rotate": -5},
+      {"category": "colorful", "id": 84, "x": 0.68, "y": 0.5, "rotate": 4},
+      {"category": "bronze", "id": 3, "x": 0.32, "y": 0.77, "rotate": -6},
+      {"category": "bronze", "id": 28, "x": 0.68, "y": 0.77, "rotate": 8}
+    ]
+  },
+  {
+    "slug": "usa",
+    "name": "USA",
+    "description": "Burgers, baseball and bright lights.",
+    "collection": "countries",
+    "caseType": "business",
+    "color": "#36312b",
+    "price": 25,
+    "charms": [
+      {"category": "flags", "id": 33, "x": 0.32, "y": 0.23, "rotate": -4},
+      {"category": "bronze", "id": 7, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "bronze", "id": 6, "x": 0.32, "y": 0.5, "rotate": -4},
+      {"category": "colorful", "id": 60, "x": 0.68, "y": 0.5, "rotate": 0},
+      {"category": "colorful", "id": 90, "x": 0.32, "y": 0.77, "rotate": -6},
+      {"category": "colorful", "id": 89, "x": 0.68, "y": 0.77, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "canada",
+    "name": "Canada",
+    "description": "Maple leaves and nights in a tent.",
+    "collection": "countries",
+    "caseType": "economy",
+    "color": "#cb0025",
+    "price": 16,
+    "charms": [
+      {"category": "flags", "id": 37, "x": 0.29, "y": 0.19, "rotate": -4},
+      {"category": "bronze", "id": 22, "x": 0.7, "y": 0.2, "rotate": 8},
+      {"category": "bronze", "id": 29, "x": 0.5, "y": 0.34, "rotate": 0},
+      {"category": "colorful", "id": 94, "x": 0.28, "y": 0.48, "rotate": 0},
+      {"category": "colorful", "id": 67, "x": 0.27, "y": 0.73, "rotate": -4}
+    ]
+  },
+  {
+    "slug": "peru",
+    "name": "Peru",
+    "description": "Llamas and mountain trails.",
+    "collection": "countries",
+    "caseType": "business",
+    "color": "#d33d72",
+    "price": 24,
+    "charms": [
+      {"category": "flags", "id": 41, "x": 0.32, "y": 0.23, "rotate": -4},
+      {"category": "bronze", "id": 18, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "bronze", "id": 2, "x": 0.32, "y": 0.5, "rotate": 0},
+      {"category": "colorful", "id": 67, "x": 0.68, "y": 0.5, "rotate": 5},
+      {"category": "bronze", "id": 37, "x": 0.32, "y": 0.77, "rotate": 0},
+      {"category": "colorful", "id": 6, "x": 0.68, "y": 0.77, "rotate": 6}
+    ]
+  },
+  {
+    "slug": "thailand",
+    "name": "Thailand",
+    "description": "Tuk-tuks, elephants and beaches.",
+    "collection": "countries",
+    "caseType": "business",
+    "color": "#c8b593",
+    "price": 25,
+    "charms": [
+      {"category": "flags", "id": 34, "x": 0.32, "y": 0.23, "rotate": -4},
+      {"category": "bronze", "id": 16, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "bronze", "id": 19, "x": 0.32, "y": 0.5, "rotate": 0},
+      {"category": "colorful", "id": 56, "x": 0.68, "y": 0.5, "rotate": 0},
+      {"category": "colorful", "id": 57, "x": 0.32, "y": 0.77, "rotate": -8},
+      {"category": "colorful", "id": 72, "x": 0.68, "y": 0.77, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "australia",
+    "name": "Australia",
+    "description": "Kangaroos, koalas and a surfboard.",
+    "collection": "countries",
+    "caseType": "economy",
+    "color": "#9cb4b8",
+    "price": 15,
+    "charms": [
+      {"category": "flags", "id": 36, "x": 0.29, "y": 0.19, "rotate": -4},
+      {"category": "colorful", "id": 104, "x": 0.7, "y": 0.2, "rotate": 4},
+      {"category": "bronze", "id": 31, "x": 0.5, "y": 0.34, "rotate": 8},
+      {"category": "bronze", "id": 13, "x": 0.28, "y": 0.48, "rotate": 0},
+      {"category": "bronze", "id": 14, "x": 0.27, "y": 0.73, "rotate": 0}
+    ]
   }
 ]
