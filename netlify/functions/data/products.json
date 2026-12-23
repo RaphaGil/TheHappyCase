@@ -920,6 +920,14 @@
         "subCategory": "nature"
       },
       {
+        "id": 104,
+        "name": "Beach Sign",
+        "src": "/images/ColorfulPins/beachsign.webp",
+        "price": 2,
+        "size": 0.55,
+        "subCategory": "nature"
+      },
+      {
         "id": 87,
         "name": "Surfboard",
         "src": "/images/ColorfulPins/surfboard.webp",
@@ -941,6 +949,14 @@
         "src": "/images/ColorfulPins/beer.webp",
         "price": 2,
         "size": 0.55,
+        "subCategory": "drinks"
+      },
+      {
+        "id": 101,
+        "name": "Beer Mug",
+        "src": "/images/ColorfulPins/beermug.webp",
+        "price": 2,
+        "size": 0.5,
         "subCategory": "drinks"
       },
       {
@@ -1063,6 +1079,14 @@
         "subCategory": "animal"
       },
       {
+        "id": 102,
+        "name": "White Cat",
+        "src": "/images/ColorfulPins/whitecat.webp",
+        "price": 2,
+        "size": 0.4,
+        "subCategory": "animal"
+      },
+      {
         "id": 43,
         "name": "White Dog",
         "src": "/images/ColorfulPins/whitedog.webp",
@@ -1084,6 +1108,14 @@
         "src": "/images/ColorfulPins/dog.webp",
         "price": 2,
         "size": 0.5,
+        "subCategory": "animal"
+      },
+      {
+        "id": 103,
+        "name": "Dog Bone",
+        "src": "/images/ColorfulPins/dogbone.webp",
+        "price": 2,
+        "size": 0.45,
         "subCategory": "animal"
       },
       {
