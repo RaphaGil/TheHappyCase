@@ -8,7 +8,6 @@ export const routes = {
   dashboard: '/dashboard',
   customPassportHolder: '/custom-passport',
   readyMade: '/ready-made',
-  designIdeas: '/design-ideas',
   paymentSuccess: '/payment-success',
   checkout: '/checkout',
   cart: '/cart',

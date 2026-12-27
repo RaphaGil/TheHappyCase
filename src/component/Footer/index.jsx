@@ -28,7 +28,6 @@ const COLUMNS = [
       { href: '/ready-made', label: 'Ready to go' },
       { href: '/passport-cases', label: 'Passport cases' },
       { href: '/charms', label: 'Charms' },
-      { href: '/design-ideas', label: 'Design ideas' },
     ],
   },
   {

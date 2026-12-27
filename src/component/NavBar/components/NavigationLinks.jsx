@@ -10,7 +10,6 @@ const links = [
   { href: '/ready-made', label: 'Ready to Go' },
   { href: '/passport-cases', label: 'Passport Cases' },
   { href: '/charms', label: 'Charms' },
-  { href: '/design-ideas', label: 'Design Ideas' },
 ];
 
 const isActive = (pathname, href) =>

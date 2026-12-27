@@ -10,7 +10,7 @@ const COLLECTIONS = [
   { label: 'Colourful charms', sub: 'Bright & playful', href: '/charms/colorful', image: designIdeasImages[0] },
   { label: 'Bronze charms', sub: 'Timeless & elegant', href: '/charms/bronze', image: designIdeasImages[1] },
   { label: 'Flag charms', sub: 'Every place you love', href: '/charms/flags', image: designIdeasImages[3] },
-  { label: 'Design ideas', sub: 'Get inspired', href: '/design-ideas', image: designIdeasImages[2] },
+  { label: 'Ready to go', sub: 'Already designed for you', href: '/ready-made', image: designIdeasImages[2] },
 ];
 
 const ShopByCollection = () => (

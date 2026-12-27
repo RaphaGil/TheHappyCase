@@ -663,6 +663,22 @@
         "subCategory": "travel"
       },
       {
+        "id": 67,
+        "name": "Backpack",
+        "src": "/images/ColorfulPins/backpack.webp",
+        "price": 2,
+        "size": 0.55,
+        "subCategory": "travel"
+      },
+      {
+        "id": 93,
+        "name": "Green Backpack",
+        "src": "/images/ColorfulPins/greenbackpack.webp",
+        "price": 2,
+        "size": 0.5,
+        "subCategory": "travel"
+      },
+      {
         "id": 81,
         "name": "Brown Briefcase",
         "src": "/images/ColorfulPins/brownbriefcase.webp",
@@ -695,27 +711,11 @@
         "subCategory": "travel"
       },
       {
-        "id": 84,
-        "name": "Sailboat",
-        "src": "/images/ColorfulPins/sailboat.webp",
-        "price": 2,
-        "size": 0.65,
-        "subCategory": "travel"
-      },
-      {
         "id": 85,
         "name": "Balloon House",
         "src": "/images/ColorfulPins/balloonhouse.webp",
         "price": 2,
         "size": 0.75,
-        "subCategory": "travel"
-      },
-      {
-        "id": 86,
-        "name": "Lighthouse",
-        "src": "/images/ColorfulPins/lighthouse.webp",
-        "price": 2,
-        "size": 0.65,
         "subCategory": "travel"
       },
       {
@@ -864,6 +864,14 @@
         "subCategory": "nature"
       },
       {
+        "id": 48,
+        "name": "Rainbow",
+        "src": "/images/ColorfulPins/rainbow.webp",
+        "price": 2,
+        "size": 0.8,
+        "subCategory": "nature"
+      },
+      {
         "id": 28,
         "name": "Wave",
         "src": "/images/ColorfulPins/wave.webp",
@@ -880,28 +888,28 @@
         "subCategory": "nature"
       },
       {
-        "id": 48,
-        "name": "Rainbow",
-        "src": "/images/ColorfulPins/rainbow.webp",
+        "id": 87,
+        "name": "Surfboard",
+        "src": "/images/ColorfulPins/surfboard.webp",
         "price": 2,
-        "size": 0.8,
+        "size": 0.75,
         "subCategory": "nature"
       },
       {
-        "id": 49,
-        "name": "Sun",
-        "src": "/images/ColorfulPins/sun.webp",
+        "id": 84,
+        "name": "Sailboat",
+        "src": "/images/ColorfulPins/sailboat.webp",
         "price": 2,
-        "size": 0.6,
-        "subCategory": "nature"
+        "size": 0.65,
+        "subCategory": "travel"
       },
       {
-        "id": 56,
-        "name": "Sunny",
-        "src": "/images/ColorfulPins/sunny.webp",
+        "id": 86,
+        "name": "Lighthouse",
+        "src": "/images/ColorfulPins/lighthouse.webp",
         "price": 2,
-        "size": 0.6,
-        "subCategory": "nature"
+        "size": 0.65,
+        "subCategory": "travel"
       },
       {
         "id": 52,
@@ -928,14 +936,6 @@
         "subCategory": "nature"
       },
       {
-        "id": 87,
-        "name": "Surfboard",
-        "src": "/images/ColorfulPins/surfboard.webp",
-        "price": 2,
-        "size": 0.75,
-        "subCategory": "nature"
-      },
-      {
         "id": 57,
         "name": "Flip Flop",
         "src": "/images/ColorfulPins/fliflop.webp",
@@ -944,19 +944,35 @@
         "subCategory": "travel"
       },
       {
+        "id": 49,
+        "name": "Sun",
+        "src": "/images/ColorfulPins/sun.webp",
+        "price": 2,
+        "size": 0.6,
+        "subCategory": "nature"
+      },
+      {
+        "id": 56,
+        "name": "Sunny",
+        "src": "/images/ColorfulPins/sunny.webp",
+        "price": 2,
+        "size": 0.6,
+        "subCategory": "nature"
+      },
+      {
+        "id": 58,
+        "name": "Flamingos",
+        "src": "/images/ColorfulPins/flamingos.webp",
+        "price": 2,
+        "size": 0.85,
+        "subCategory": "animal"
+      },
+      {
         "id": 12,
         "name": "Beer",
         "src": "/images/ColorfulPins/beer.webp",
         "price": 2,
         "size": 0.55,
-        "subCategory": "drinks"
-      },
-      {
-        "id": 101,
-        "name": "Beer Mug",
-        "src": "/images/ColorfulPins/beermug.webp",
-        "price": 2,
-        "size": 0.5,
         "subCategory": "drinks"
       },
       {
@@ -1119,14 +1135,6 @@
         "subCategory": "animal"
       },
       {
-        "id": 58,
-        "name": "Flamingos",
-        "src": "/images/ColorfulPins/flamingos.webp",
-        "price": 2,
-        "size": 0.85,
-        "subCategory": "animal"
-      },
-      {
         "id": 8,
         "name": "Football",
         "src": "/images/ColorfulPins/football.webp",
@@ -1241,22 +1249,6 @@
         "size": 0.5,
         "subCategory": "camera",
         "hidden": true
-      },
-      {
-        "id": 67,
-        "name": "Backpack",
-        "src": "/images/ColorfulPins/backpack.webp",
-        "price": 2,
-        "size": 0.55,
-        "subCategory": "travel"
-      },
-      {
-        "id": 93,
-        "name": "Green Backpack",
-        "src": "/images/ColorfulPins/greenbackpack.webp",
-        "price": 2,
-        "size": 0.5,
-        "subCategory": "travel"
       },
       {
         "id": 94,

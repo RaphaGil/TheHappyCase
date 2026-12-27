@@ -31,10 +31,6 @@ const PAGE_META = {
     title: 'Custom Passport Holder | Design Your Own | The Happy Case',
     description: 'Design your custom passport holder online. Choose from Economy, First Class, or Business Class styles. Add personalized charms, flags, and text. Create a unique passport case that reflects your travel style.',
   },
-  '/design-ideas': {
-    title: 'Passport Case Design Ideas | The Happy Case',
-    description: 'Browse 40+ passport case design ideas and inspiration. Explore our gallery of custom passport holders featuring personalized charms, bronze pins, colorful designs, and unique travel-themed patterns. Get inspired to create your own custom passport cover.',
-  },
   '/passport-cases': {
     title: 'Passport Cases | Economy, First Class & Business Class | The Happy Case',
     description: 'Shop premium passport cases in 3 styles: Economy, First Class, and Business Class. Choose from multiple colors, RFID protection, and personalize with charms and custom text. Water-resistant passport holders with card slots and boarding pass pockets. Perfect travel accessories.',

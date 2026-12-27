@@ -116,7 +116,14 @@ force = true
 
 [[redirects]]
 from = "/DesignIdeas"
-to = "/design-ideas"
+to = "/ready-made"
+status = 301
+force = true
+
+# Page removed: send old links to the ready-made designs
+[[redirects]]
+from = "/design-ideas"
+to = "/ready-made"
 status = 301
 force = true
 
