@@ -75,7 +75,8 @@
 import { getApiUrl } from './apiConfig';
 
 export const createPaymentIntent = async (paymentData) => {
-  const { amount, currency = 'gbp', items, customerInfo } = paymentData;
+  // Pass `clientSecret` to change the amount of a payment that already exists
+  const { amount, currency = 'gbp', items, customerInfo, clientSecret, deliveryMethod, deliveryCountry } = paymentData;
 
   if (!amount || amount <= 0) {
     throw new Error('Amount is required and must be greater than 0');
@@ -94,6 +95,9 @@ export const createPaymentIntent = async (paymentData) => {
       currency,
       items,
       customerInfo,
+      clientSecret,
+      deliveryMethod,
+      deliveryCountry,
     };
     
     const response = await fetch(apiUrl, {

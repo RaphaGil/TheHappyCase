@@ -13,19 +13,11 @@ const videoMp4Src = normalizeImagePath('/assets/videos/hero.mp4');
 const videoWebmSrc = normalizeImagePath('/assets/videos/hero.webm');
 const heroFallbackImage = normalizeImagePath('/images/heroimage.png');
 const heroImageWebP = normalizeImagePath('/images/heroimage.webp');
-const CHRISTMAS_CHARMS = [
-  { src: '/images/ColorfulPins/christmas.webp', name: 'Christmas Tree' },
-  { src: '/images/ColorfulPins/merrychristmas.webp', name: 'Merry Christmas' },
+const ETSY_SHOP_URL = 'https://www.etsy.com/shop/TheHappyCaseShop';
+const READY_MADE_PREVIEWS = [
+  { src: '/images/ReadyDesigns/usa.webp', name: 'USA' },
+  { src: '/images/ReadyDesigns/london.webp', name: 'London' },
 ];
-
-// Deterministic snowflakes (same on server and client, so no hydration mismatch)
-const SNOWFLAKES = Array.from({ length: 40 }, (_, i) => ({
-  left: (i * 37) % 100,
-  size: 2 + ((i * 7) % 5),
-  duration: 8 + ((i * 13) % 10),
-  delay: -((i * 11) % 18),
-  drift: ((i * 17) % 60) - 30,
-}));
 
 // TEMP: hide hero media for speed testing
 const HIDE_HOME_IMAGES_FOR_TEST = false;
@@ -111,25 +103,6 @@ function Hero() {
         )}
         {/* Readability: soft neutral shade behind the text (left on desktop, bottom on mobile) */}
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/35 to-transparent md:bg-gradient-to-r md:from-black/60 md:via-black/20 md:to-transparent"></div>
-        {/* Falling snow */}
-        <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true">
-          {SNOWFLAKES.map((flake, i) => (
-            <span
-              key={i}
-              className="hero-snowflake"
-              style={{
-                left: `${flake.left}%`,
-                width: `${flake.size}px`,
-                height: `${flake.size}px`,
-                animationDuration: `${flake.duration}s`,
-                animationDelay: `${flake.delay}s`,
-                '--snow-drift': `${flake.drift}px`,
-              }}
-            />
-          ))}
-        </div>
-        {/* String of Christmas lights along the top edge */}
-        <div className="hero-garland absolute top-0 left-0 right-0 h-1.5 z-20" aria-hidden="true"></div>
       </div>
 
       {/* Hero content */}
@@ -139,10 +112,14 @@ function Hero() {
             buttonVisible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
           }`}
         >
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-sm font-inter sm:text-sm">
-            <span aria-hidden="true">🎄</span>
-            The perfect Christmas gift
-          </p>
+          <Link
+            href="/shipping"
+            className="mb-4 inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-xs font-semibold text-[#30279f] shadow-lg transition-colors hover:bg-[#fffbd6] font-inter sm:text-sm"
+          >
+            <span className="rounded-full bg-[#30279f] px-2.5 py-1 text-[11px] uppercase tracking-wide text-white">New</span>
+            We now ship to the USA
+            <img src={normalizeImagePath('/images/Flags/eua.webp')} alt="" className="h-5 w-auto" width="28" height="20" decoding="async" />
+          </Link>
 
           <h1 className="text-display" style={{ textShadow: '0 2px 16px rgba(0,0,0,0.35)' }}>
             Create your own{' '}
@@ -174,43 +151,38 @@ function Hero() {
             </Link>
           </div>
 
-          <p className="mt-5 text-xs text-white/70 font-inter">
-            UK orders only. Ordering from abroad? Visit our{' '}
+          <p className="mt-5 max-w-[17rem] text-sm text-white/90 font-inter sm:max-w-none">
+            We deliver to the UK and USA. In another country?{' '}
             <a
-              href="https://www.etsy.com/shop/TheHappyCaseShop"
+              href={ETSY_SHOP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-white underline decoration-[#ffd93d] underline-offset-2 hover:text-[#ffd93d]"
             >
-              Etsy shop
+              Buy on Etsy
             </a>
-            .
           </p>
         </div>
 
-        {/* New Christmas charms card: floats bottom-right on desktop */}
-        <button
-          type="button"
-          onClick={handleStartDesigning}
-          aria-label="New Christmas charms – start designing your case"
+        {/* Ready-made designs card: floats bottom-right on desktop */}
+        <Link
+          href="/ready-made"
           className={`absolute bottom-8 right-8 hidden items-center gap-4 rounded-2xl bg-white/95 p-3 pr-5 text-left shadow-2xl transition-all duration-700 ease-out hover:-translate-y-1 lg:flex ${
             buttonVisible ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <span className="hero-garland absolute left-3 right-3 top-0 h-1 rounded-full" aria-hidden="true"></span>
-          <div className="flex gap-2">
-            {CHRISTMAS_CHARMS.map((charm) => (
-              <span key={charm.name} className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#fff6b8] p-1.5">
-                <img src={normalizeImagePath(charm.src)} alt={charm.name} className="h-full w-full object-contain" width="56" height="56" decoding="async" />
+          <span className="flex gap-2">
+            {READY_MADE_PREVIEWS.map((design) => (
+              <span key={design.name} className="flex h-20 w-16 items-center justify-center rounded-xl bg-[#fff6b8] p-1">
+                <img src={normalizeImagePath(design.src)} alt={`${design.name} ready-made passport case`} className="h-full w-full object-contain" width="64" height="80" decoding="async" />
               </span>
             ))}
-          </div>
-          <span>
-            <span className="rounded-full bg-[#c81e3a] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white font-inter">New</span>
-            <span className="mt-1 block text-sm font-semibold text-[#30279f] font-inter">Christmas charms ❄️</span>
-            <span className="block text-xs text-gray-500 font-inter">Add them to your design →</span>
           </span>
-        </button>
+          <span>
+            <span className="block text-sm font-semibold text-[#30279f] font-inter">Ready-made designs</span>
+            <span className="block text-xs text-gray-600 font-inter">Choose one, we make it for you →</span>
+          </span>
+        </Link>
       </div>
     </section>
   );

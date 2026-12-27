@@ -14,6 +14,7 @@
 
 const { Resend } = require("resend");
 const { createClient } = require("@supabase/supabase-js");
+const { UNSUPPORTED_COUNTRY_ERROR, isSupportedCountry, isUS, isExpress, getDeliveryName, getShippingCost, getDeliveryEstimate } = require("./utils/shipping.cjs");
 const { getResendFromEmail, getResendReplyToEmail } = require("./utils/getFromEmail.cjs");
 const { buildOrderItemsEmailHtml, formatGBP, escapeHtml } = require("./utils/buildOrderItemsEmailHtml.cjs");
 
@@ -61,12 +62,11 @@ exports.handler = async (event) => {
     return jsonResponse(400, { success: false, error: `Invalid email format: ${email}` });
   }
 
-  // UK-only guard, mirroring server.js behaviour
-  const country = (customerInfo?.address?.country || "").toUpperCase();
-  if (country && country !== "GB" && country !== "UK") {
+  const country = customerInfo?.address?.country;
+  if (!isSupportedCountry(country)) {
     return jsonResponse(400, {
       success: false,
-      error: "We currently only ship to the United Kingdom. Please use a UK delivery address.",
+      error: UNSUPPORTED_COUNTRY_ERROR,
     });
   }
 
@@ -83,8 +83,10 @@ exports.handler = async (event) => {
 
   let computedShipping = typeof shippingCost === "number" ? shippingCost : 0;
   if (!shippingCost && items && items.length > 0) {
-    computedShipping = 3; // Flat UK shipping
+    computedShipping = getShippingCost(items, country, customerInfo.deliveryMethod);
   }
+
+  const shippingLabel = isExpress(customerInfo.deliveryMethod) ? getDeliveryName(country, customerInfo.deliveryMethod) : "Shipping";
 
   const computedTotal =
     typeof totalWithShipping === "number"
@@ -252,7 +254,7 @@ exports.handler = async (event) => {
                   <td style="padding:12px 14px;text-align:right;font-weight:700;color:#0f172a;">${formatGBP(computedSubtotal)}</td>
                 </tr>
                 <tr>
-                  <td style="padding:0 14px 12px;text-align:right;color:#475569;">Shipping</td>
+                  <td style="padding:0 14px 12px;text-align:right;color:#475569;">${shippingLabel}</td>
                   <td style="padding:0 14px 12px;text-align:right;font-weight:700;color:#0f172a;">${formatGBP(computedShipping)}</td>
                 </tr>
                 <tr>
@@ -271,7 +273,8 @@ exports.handler = async (event) => {
           <h2 style="margin:22px 0 10px;font-size:16px;color:#1e40af;">What’s next?</h2>
           <div style="border:1px solid #bfdbfe;border-radius:12px;background:#ffffff;padding:16px;color:#0f172a;font-size:14px;line-height:1.6;">
             <p style="margin:0 0 10px;">Your order will be processed within 2-3 business days. You will receive a shipping confirmation email with tracking details once your items are dispatched.</p>
-            <p style="margin:0;"><strong>Estimated delivery:</strong> 3-5 business days</p>
+            <p style="margin:0;"><strong>Estimated delivery:</strong> ${getDeliveryEstimate(country, customerInfo.deliveryMethod)}</p>${isUS(country) ? `
+            <p style="margin:10px 0 0;">All customs duties, taxes and fees are included. You won’t need to pay anything extra.</p>` : ""}
           </div>
 
           <p style="margin:22px 0 0;color:#475569;font-size:12px;text-align:center;">
@@ -318,8 +321,9 @@ exports.handler = async (event) => {
     }),
     "",
     `Subtotal: £${computedSubtotal.toFixed(2)}`,
-    `Shipping: £${computedShipping.toFixed(2)}`,
+    `${shippingLabel}: £${computedShipping.toFixed(2)}`,
     `Total:    £${computedTotal.toFixed(2)}`,
+    isUS(country) ? "All customs duties, taxes and fees are included. You won't need to pay anything extra." : null,
     "",
     `View your order: ${viewOrderUrl}`,
     "",

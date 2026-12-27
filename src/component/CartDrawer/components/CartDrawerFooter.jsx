@@ -1,14 +1,23 @@
 'use client';
 
-import React from 'react';
-import Link from 'next/link';
+import React, { useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-
-// Flat UK delivery charge; keep in sync with UK_FLAT_SHIPPING_GBP in Checkout/index.jsx
-const UK_DELIVERY_GBP = 3;
+import { useCart } from '@/context/CartContext';
+import {
+  CASE_REQUIRED,
+  UK_DELIVERY_GBP,
+  UK_EXPRESS_DELIVERY_GBP,
+  US_DELIVERY_MORE_CASES_GBP,
+  US_DELIVERY_ONE_CASE_GBP,
+  US_EXPRESS_DELIVERY_GBP,
+  hasCase,
+} from '@/utils/shipping';
 
 const CartDrawerFooter = ({ totalPrice, formatPrice, cartLength, onClose }) => {
   const router = useRouter();
+  const { cart } = useCart();
+  const canCheckout = hasCase(cart);
+  const [showDelivery, setShowDelivery] = useState(false);
   const pathname = usePathname();
 
   const handleContinueShopping = () => {
@@ -23,13 +32,7 @@ const CartDrawerFooter = ({ totalPrice, formatPrice, cartLength, onClose }) => {
 
   const handleCheckout = () => {
     onClose();
-    router.push('/checkout');
-  };
-
-  const handleShippingClick = (event) => {
-    event.preventDefault();
-    onClose();
-    router.push('/shipping');
+    router.push(canCheckout ? '/checkout' : '/passport-cases/economy');
   };
 
   // Nothing to summarise when the basket is empty; the empty state has its own buttons
@@ -37,25 +40,45 @@ const CartDrawerFooter = ({ totalPrice, formatPrice, cartLength, onClose }) => {
 
   return (
     <div className="flex-shrink-0 border-t border-[#30279f]/10 bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 shadow-[0_-8px_24px_rgba(48,39,159,0.06)]">
-      <dl className="space-y-1.5 text-sm font-inter">
-        <div className="flex items-baseline justify-between text-gray-700">
-          <dt>Subtotal</dt>
-          <dd className="tabular-nums">{formatPrice(totalPrice)}</dd>
-        </div>
-        <div className="flex items-baseline justify-between text-gray-700">
-          <dt>
-            <Link href="/shipping" className="underline decoration-gray-300 underline-offset-2 hover:text-[#30279f]" onClick={handleShippingClick}>
-              UK delivery
-            </Link>{' '}
-            <span className="text-gray-500">(2–4 days)</span>
-          </dt>
-          <dd className="tabular-nums">{formatPrice(UK_DELIVERY_GBP)}</dd>
-        </div>
-        <div className="flex items-baseline justify-between border-t border-[#30279f]/10 pt-2.5">
-          <dt className="text-base font-semibold text-gray-900">Total</dt>
-          <dd className="text-xl font-semibold tabular-nums text-gray-900">{formatPrice(totalPrice + UK_DELIVERY_GBP)}</dd>
-        </div>
-      </dl>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-base font-semibold text-gray-900 font-inter">
+          Total{' '}
+          <button
+            type="button"
+            onClick={() => setShowDelivery((open) => !open)}
+            aria-expanded={showDelivery}
+            aria-controls="basket-delivery-info"
+            className="ml-1 text-sm font-medium text-[#30279f] underline underline-offset-2 hover:text-[#1f1878]"
+          >
+            plus delivery
+          </button>
+        </p>
+        <p className="text-xl font-semibold tabular-nums text-gray-900 font-inter">{formatPrice(totalPrice)}</p>
+      </div>
+
+      {showDelivery && (
+        <dl id="basket-delivery-info" className="mt-3 space-y-3 rounded-2xl bg-[#eef0ff] px-4 py-3 text-sm text-gray-800 font-inter">
+          <div>
+            <dt className="font-semibold text-[#30279f]">United Kingdom</dt>
+            <dd>£{UK_DELIVERY_GBP} per order, arrives in 2–4 days</dd>
+            <dd>£{UK_EXPRESS_DELIVERY_GBP.toFixed(2)} for next business day delivery, arrives 1 business day after dispatch</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-[#30279f]">United States</dt>
+            <dd>
+              £{US_DELIVERY_ONE_CASE_GBP} for one case, £{US_DELIVERY_MORE_CASES_GBP} for two or more. Arrives in 10–15 business days after dispatch.
+            </dd>
+            <dd>£{US_EXPRESS_DELIVERY_GBP} for express delivery, arrives in 3–4 business days after dispatch</dd>
+            <dd className="mt-1">All taxes and fees included, nothing extra to pay.</dd>
+          </div>
+        </dl>
+      )}
+
+      {!canCheckout && (
+        <p className="mt-3 rounded-2xl bg-[#fff8d6] px-4 py-3 text-sm text-gray-800 font-inter" role="status">
+          {CASE_REQUIRED}
+        </p>
+      )}
 
       <div className="mt-4 flex flex-col gap-2.5">
         <button
@@ -63,11 +86,17 @@ const CartDrawerFooter = ({ totalPrice, formatPrice, cartLength, onClose }) => {
           disabled={cartLength === 0}
           onClick={handleCheckout}
         >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="5" y="11" width="14" height="9" rx="2" />
-            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-          </svg>
-          Checkout securely
+          {canCheckout ? (
+            <>
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              </svg>
+              Checkout securely
+            </>
+          ) : (
+            'Choose a passport case'
+          )}
         </button>
         <button className="btn-happy btn-soft w-full py-3 text-sm font-inter" onClick={handleContinueShopping}>
           Continue shopping

@@ -1,4 +1,5 @@
 const Stripe = require("stripe");
+const { UNSUPPORTED_COUNTRY_ERROR, CASE_REQUIRED_ERROR, isSupportedCountry, hasCase, getDeliveryName } = require("./utils/shipping.cjs");
 
 const toTitleCase = (value) =>
   String(value || "")
@@ -95,7 +96,7 @@ exports.handler = async (event) => {
   try {
     // Initialize Stripe with validation
     const stripe = getStripeInstance();
-    const { amount, currency, items, customerInfo } = JSON.parse(event.body || "{}");
+    const { amount, currency, items, customerInfo, clientSecret, deliveryMethod, deliveryCountry } = JSON.parse(event.body || "{}");
 
     // Validate required fields
     if (!amount || amount <= 0) {
@@ -109,7 +110,18 @@ exports.handler = async (event) => {
       };
     }
 
-    // UK only - force GBP
+    if (!hasCase(items)) {
+      return {
+        statusCode: 400,
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ error: CASE_REQUIRED_ERROR }),
+      };
+    }
+
+    // All prices are in GBP
     const resolvedCurrency = "gbp";
     const roundedAmount = Math.round(amount);
 
@@ -197,10 +209,16 @@ exports.handler = async (event) => {
         description.length > 1000 ? description.substring(0, 997) + "…" : description;
     }
 
-    // UK only - validate shipping address
+    // Shown in Stripe, and used by stripe-webhook when it has to save the order itself
+    if (deliveryMethod === "express" || deliveryMethod === "standard") {
+      paymentIntentParams.metadata = { ...paymentIntentParams.metadata, delivery_method: deliveryMethod };
+      if (deliveryMethod === "express") {
+        paymentIntentParams.description = `${getDeliveryName(deliveryCountry, deliveryMethod).toUpperCase()}\n${paymentIntentParams.description || ""}`.slice(0, 1000);
+      }
+    }
+
     if (customerInfo?.address) {
-      const country = (customerInfo.address.country || "").toUpperCase();
-      if (country && country !== "GB" && country !== "UK") {
+      if (!isSupportedCountry(customerInfo.address.country)) {
         return {
           statusCode: 400,
           headers: {
@@ -208,7 +226,7 @@ exports.handler = async (event) => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            error: "We currently only ship to the United Kingdom. Please use a UK delivery address.",
+            error: UNSUPPORTED_COUNTRY_ERROR,
           }),
         };
       }
@@ -225,7 +243,22 @@ exports.handler = async (event) => {
       };
     }
 
-    const paymentIntent = await stripe.paymentIntents.create(paymentIntentParams);
+    let paymentIntent;
+    if (clientSecret) {
+      // The basket or delivery country changed during checkout: update the same payment.
+      // The secret is only known to the customer paying, so it proves the payment is theirs.
+      const existing = await stripe.paymentIntents.retrieve(String(clientSecret).split("_secret_")[0]);
+      if (existing.client_secret !== clientSecret) throw new Error("Payment not found");
+
+      const { amount: newAmount, metadata = {}, description } = paymentIntentParams;
+      delete metadata.orderId; // keep the original one
+      for (const key of Object.keys(existing.metadata || {})) {
+        if (/^item_\d+$/.test(key) && !(key in metadata)) metadata[key] = ""; // removed from the basket
+      }
+      paymentIntent = await stripe.paymentIntents.update(existing.id, { amount: newAmount, metadata, description });
+    } else {
+      paymentIntent = await stripe.paymentIntents.create(paymentIntentParams);
+    }
 
     return {
       statusCode: 200,

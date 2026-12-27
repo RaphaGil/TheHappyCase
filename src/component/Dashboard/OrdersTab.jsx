@@ -539,6 +539,11 @@ const OrdersTab = ({ orders, loadingOrders, ordersError, onRefresh }) => {
                     >
                       {isRefunded(order) ? 'Refunded' : isDispatched(order) ? 'Dispatched' : (order.status || 'unknown')}
                     </span>
+                    {order.metadata?.delivery_method === 'express' && (
+                      <span className="px-2 py-1 text-xs font-semibold rounded bg-orange-100 text-orange-900">
+                        {order.shipping_address?.country === 'US' ? 'USA express delivery' : 'Next day delivery'}
+                      </span>
+                    )}
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-sm text-gray-600">
                     <div>
@@ -843,6 +848,14 @@ const OrdersTab = ({ orders, loadingOrders, ordersError, onRefresh }) => {
                         <div>
                           {shippingAddress.postal_code} {shippingAddress.country}
                         </div>
+                        {order.metadata?.delivery_method && (
+                          <div className="pt-1">
+                            <span className="font-medium">Delivery:</span>{' '}
+                            {order.metadata.delivery_method !== 'express' && 'Standard'}
+                            {order.metadata.delivery_method === 'express' &&
+                              (shippingAddress.country === 'US' ? 'USA express, 3–4 business days (£38)' : 'Next business day (£7.30)')}
+                          </div>
+                        )}
                       </div>
                     ) : (
                       <p className="text-sm text-gray-500">No shipping address provided</p>

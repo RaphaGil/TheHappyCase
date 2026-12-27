@@ -1,7 +1,13 @@
 import React from 'react';
+import { US_FEES_INCLUDED, isExpress } from '@/utils/shipping';
 
 const ShippingInfo = ({ customerInfo }) => {
   const hasName = customerInfo && (customerInfo.name || customerInfo.surname);
+  const isUS = customerInfo?.address?.country === 'US';
+  let estimate = '3-5 business days';
+  const express = isExpress(customerInfo?.deliveryMethod);
+  if (isUS) estimate = express ? '3-4 business days after dispatch' : '10-15 business days after dispatch';
+  else if (express) estimate = '1 business day after dispatch';
   const fullName = hasName
     ? [customerInfo.name, customerInfo.surname].filter(Boolean).join(' ')
     : '';
@@ -37,7 +43,7 @@ const ShippingInfo = ({ customerInfo }) => {
                 {customerInfo.address.line1}
                 {customerInfo.address.line2 && <><br />{customerInfo.address.line2}</>}
                 <br />
-                {customerInfo.address.city} {customerInfo.address.postal_code}
+                {[customerInfo.address.city, customerInfo.address.state, customerInfo.address.postal_code].filter(Boolean).join(' ')}
                 <br />
                 {customerInfo.address.country}
               </p>
@@ -54,8 +60,9 @@ const ShippingInfo = ({ customerInfo }) => {
           once your items are dispatched.
         </p>
         <p className="text-sm md:text-base text-blue-800 font-inter">
-          <strong>Estimated delivery:</strong> 3-5 business days
+          <strong>Estimated delivery:</strong> {estimate}
         </p>
+        {isUS && <p className="mt-3 text-sm md:text-base text-blue-800 font-inter">{US_FEES_INCLUDED}</p>}
       </div>
     </div>
   );

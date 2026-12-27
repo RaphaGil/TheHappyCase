@@ -3,7 +3,7 @@ import ShippingPolicy from '@/component/ShippingPolicy';
 
 export const metadata = buildMetadata({
   title: "Shipping & Delivery",
-  description: 'UK delivery for personalised passport cases: £3 flat rate, dispatched in 2–3 business days. Ordering from abroad? Shop on our Etsy store.',
+  description: 'Personalised passport case delivery: £3 in the UK, from £14 to the USA with all taxes and fees included. Dispatched in 2–3 business days.',
   path: '/shipping',
 });
 

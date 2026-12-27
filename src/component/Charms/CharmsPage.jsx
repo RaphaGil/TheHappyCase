@@ -205,7 +205,6 @@ const CharmsPage = ({
                   key={index}
                   charm={charm}
                   index={startIndex + index}
-                  onAddToCart={handleAddToCart}
                   isSoldOut={soldOut}
                 />
               );

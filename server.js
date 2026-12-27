@@ -17,6 +17,7 @@ import { getResendFromEmail, getResendReplyToEmail } from "./src/utils/resendFro
 
 const require = createRequire(import.meta.url);
 const { buildAllInventoryItems } = require("./netlify/functions/utils/buildInventoryItems.cjs");
+const { UNSUPPORTED_COUNTRY_ERROR, CASE_REQUIRED_ERROR, isSupportedCountry, isUS, isExpress, getDeliveryName, hasCase, getShippingCost, getDeliveryEstimate } = require("./netlify/functions/utils/shipping.cjs");
 const { buildOrderItemsEmailHtml } = require("./netlify/functions/utils/buildOrderItemsEmailHtml.cjs");
 
 // Load .env.local WITH override so local dev matches Next.js env priority
@@ -321,7 +322,7 @@ app.post("/api/create-payment-intent", async (req, res) => {
     } catch (logError) {
       console.log('   Request body: (unable to stringify)', req.body);
     }
-    const { amount, currency, items, customerInfo } = req.body || {};
+    const { amount, currency, items, customerInfo, clientSecret, deliveryMethod } = req.body || {};
     
     console.log('   Parsed request data:', {
       amount,
@@ -342,11 +343,12 @@ app.post("/api/create-payment-intent", async (req, res) => {
       return sendErrorResponse(400, "Amount must be greater than 0");
     }
 
-    // UK only - validate shipping address if provided
-    const country = (customerInfo?.address?.country || "").toUpperCase();
-    if (country && country !== "GB" && country !== "UK") {
-      console.error("❌ Non-UK address rejected:", country);
-      return sendErrorResponse(400, "We currently only ship to the United Kingdom. Please use a UK delivery address.");
+    if (!hasCase(items)) return sendErrorResponse(400, CASE_REQUIRED_ERROR);
+
+    const country = customerInfo?.address?.country;
+    if (!isSupportedCountry(country)) {
+      console.error("❌ Unsupported delivery country rejected:", country);
+      return sendErrorResponse(400, UNSUPPORTED_COUNTRY_ERROR);
     }
 
     const resolvedCurrency = "gbp";
@@ -383,6 +385,18 @@ app.post("/api/create-payment-intent", async (req, res) => {
       });
       
       return sendErrorResponse(400, `Amount is too small. Minimum amount is ${symbol}${minDisplay}. Your amount is ${symbol}${currentDisplay}.`);
+    }
+
+    // The basket or delivery country changed during checkout: update the same payment
+    if (clientSecret) {
+      const existing = await stripe.paymentIntents.retrieve(String(clientSecret).split("_secret_")[0]);
+      if (existing.client_secret !== clientSecret) throw new Error("Payment not found");
+      const updated = await stripe.paymentIntents.update(existing.id, {
+        amount: roundedAmount,
+        metadata: { item_count: Array.isArray(items) ? items.length : 0, delivery_method: deliveryMethod || '' },
+      });
+      console.log(`✅ Payment intent ${updated.id} updated to ${updated.amount}`);
+      return res.json({ clientSecret: updated.client_secret });
     }
 
     console.log(`💳 Creating payment intent with Stripe: ${roundedAmount} ${resolvedCurrency.toUpperCase()}`);
@@ -530,18 +544,16 @@ app.post("/api/send-order-confirmation", async (req, res) => {
     // Calculate amounts - use passed values or calculate from items and customer info
     const calculatedSubtotal = subtotal !== undefined ? subtotal : (items?.reduce((sum, item) => sum + (item.totalPrice || item.price || 0) * (item.quantity || 1), 0) || 0);
     
-    // UK only - reject non-UK orders
-    const country = (customerInfo?.address?.country || '').toUpperCase();
-    if (country && country !== 'GB' && country !== 'UK') {
-      console.log(`❌ Order rejected: We only ship to the UK. Country: ${country}`);
-      return sendErrorResponse(400, 'We currently only ship to the United Kingdom. Please use a UK delivery address.');
+    const country = customerInfo?.address?.country;
+    if (!isSupportedCountry(country)) {
+      console.log(`❌ Order rejected: unsupported delivery country: ${country}`);
+      return sendErrorResponse(400, UNSUPPORTED_COUNTRY_ERROR);
     }
 
-    // Calculate shipping - UK only, £3
     let calculatedShipping = shippingCost || 0;
     if (!shippingCost && items?.length > 0) {
-      calculatedShipping = 3;
-      console.log(`   Calculated shipping (UK only): £${calculatedShipping.toFixed(2)}`);
+      calculatedShipping = getShippingCost(items, country, customerInfo.deliveryMethod);
+      console.log(`   Calculated shipping: £${calculatedShipping.toFixed(2)}`);
     }
     
     // Calculate total
@@ -732,7 +744,7 @@ app.post("/api/send-order-confirmation", async (req, res) => {
                 </tr>
                 ${calculatedShipping > 0 ? `
                 <tr>
-                  <td style="padding: 8px 12px; text-align: right; color: #6b7280;">Shipping:</td>
+                  <td style="padding: 8px 12px; text-align: right; color: #6b7280;">${isExpress(customerInfo.deliveryMethod) ? getDeliveryName(country, customerInfo.deliveryMethod) : 'Shipping'}:</td>
                   <td style="padding: 8px 12px; text-align: right;">£${calculatedShipping.toFixed(2)}</td>
                 </tr>
                 ` : ''}
@@ -763,8 +775,9 @@ app.post("/api/send-order-confirmation", async (req, res) => {
               Your order will be processed within 1-2 business days. You will receive a shipping confirmation email with tracking details once your items are dispatched.
             </p>
             <p style="margin: 10px 0 0 0; color: #1e3a8a;">
-              <strong>Estimated delivery:</strong> 3-5 business days
+              <strong>Estimated delivery:</strong> ${getDeliveryEstimate(country, customerInfo.deliveryMethod)}
             </p>
+            ${isUS(country) ? `<p style="margin: 10px 0 0 0; color: #1e3a8a;">All customs duties, taxes and fees are included. You won't need to pay anything extra.</p>` : ''}
           </div>
 
           <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; text-align: center; color: #6b7280; font-size: 14px;">
@@ -1262,7 +1275,7 @@ app.post("/api/save-order", async (req, res) => {
       return sendErrorResponse(400, "Items array cannot be empty");
     }
 
-    // Calculate line items + shipping (flat UK rate matches checkout / PaymentIntent)
+    // Calculate line items + shipping (matches checkout / PaymentIntent)
     let itemsSubtotal = 0;
     try {
       itemsSubtotal = items.reduce((sum, item) => {
@@ -1283,9 +1296,7 @@ app.post("/api/save-order", async (req, res) => {
     const shipping =
       typeof shippingFromBody === 'number' && Number.isFinite(shippingFromBody) && shippingFromBody >= 0
         ? shippingFromBody
-        : items.length > 0
-          ? 3
-          : 0;
+        : getShippingCost(items, customerInfo?.address?.country, customerInfo?.deliveryMethod);
     const totalAmount = itemsSubtotal + shipping;
     // Validate and generate order ID
     if (!paymentIntent.id) {
@@ -1671,6 +1682,7 @@ app.post("/api/save-order", async (req, res) => {
       items: itemsWithImages, // JSONB NOT NULL - contains items with Supabase Storage image URLs
       metadata: {
         ...(paymentIntent.metadata || {}),
+        delivery_method: isExpress(customerInfo.deliveryMethod) ? 'express' : 'standard',
         dispatched: false,
         dispatched_at: null,
         customer_first_name: customerInfo.name ? String(customerInfo.name).trim() : null,
@@ -2946,14 +2958,17 @@ async function handleDispatchedUpdate(req, res) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const isUK = country === 'GB' || country === 'UK';
-      const minDays = isUK ? 3 : 10;
-      const maxDays = isUK ? 5 : 15;
+      const express = isExpress(orderData[0]?.metadata?.delivery_method);
+      const minDays = isUK || express ? 3 : 10;
+      const maxDays = isUK ? 5 : express ? 4 : 15;
       const dateFrom = addWorkingDays(today, minDays);
       const dateTo = addWorkingDays(today, maxDays);
       const fmt = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
-      const deliveryEstimate = isUK
+      const deliveryEstimate = express && isUK
+        ? `${fmt(addWorkingDays(today, 1))} (next working day)`
+        : isUK
         ? `between ${fmt(dateFrom)} and ${fmt(dateTo)} (3–5 working days)`
-        : `between ${fmt(dateFrom)} and ${fmt(dateTo)} (10–15 working days, Europe/USA)`;
+        : `between ${fmt(dateFrom)} and ${fmt(dateTo)} (${minDays}–${maxDays} working days)`;
       if (customerEmail) {
         const order = orderData[0];
         const emailResult = await sendDispatchNotificationEmail({

@@ -11,7 +11,7 @@ const Icon = ({ children }) => (
 const ITEMS = [
   {
     title: 'UK delivery in 2–4 days',
-    text: 'Carefully packed and sent from the UK',
+    text: 'USA too, from £14 with all fees included',
     icon: (
       <>
         <path d="M3 7h11v9H3z" />

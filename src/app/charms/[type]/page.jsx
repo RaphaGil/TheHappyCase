@@ -7,19 +7,19 @@ const PAGES = {
     title: 'Colourful Passport Case Charms',
     name: 'Colourful charms',
     description:
-      'Fun, colourful enamel charms for your passport case: planes, globes, suitcases, food, Disney and more. Add them to a personalised case or buy separately.',
+      'Fun, colourful enamel charms for your passport case: planes, globes, suitcases, food, Disney and more. Choose your favourites and we glue them to your personalised case.',
   },
   bronze: {
     title: 'Bronze Passport Case Charms',
     name: 'Bronze charms',
     description:
-      'Classic bronze travel charms for your passport case: landmarks, planes, compasses and more. Add them to a personalised case or buy separately.',
+      'Classic bronze travel charms for your passport case: landmarks, planes, compasses and more. Choose your favourites and we glue them to your personalised case.',
   },
   flags: {
     title: 'Country Flag Charms for Passport Cases',
     name: 'Flag charms',
     description:
-      'Country flag charms to show where you are from or everywhere you have been. Add them to a personalised passport case or buy separately.',
+      'Country flag charms to show where you are from or everywhere you have been. Choose your favourites and we glue them to your personalised passport case.',
   },
 };
 

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { UK_EXPRESS_DELIVERY_GBP, US_DELIVERY_MORE_CASES_GBP, US_DELIVERY_ONE_CASE_GBP, US_EXPRESS_DELIVERY_GBP, US_FEES_INCLUDED } from '@/utils/shipping';
 
 const ShippingInfoModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
@@ -25,10 +26,16 @@ const ShippingInfoModal = ({ isOpen, onClose }) => {
           </button>
         </div>
         <p className="text-xs text-gray-500 font-normal font-inter">
-          We dispatch orders within 2–3 business days. We ship to the United Kingdom only.
+          We dispatch orders within 2–3 business days. We ship to the United Kingdom and the United States.
         </p>
         <p className="text-xs text-gray-500 font-normal font-inter">
           Standard UK delivery is £3 per order. Orders typically arrive within 3–5 business days after dispatch.
+        </p>
+        <p className="text-xs text-gray-500 font-normal font-inter">
+          UK next business day delivery is £{UK_EXPRESS_DELIVERY_GBP.toFixed(2)} and arrives 1 business day after dispatch.
+        </p>
+        <p className="text-xs text-gray-500 font-normal font-inter">
+          USA delivery is £{US_DELIVERY_ONE_CASE_GBP} for one case, or £{US_DELIVERY_MORE_CASES_GBP} for two or more, and arrives within 10–15 business days after dispatch. USA express delivery is £{US_EXPRESS_DELIVERY_GBP} and arrives within 3–4 business days after dispatch. {US_FEES_INCLUDED}
         </p>
         <div className="flex justify-end">
           <Link

@@ -149,6 +149,7 @@ async function saveOrderFromPaymentIntent(supabase, pi) {
       dispatched_at: null,
       payment_method: pi.payment_method?.type || pi.payment_method_types?.[0] || null,
       saved_from: "stripe_webhook",
+      delivery_method: pi.metadata?.delivery_method || null,
       customer_first_name: customer.firstName || null,
       customer_surname: customer.surname || null,
     },

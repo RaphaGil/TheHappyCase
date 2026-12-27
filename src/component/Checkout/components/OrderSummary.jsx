@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import OrderSummaryItem from './OrderSummaryItem';
+import { US_FEES_INCLUDED } from '@/utils/shipping';
 
 const OrderSummary = ({ 
   cart, 
@@ -17,6 +18,8 @@ const OrderSummary = ({
   onRemove,
   itemErrors
 }) => {
+  const isUS = Boolean(shippingLabel?.startsWith('United States'));
+
   return (
     <div className="flex flex-col h-full min-h-0 mt-4">
       {/* Scrollable items list */}
@@ -53,7 +56,7 @@ const OrderSummary = ({
           
           <div className="flex justify-between text-sm font-normal text-gray-700 font-inter">
             <span className="flex items-center gap-1.5">
-              Shipping ({shippingLabel})
+              Delivery{shippingLabel && ` (${shippingLabel})`}
               <button
                 type="button"
                 onClick={onShowShippingInfo}
@@ -63,20 +66,26 @@ const OrderSummary = ({
                 ?
               </button>
             </span>
-            <span className="font-medium text-gray-900 font-inter">
-              {shippingCost === 0 ? 'Free' : formatPrice(shippingCost)}
-            </span>
+            {shippingLabel ? (
+              <span className="font-medium text-gray-900 font-inter">{formatPrice(shippingCost)}</span>
+            ) : (
+              <span className="text-gray-500 font-inter">Choose your country</span>
+            )}
           </div>
         </div>
         
         <div className="flex justify-between py-4 border-t border-gray-200 mt-4 pt-4">
-          <span className="text-base font-medium text-gray-900 font-inter ">Total</span>
+          <span className="text-base font-medium text-gray-900 font-inter">
+            Total{!shippingLabel && <span className="ml-1.5 text-sm font-normal text-gray-500">plus delivery</span>}
+          </span>
           <span className="text-xl font-semibold text-gray-900 font-inter">{formatPrice(totalWithShipping)}</span>
         </div>
        
         <div className="mt-4 pt-4 border-t border-gray-100">
           <p className="text-xs text-gray-500 font-normal font-inter leading-relaxed">
-            Shipping and taxes are calculated at checkout if applicable.{' '}
+            {!shippingLabel && 'Delivery is added once you choose your country.'}
+            {shippingLabel && !isUS && 'Delivery is included in the total above.'}
+            {isUS && US_FEES_INCLUDED}{' '}
             <Link
               href="/shipping"
               className="text-gray-600 hover:text-gray-900 underline transition-colors"

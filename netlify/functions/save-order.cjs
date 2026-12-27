@@ -9,6 +9,7 @@
  */
 
 const { createClient } = require("@supabase/supabase-js");
+const { UNSUPPORTED_COUNTRY_ERROR, isSupportedCountry, isExpress, getShippingCost } = require("./utils/shipping.cjs");
 
 // Load products catalog (used to map purchased items to inventory_items.item_id)
 // The build script copies src/data/products.json into these locations.
@@ -137,12 +138,11 @@ exports.handler = async (event) => {
   if (!paymentIntent || !paymentIntent.id) {
     return jsonResponse(400, { success: false, error: "Payment Intent ID is required" });
   }
-  // UK only - validate shipping address
-  const country = (customerInfo?.address?.country || "").toUpperCase();
-  if (country && country !== "GB" && country !== "UK") {
+  const country = customerInfo?.address?.country;
+  if (!isSupportedCountry(country)) {
     return jsonResponse(400, {
       success: false,
-      error: "We currently only ship to the United Kingdom. Please use a UK delivery address.",
+      error: UNSUPPORTED_COUNTRY_ERROR,
     });
   }
 
@@ -186,9 +186,7 @@ exports.handler = async (event) => {
   const shipping =
     typeof shippingFromBody === "number" && Number.isFinite(shippingFromBody) && shippingFromBody >= 0
       ? shippingFromBody
-      : items.length > 0
-        ? 3
-        : 0;
+      : getShippingCost(items, country, customerInfo.deliveryMethod);
   const totalAmount = itemsSubtotal + shipping;
 
   const orderDate = paymentIntent.created
@@ -271,6 +269,7 @@ exports.handler = async (event) => {
     items: itemsForDb,
     metadata: {
       ...(paymentIntent.metadata || {}),
+      delivery_method: isExpress(customerInfo.deliveryMethod) ? "express" : "standard",
       dispatched: false,
       dispatched_at: null,
       customer_first_name: customerInfo.name ? String(customerInfo.name).trim() : null,

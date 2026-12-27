@@ -2,9 +2,12 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { DELIVERY_COUNTRIES, US_FEES_INCLUDED } from '@/utils/shipping';
+import { US_STATES } from '@/data/usStates';
 
-const CustomerInfoForm = ({ customerInfo, onInputChange, isAuthenticated, authenticatedEmail, onSignIn, onSignOut, showNameErrors = false }) => {
+const CustomerInfoForm = ({ customerInfo, onInputChange, isAuthenticated, authenticatedEmail, onSignIn, onSignOut, showNameErrors = false, disableCountry = false, deliveryOptions = [] }) => {
   const router = useRouter();
+  const isUS = customerInfo.address?.country === 'US';
   const [showLoginDropdown, setShowLoginDropdown] = useState(false);
   const dropdownRef = useRef(null);
   
@@ -153,7 +156,7 @@ const CustomerInfoForm = ({ customerInfo, onInputChange, isAuthenticated, authen
           required
           autoComplete="tel"
           inputMode="tel"
-          placeholder="e.g. 07123 456789"
+          placeholder={isUS ? 'e.g. 212 555 0100' : 'e.g. 07123 456789'}
           aria-required="true"
           maxLength={20}
           className={`w-full px-3 py-2 border rounded-sm focus:outline-none focus:ring-2 focus:ring-yellow-100 focus:border-yellow-100 bg-white text-gray-900 placeholder-gray-400 font-normal font-inter text-base ${
@@ -168,7 +171,61 @@ const CustomerInfoForm = ({ customerInfo, onInputChange, isAuthenticated, authen
       <h3 className="text-md text-gray-900 mb-4 font-bold font-inter">
         Delivery
       </h3>
-      
+
+      <div>
+        <label htmlFor="checkout-country" className="block text-sm text-gray-500 mb-1.5 font-normal font-inter">
+          Country *
+        </label>
+        <select
+          id="checkout-country"
+          name="address.country"
+          value={customerInfo.address?.country}
+          onChange={onInputChange}
+          disabled={disableCountry}
+          required
+          autoComplete="country"
+          className="w-full px-3 py-2 border border-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-yellow-100 focus:border-yellow-100 bg-white text-gray-900 placeholder-gray-400 font-normal font-inter text-base"
+          style={{ fontSize: '16px' }}
+        >
+          <option value="" disabled>Choose your country</option>
+          {DELIVERY_COUNTRIES.map(({ code, name }) => (
+            <option key={code} value={code}>{name}</option>
+          ))}
+        </select>
+        {deliveryOptions.length > 0 && (
+          <fieldset className="mt-3 space-y-2" disabled={disableCountry}>
+            <legend className="mb-1.5 text-sm text-gray-500 font-inter">Delivery option *</legend>
+            {deliveryOptions.map(({ id, name, time, price }) => (
+              <label
+                key={id}
+                className={`flex cursor-pointer items-center gap-3 rounded-sm border px-3 py-2.5 font-inter ${
+                  customerInfo.deliveryMethod === id ? 'border-[#30279f] bg-[#eef0ff]' : 'border-gray-200 bg-white'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="deliveryMethod"
+                  value={id}
+                  checked={customerInfo.deliveryMethod === id}
+                  onChange={onInputChange}
+                  className="h-4 w-4 flex-shrink-0 accent-[#30279f]"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium text-gray-900">{name}</span>
+                  <span className="block text-xs text-gray-600">{time}</span>
+                </span>
+                <span className="text-sm font-medium text-gray-900">£{price.toFixed(2)}</span>
+              </label>
+            ))}
+          </fieldset>
+        )}
+        {isUS && (
+          <p className="mt-2 rounded-sm bg-[#eef0ff] px-3 py-2 text-sm text-[#30279f] font-inter" role="status">
+            {US_FEES_INCLUDED}
+          </p>
+        )}
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
    
           <div>
@@ -251,7 +308,7 @@ const CustomerInfoForm = ({ customerInfo, onInputChange, isAuthenticated, authen
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className={`grid grid-cols-1 gap-4 ${isUS ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
         <div>
           <label className="block text-sm text-gray-500 mb-1.5 font-normal font-inter">
             City *
@@ -269,7 +326,7 @@ const CustomerInfoForm = ({ customerInfo, onInputChange, isAuthenticated, authen
         
         <div>
           <label className="block text-sm text-gray-500 mb-1.5 font-normal font-inter">
-            Postcode *
+            {isUS ? 'ZIP code *' : 'Postcode *'}
           </label>
           <input
             type="text"
@@ -282,14 +339,28 @@ const CustomerInfoForm = ({ customerInfo, onInputChange, isAuthenticated, authen
           />
         </div>
         
-        <div>
-          <label className="block text-sm text-gray-500 mb-1.5 font-normal font-inter">
-            Country *
-          </label>
-          <div className="w-full px-3 py-2 border border-gray-200 rounded-sm bg-gray-50 text-gray-900 font-normal font-inter text-base">
-            United Kingdom
+        {isUS && (
+          <div>
+            <label htmlFor="checkout-state" className="block text-sm text-gray-500 mb-1.5 font-normal font-inter">
+              State *
+            </label>
+            <select
+              id="checkout-state"
+              name="address.state"
+              value={customerInfo.address?.state ?? ''}
+              onChange={onInputChange}
+              required
+              autoComplete="address-level1"
+              className="w-full px-3 py-2 border border-gray-200 rounded-sm focus:outline-none focus:ring-2 focus:ring-yellow-100 focus:border-yellow-100 bg-white text-gray-900 placeholder-gray-400 font-normal font-inter text-base"
+              style={{ fontSize: '16px' }}
+            >
+              <option value="">Choose</option>
+              {US_STATES.map(([code, name]) => (
+                <option key={code} value={code}>{name}</option>
+              ))}
+            </select>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

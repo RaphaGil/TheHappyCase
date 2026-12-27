@@ -498,53 +498,6 @@ select optgroup {
   animation: airplaneFly 1.8s ease-in-out infinite;
 }
 
-/* Christmas hero: falling snow */
-@keyframes heroSnowFall {
-  0% {
-    transform: translate3d(0, -10vh, 0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(var(--snow-drift, 20px), 100vh, 0);
-    opacity: 0.2;
-  }
-}
-
-.hero-snowflake {
-  position: absolute;
-  top: 0;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
-  animation-name: heroSnowFall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-
-/* Red / green / gold string of lights along the top of the hero */
-.hero-garland {
-  background-image: repeating-linear-gradient(
-    90deg,
-    #c8102e 0 14px,
-    transparent 14px 22px,
-    #1f7a3a 22px 36px,
-    transparent 36px 44px,
-    #e8b923 44px 58px,
-    transparent 58px 66px
-  );
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-snowflake {
-    animation: none;
-    display: none;
-  }
-}
-
 /* ===== Brand palette: logo indigo + sunshine yellow ===== */
 :root {
   --brand-blue: #30279f;        /* logo */
@@ -682,6 +635,8 @@ select optgroup {
  * Fluid type scale: sizes grow smoothly from small phones (~320px) to large
  * screens (~1440px) instead of jumping at breakpoints.
  */
+/* Highlighted words in the hero title keep the title font (span is forced to Inter above) */
+.text-display span { font-family: 'Fredoka One', cursive !important; }
 .text-display { font-size: clamp(2.25rem, 1.6rem + 3.2vw, 4rem); line-height: 1.05; }
 .text-h1 { font-size: clamp(1.875rem, 1.5rem + 1.8vw, 2.75rem); line-height: 1.1; }
 .text-h2 { font-size: clamp(1.625rem, 1.35rem + 1.3vw, 2.25rem); line-height: 1.15; }

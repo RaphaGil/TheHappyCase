@@ -13,6 +13,7 @@
 const { createClient } = require("@supabase/supabase-js");
 const { Resend } = require("resend");
 const { getResendFromEmail, getResendReplyToEmail } = require("./utils/getFromEmail.cjs");
+const { isExpress } = require("./utils/shipping.cjs");
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -396,10 +397,11 @@ exports.handler = async (event) => {
       };
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const minDays = isUK ? 3 : 10;
-      const maxDays = isUK ? 5 : 15;
+      const express = isExpress(orderData[0]?.metadata?.delivery_method);
+      const minDays = isUK || express ? 3 : 10;
+      const maxDays = isUK ? 5 : express ? 4 : 15;
       const fmt = (d) => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
-      const deliveryEstimate = isUK ? `between ${fmt(addWorkingDays(today, minDays))} and ${fmt(addWorkingDays(today, maxDays))} (3–5 working days)` : `between ${fmt(addWorkingDays(today, minDays))} and ${fmt(addWorkingDays(today, maxDays))} (10–15 working days)`;
+      const deliveryEstimate = express && isUK ? `${fmt(addWorkingDays(today, 1))} (next working day)` : isUK ? `between ${fmt(addWorkingDays(today, minDays))} and ${fmt(addWorkingDays(today, maxDays))} (3–5 working days)` : `between ${fmt(addWorkingDays(today, minDays))} and ${fmt(addWorkingDays(today, maxDays))} (${minDays}–${maxDays} working days)`;
       if (customerEmail) {
         const result = await sendDispatchEmail({
           to: customerEmail,

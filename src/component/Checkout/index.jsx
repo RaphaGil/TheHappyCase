@@ -15,6 +15,7 @@ import { useCurrency } from '../../context/CurrencyContext';
 
 // Utils
 import { createPaymentIntent } from '../../utils/mockPaymentAPI';
+import { CASE_REQUIRED, DELIVERY_COUNTRIES, getDeliveryOptions, getShippingCost, hasCase, isExpress } from '../../utils/shipping';
 import { getMaxAvailableQuantity, initializeQuantities } from '../../utils/inventory';
 import { isCharmUsedInCreateYoursItem } from '../../utils/cartHelpers';
 import { getOrderNumberFromPaymentIntentId } from '../../utils/paymentsucess/helpers';
@@ -93,11 +94,6 @@ const stripePromise = isPlaceholderStripeKey
   ? Promise.resolve(null)
   : loadStripe(stripePublishableKey);
 
-// UK only - we ship to the United Kingdom exclusively (flat rate matches PaymentIntent & save-order)
-const UK_FLAT_SHIPPING_GBP = 3;
-const SHIPPING_RATES = { GB: UK_FLAT_SHIPPING_GBP };
-const SHIPPING_LABELS = { GB: 'United Kingdom' };
-
 const CURRENCY_MULTIPLIERS = {
   'jpy': 1,  // Japanese Yen doesn't use decimals
   'krw': 1,  // South Korean Won doesn't use decimals
@@ -121,11 +117,12 @@ const getNameValidationError = (info) => {
 
 const getPhoneDigits = (value) => String(value || '').replace(/\D/g, '');
 
-const toStripePhone = (value) => {
+const toStripePhone = (value, country) => {
   const trimmed = String(value || '').trim();
   const digits = getPhoneDigits(trimmed);
   if (!digits) return '';
   if (trimmed.startsWith('+')) return `+${digits}`;
+  if (country === 'US') return digits.length === 10 ? `+1${digits}` : `+${digits}`;
   if (digits.startsWith('0') && digits.length === 11) return `+44${digits.slice(1)}`;
   if (digits.startsWith('44')) return `+${digits}`;
   return `+${digits}`;
@@ -138,7 +135,7 @@ const getPhoneValidationError = (info) => {
   return null;
 };
 
-const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp }) => {
+const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp, clientSecret, initialAmount }) => {
   // --- Hooks ---
   const stripe = useStripe();
   const elements = useElements();
@@ -161,12 +158,13 @@ const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp }
     name: '',
     surname: '',
     phone: '',
+    deliveryMethod: 'standard',
     address: {
       line1: '',
       line2: '',
       city: '',
       postal_code: '',
-      country: 'GB',
+      country: '',
       state: '',
     },
   });
@@ -179,13 +177,42 @@ const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp }
   // --- Computed Values ---
   const subtotal = getTotalPrice();
   const selectedCountry = customerInfo.address.country;
-  const showInternationalNote = selectedCountry !== 'GB';
-  
-  // Calculate shipping cost
-  // Use fixed rates from SHIPPING_RATES
-  const shippingCost = cart.length === 0 ? 0 : (SHIPPING_RATES[selectedCountry] ?? UK_FLAT_SHIPPING_GBP);
-  const shippingLabel = SHIPPING_LABELS[selectedCountry] || 'United Kingdom';
+  // Delivery is only added once the customer has chosen where to send the order
+  const shippingCost = selectedCountry ? getShippingCost(cart, selectedCountry, customerInfo.deliveryMethod) : 0;
+  const countryName = DELIVERY_COUNTRIES.find((c) => c.code === selectedCountry)?.name;
+  const expressLabel = selectedCountry === 'US' ? 'United States express' : 'UK next business day';
+  const shippingLabel = countryName && isExpress(customerInfo.deliveryMethod) ? expressLabel : countryName;
   const totalWithShipping = subtotal + shippingCost;
+  const amountDue = Math.round(totalWithShipping * 100);
+
+  // The payment is created without delivery. When the country or basket changes, the amount
+  // to be charged has to follow. Updates run one after another so the last one always wins.
+  const syncedAmountRef = useRef(initialAmount);
+  const syncQueueRef = useRef(Promise.resolve());
+  const syncAmount = () => {
+    const update = async () => {
+      if (syncedAmountRef.current === amountDue) return;
+      await createPaymentIntent({
+        amount: amountDue,
+        items: cart,
+        clientSecret,
+        deliveryMethod: customerInfo.deliveryMethod,
+        deliveryCountry: selectedCountry,
+      });
+      syncedAmountRef.current = amountDue;
+      await elements?.fetchUpdates();
+    };
+    syncQueueRef.current = syncQueueRef.current.catch(() => {}).then(update);
+    return syncQueueRef.current;
+  };
+
+  useEffect(() => {
+    if (loading || cart.length === 0) return undefined;
+    // If this fails, handleSubmit tries again before taking any payment
+    const timer = setTimeout(() => syncAmount().catch(() => {}), 300);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [amountDue, elements]);
 
   // --- Effects ---
   // Suppress non-critical hCaptcha errors (used internally by Stripe for fraud detection)
@@ -211,7 +238,7 @@ const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp }
     };
   }, []);
 
-  // Ensure GBP for UK-only sales
+  // All sales are in GBP
   useEffect(() => {
     setCurrency('GBP');
   }, [setCurrency]);
@@ -383,8 +410,15 @@ const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp }
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    // UK only - always keep country as GB
-    if (name === 'address.country') return;
+    if (name === 'address.country') {
+      // State and postcode belong to the previous country
+      setCustomerInfo(prev => ({
+        ...prev,
+        deliveryMethod: 'standard',
+        address: { ...prev.address, country: value, state: '', postal_code: '' },
+      }));
+      return;
+    }
     if (name.includes('.')) {
       const [parent, child] = name.split('.');
       setCustomerInfo(prev => ({
@@ -407,6 +441,10 @@ const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp }
 
     const nameValidationError = getNameValidationError(customerInfo);
     const phoneValidationError = getPhoneValidationError(customerInfo);
+    if (!selectedCountry) {
+      setError('Please choose your delivery country.');
+      return;
+    }
     if (nameValidationError || phoneValidationError) {
       setShowNameErrors(true);
       setError(nameValidationError || phoneValidationError);
@@ -503,6 +541,15 @@ const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp }
         setLoading(false);
         return;
       }
+      // Never take a payment for a different total than the one on screen
+      try {
+        await syncAmount();
+      } catch (err) {
+        setError('We could not update your total. You have not been charged. Please try again.');
+        setLoading(false);
+        return;
+      }
+
       // Store pending order data before confirm (order # set after we have payment intent id)
         if (typeof window !== 'undefined') {
           sessionStorage.setItem('paymentSuccessData', JSON.stringify({
@@ -522,7 +569,7 @@ const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp }
           return_url: `${window.location.origin}/payment-success`,
           shipping: {
             name: getCustomerFullName(customerInfo),
-            phone: toStripePhone(customerInfo.phone) || undefined,
+            phone: toStripePhone(customerInfo.phone, selectedCountry) || undefined,
             address: {
               line1: customerInfo.address.line1,
               line2: customerInfo.address.line2 || undefined,
@@ -536,7 +583,7 @@ const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp }
             billing_details: {
               name: getCustomerFullName(customerInfo),
               email: customerInfo.email,
-              phone: toStripePhone(customerInfo.phone),
+              phone: toStripePhone(customerInfo.phone, selectedCountry),
               address: {
                 line1: customerInfo.address.line1,
                 line2: customerInfo.address.line2,
@@ -639,6 +686,8 @@ const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp }
           customerInfo={customerInfo}
           showNameErrors={showNameErrors}
           onInputChange={handleInputChange}
+          disableCountry={loading}
+          deliveryOptions={getDeliveryOptions(cart, selectedCountry)}
           isAuthenticated={isAuthenticated}
           authenticatedEmail={authenticatedEmail}
           onSignIn={(email) => {
@@ -681,7 +730,6 @@ const CheckoutForm = ({ isNavigatingToSuccessRef: isNavigatingToSuccessRefProp }
               shippingCost={shippingCost}
               shippingLabel={shippingLabel}
               totalWithShipping={totalWithShipping}
-              showInternationalNote={showInternationalNote}
               onShowShippingInfo={() => setShowShippingInfo(true)}
               onIncrement={handleIncrementWithCheck}
               onDecrement={handleDecrementWithCheck}
@@ -740,10 +788,12 @@ const Checkout = () => {
   const { currency, convertPrice } = useCurrency();
   const router = useRouter();
   const [options, setOptions] = useState(null);
+  const [initialAmount, setInitialAmount] = useState(null);
   const [loading, setLoading] = useState(true);
   const [paymentError, setPaymentError] = useState(null);
   const hasInitializedRef = useRef(false);
   const isNavigatingToSuccessRef = useRef(false);
+  const charmsOnly = cart.length > 0 && !hasCase(cart);
 
   useEffect(() => {
     // Don't redirect to cart if we're already on a different page or navigating to payment success
@@ -756,7 +806,7 @@ const Checkout = () => {
     }
 
     // Only initialize payment options once when we have items in cart
-    if (cart.length === 0 || hasInitializedRef.current || options !== null) {
+    if (cart.length === 0 || charmsOnly || hasInitializedRef.current || options !== null) {
       return;
     }
 
@@ -766,11 +816,8 @@ const Checkout = () => {
         setLoading(true);
         setPaymentError(null); // Clear any previous errors
         
-        // Charge subtotal + UK flat shipping (same as Order Summary total)
-        const subtotalGBP = getTotalPrice();
-        const shippingGBP = cart.length > 0 ? UK_FLAT_SHIPPING_GBP : 0;
-        const totalPriceGBP = subtotalGBP + shippingGBP;
-        const totalPriceInCurrency = convertPrice(totalPriceGBP);
+        // Starts without delivery; CheckoutForm adds it when the customer chooses a country
+        const totalPriceInCurrency = convertPrice(getTotalPrice());
         
         // Convert to smallest currency unit (pence, cents, etc.)
         // For currencies like JPY that don't use decimals, multiply by 1
@@ -803,6 +850,7 @@ const Checkout = () => {
           );
         }
 
+        setInitialAmount(amount);
         setOptions({
           clientSecret,
           appearance: {
@@ -837,6 +885,22 @@ const Checkout = () => {
     initializeOptions();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cart.length]); // Only re-run if cart length changes (hasInitializedRef prevents re-init)
+
+  if (charmsOnly) {
+    return (
+      <div className="min-h-screen flex flex-col bg-white">
+        <CheckoutHeader />
+        <div className="mx-auto max-w-md px-4 py-16 text-center">
+          <h1 className="text-h3 text-[#30279f]">Add a passport case</h1>
+          <p className="mt-3 text-gray-700 font-inter">{CASE_REQUIRED}</p>
+          <div className="mt-8 flex flex-col gap-3">
+            <Link href="/passport-cases/economy" className="btn-happy py-3 text-sm font-inter">Choose a passport case</Link>
+            <Link href="/ready-made" className="btn-happy btn-soft py-3 text-sm font-inter">See ready-made designs</Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (loading) {
     return <LoadingState />;
@@ -920,7 +984,11 @@ const Checkout = () => {
       <div className="flex-1 flex items-stretch bg-white py-10">
         <div className="flex-1 max-w-6xl mx-auto px-4 lg:px-6">
           <Elements stripe={stripePromise} options={options}>
-            <CheckoutForm isNavigatingToSuccessRef={isNavigatingToSuccessRef} />
+            <CheckoutForm
+              isNavigatingToSuccessRef={isNavigatingToSuccessRef}
+              clientSecret={options.clientSecret}
+              initialAmount={initialAmount}
+            />
           </Elements>
         </div>
       </div>

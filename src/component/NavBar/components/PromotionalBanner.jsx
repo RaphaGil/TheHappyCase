@@ -73,6 +73,12 @@ const { average, count } = etsyReviews.summary;
 const BANNER_MESSAGES = [
   { id: 'uk', icon: <TruckIcon />, label: 'UK delivery in 2–4 days' },
   {
+    id: 'usa',
+    icon: <TruckIcon />,
+    label: 'USA delivery from £14, all fees included',
+    short: 'USA from £14, fees included',
+  },
+  {
     id: 'reviews',
     icon: <StarIcon />,
     label: `Rated ${average.toFixed(1)} from ${count} Etsy reviews`,
@@ -81,8 +87,8 @@ const BANNER_MESSAGES = [
   {
     id: 'etsy',
     icon: <GlobeIcon />,
-    label: 'Outside the UK? Shop on',
-    short: 'Outside UK? Shop on',
+    label: 'Outside the UK and USA? Shop on',
+    short: 'Other countries? Shop on',
     link: { href: ETSY_SHOP_URL, text: 'Etsy' },
   },
 ];
@@ -95,9 +101,9 @@ const Message = ({ message }) => (
     {message.icon}
     {message.short ? (
       <>
-        {/* Shorter wording on the smallest phones so nothing is cut off */}
-        <span className="min-[360px]:hidden">{message.short}</span>
-        <span className="hidden min-[360px]:inline">{message.label}</span>
+        {/* Shorter wording on phones so nothing is cut off */}
+        <span className="min-[430px]:hidden">{message.short}</span>
+        <span className="hidden min-[430px]:inline">{message.label}</span>
       </>
     ) : (
       <span>{message.label}</span>

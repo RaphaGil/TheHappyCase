@@ -51,7 +51,11 @@ const ProductInfo = ({ specifications, plain = false }) => {
       )}
       <li className="flex items-center gap-3">
         <TruckIcon />
-        <span><span className="font-semibold">UK delivery £3</span>, arrives in 2–4 days</span>
+        <span><span className="font-semibold">UK delivery £3</span>, arrives in 2–4 days, or next business day for £7.30</span>
+      </li>
+      <li className="flex items-center gap-3">
+        <TruckIcon />
+        <span><span className="font-semibold">USA delivery from £14</span>, all taxes and fees included</span>
       </li>
     </ul>
   );

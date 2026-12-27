@@ -11,7 +11,7 @@ const Flags = () => {
   return (
     <CharmsPage
       title="Flag Charms"
-      description="Create your case with charms glued, or buy charms separately and glue them yourself for the fun of doing it."
+      description="Pick your favourites, design your case and we'll glue the charms on for you."
       pins={flagPins}
       categories={[
         { key: 'all', label: 'ALL' },

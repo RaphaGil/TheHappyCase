@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { getApiUrl } from '../../utils/apiConfig';
 import { getOrderNumberFromPaymentIntentId } from '../../utils/paymentsucess/helpers';
+import { getShippingCost } from '../../utils/shipping';
 import { getSupabaseClient } from '../../utils/supabaseClient';
 
 const SESSION_STORAGE_KEY = 'thehappycase_order_data';
@@ -14,8 +15,6 @@ const supabase = getSupabaseClient();
 /**
  * Hook to handle order processing (saving to Supabase and sending confirmation email)
  */
-const UK_FLAT_SHIPPING_GBP = 3;
-
 export const useOrderProcessing = (paymentIntent, customerInfo, items, orderNumberFromPayload, shippingCostProp) => {
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
@@ -123,7 +122,7 @@ export const useOrderProcessing = (paymentIntent, customerInfo, items, orderNumb
       for (const c of candidates) {
         if (typeof c === 'number' && Number.isFinite(c) && c >= 0) return c;
       }
-      return orderItems?.length > 0 ? UK_FLAT_SHIPPING_GBP : 0;
+      return getShippingCost(orderItems, orderCustomerInfo?.address?.country, orderCustomerInfo?.deliveryMethod);
     };
     const orderShippingCost = resolveShipping();
     // Same order # as payment success: last 8 chars of payment intent id (e.g. 0AHYE3CX)

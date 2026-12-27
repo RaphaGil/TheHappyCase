@@ -3,7 +3,7 @@ import BronzeCharms from '@/component/BronzeCharms';
 
 export const metadata = buildMetadata({
   title: "Bronze Passport Case Charms",
-  description: 'Classic bronze travel charms for your passport case. Add them to a personalised case or buy separately.',
+  description: 'Classic bronze travel charms for your passport case. Choose your favourites and we glue them to your personalised case.',
   path: '/charms/bronze',
 });
 

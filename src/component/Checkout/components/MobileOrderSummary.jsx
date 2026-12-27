@@ -29,7 +29,7 @@ const MobileOrderSummary = ({
         >
           <span>Order Summary ({cartLength} item{cartLength === 1 ? '' : 's'})</span>
           <span className="flex items-center gap-2">
-            <span>{formatPrice(totalWithShipping)}</span>
+            <span>{formatPrice(totalWithShipping)}{!shippingLabel && ' plus delivery'}</span>
             <svg
               className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
               fill="none"

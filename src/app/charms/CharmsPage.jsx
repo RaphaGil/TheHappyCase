@@ -238,7 +238,7 @@ const Charms = () => {
       <PageHeader
         title="Charms"
         crumbs={[{ href: '/', label: 'Home' }, { href: '/charms', label: 'Charms' }]}
-        subtitle="Design your case with charms pre-glued, or buy the case and charms separately and enjoy gluing them yourself."
+        subtitle="Pick your favourites, design your case and we'll glue the charms on for you."
       />
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-10">
 
