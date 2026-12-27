@@ -1,5 +1,37 @@
 [
   {
+    "slug": "best-sellers",
+    "name": "Best Sellers",
+    "description": "Our six favourite charms on one case.",
+    "caseType": "business",
+    "color": "#da8ca6",
+    "price": 27,
+    "charms": [
+      {"category": "colorful", "id": 2, "x": 0.33, "y": 0.23, "rotate": 0},
+      {"category": "colorful", "id": 3, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "colorful", "id": 6, "x": 0.32, "y": 0.5, "rotate": -5},
+      {"category": "colorful", "id": 77, "x": 0.68, "y": 0.5, "rotate": 6},
+      {"category": "colorful", "id": 46, "x": 0.32, "y": 0.77, "rotate": -4},
+      {"category": "colorful", "id": 24, "x": 0.68, "y": 0.77, "rotate": -6}
+    ]
+  },
+  {
+    "slug": "jet-setter",
+    "name": "Jet Setter",
+    "description": "Best-selling travel charms, ready for take-off.",
+    "caseType": "business",
+    "color": "#36312b",
+    "price": 27,
+    "charms": [
+      {"category": "colorful", "id": 73, "x": 0.33, "y": 0.23, "rotate": 0},
+      {"category": "colorful", "id": 55, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "colorful", "id": 77, "x": 0.32, "y": 0.5, "rotate": -6},
+      {"category": "colorful", "id": 6, "x": 0.68, "y": 0.5, "rotate": 5},
+      {"category": "colorful", "id": 51, "x": 0.33, "y": 0.77, "rotate": -6},
+      {"category": "colorful", "id": 46, "x": 0.68, "y": 0.77, "rotate": 4}
+    ]
+  },
+  {
     "slug": "disney",
     "name": "Disney",
     "description": "Mickey and friends, ready for the magic.",

@@ -14,10 +14,6 @@ const videoWebmSrc = normalizeImagePath('/assets/videos/hero.webm');
 const heroFallbackImage = normalizeImagePath('/images/heroimage.png');
 const heroImageWebP = normalizeImagePath('/images/heroimage.webp');
 const ETSY_SHOP_URL = 'https://www.etsy.com/shop/TheHappyCaseShop';
-const READY_MADE_PREVIEWS = [
-  { src: '/images/ReadyDesigns/usa.webp', name: 'USA' },
-  { src: '/images/ReadyDesigns/london.webp', name: 'London' },
-];
 
 // TEMP: hide hero media for speed testing
 const HIDE_HOME_IMAGES_FOR_TEST = false;
@@ -163,26 +159,6 @@ function Hero() {
             </a>
           </p>
         </div>
-
-        {/* Ready-made designs card: floats bottom-right on desktop */}
-        <Link
-          href="/ready-made"
-          className={`absolute bottom-8 right-8 hidden items-center gap-4 rounded-2xl bg-white/95 p-3 pr-5 text-left shadow-2xl transition-all duration-700 ease-out hover:-translate-y-1 lg:flex ${
-            buttonVisible ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
-          <span className="flex gap-2">
-            {READY_MADE_PREVIEWS.map((design) => (
-              <span key={design.name} className="flex h-20 w-16 items-center justify-center rounded-xl bg-[#fff6b8] p-1">
-                <img src={normalizeImagePath(design.src)} alt={`${design.name} ready-made passport case`} className="h-full w-full object-contain" width="64" height="80" decoding="async" />
-              </span>
-            ))}
-          </span>
-          <span>
-            <span className="block text-sm font-semibold text-[#30279f] font-inter">Ready-made designs</span>
-            <span className="block text-xs text-gray-600 font-inter">Choose one, we make it for you →</span>
-          </span>
-        </Link>
       </div>
     </section>
   );
