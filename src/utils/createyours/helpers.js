@@ -162,7 +162,7 @@ export const getDefaultCaseAndColor = (searchParams) => {
     if (caseFromParam) {
       // If color param exists and is valid for this case, use it
       if (colorParam) {
-        const colorData = caseFromParam.colors.find(c => c.color === colorParam);
+        const colorData = caseFromParam.colors.find(c => c.color === colorParam && !c.hidden);
         if (colorData) {
           return {
             caseType: caseFromParam.type,

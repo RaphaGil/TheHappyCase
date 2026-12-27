@@ -10,7 +10,8 @@ export const readyDesigns = designs.map((design) => ({
   caseLabel: `${getCaseDisplayName(design.caseType)} case`,
   colors: Products.cases
     .find((c) => c.type === design.caseType)
-    .colors.map(({ color, image }) => ({
+    .colors.filter((c) => !c.hidden)
+    .map(({ color, image }) => ({
       color,
       name: getColorName(image),
       caseImage: image,

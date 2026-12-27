@@ -121,6 +121,7 @@ export const usePassportCases = () => {
     if (caseData && caseData.colors.length > 0) {
       // Try to find first available (not sold out) color
       const availableColor = caseData.colors.find(color => {
+        if (color.hidden) return false;
         const productForInventory = {
           caseType: type,
           color: color.color,

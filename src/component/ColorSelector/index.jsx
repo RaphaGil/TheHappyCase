@@ -64,7 +64,7 @@ const ColorSelector = ({ colors, selectedColor, onSelect, caseType, cart = [], i
         role="radiogroup"
         aria-label="Case colors"
       >
-        {colors.map(({ color, image }) => {
+        {colors.filter((c) => !c.hidden).map(({ color, image }) => {
           const colorName = getColorNameFromImage(image);
           const isSelected = selectedColor === color;
           const { isSoldOut, remainingAvailable, isLowStock } = getColorInventoryInfo(color);

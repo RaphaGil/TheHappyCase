@@ -1,12 +1,13 @@
 import React from 'react';
 
 const ColorSelection = ({ 
-  colors, 
+  colors: allColors, 
   selectedColor, 
   onColorChange, 
   isColorSoldOut,
   getColorName 
 }) => {
+  const colors = allColors.filter((c) => !c.hidden);
   return (
     <div role="group" aria-label="Colour">
       {/* Phones: swatches sit close together and wrap, centred. Tablet/desktop: balanced grid rows. */}

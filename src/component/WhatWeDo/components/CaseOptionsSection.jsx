@@ -49,7 +49,7 @@ const CaseOptionsSection = () => {
           const casePath = `/passport-cases/${CASE_TYPE_TO_PATH[caseItem.type] || caseItem.type}`;
           const createPath = `/custom-passport?case=${caseItem.type}`;
           const displayName = getCaseDisplayName(caseItem.type);
-          const colors = caseItem.colors ?? [];
+          const colors = (caseItem.colors ?? []).filter((c) => !c.hidden);
           const selectedIndex = selectedColorByCase[caseItem.type] ?? 0;
           const displayImage = colors[selectedIndex]?.image ?? caseItem.images?.[0];
           return (

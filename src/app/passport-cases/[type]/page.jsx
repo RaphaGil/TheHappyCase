@@ -25,7 +25,7 @@ const PAGES = {
     title: 'Business Class Leather Passport Cover with Charms',
     shortName: 'Business Class',
     description:
-      'Slim genuine leather passport cover personalised with charms and your name. 4 card slots, 6 colours. A thoughtful travel gift from £15.',
+      'Slim genuine leather passport cover personalised with charms and your name. 4 card slots, 5 colours. A thoughtful travel gift from £15.',
   },
 };
 
@@ -67,7 +67,7 @@ function productJsonLd(type, page, product) {
     brand: { '@type': 'Brand', name: SITE_NAME },
     category: 'Apparel & Accessories > Handbags, Wallets & Cases > Passport Wallets',
     material: specs.material,
-    image: (product.colors || []).map((c) => absoluteUrl(c.image)),
+    image: (product.colors || []).filter((c) => !c.hidden).map((c) => absoluteUrl(c.image)),
     url,
     offers: {
       '@type': 'Offer',

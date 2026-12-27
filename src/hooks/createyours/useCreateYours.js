@@ -117,7 +117,7 @@ export const useCreateYours = () => {
         setSelectedCaseType(caseFromParam.type);
         
         if (colorParam) {
-          const colorData = caseFromParam.colors.find(c => c.color === colorParam);
+          const colorData = caseFromParam.colors.find(c => c.color === colorParam && !c.hidden);
           if (colorData) {
             setIsCaseImageLoading(true);
             setSelectedColor(colorData.color);
@@ -143,7 +143,7 @@ export const useCreateYours = () => {
     const selectedCase = productsWithQuantities.cases.find(c => c.type === caseType);
     if (selectedCase && selectedCase.colors.length > 0) {
       const availableColor = selectedCase.colors.find(c => 
-        c.quantity === undefined || c.quantity > 0
+        !c.hidden && (c.quantity === undefined || c.quantity > 0)
       ) || selectedCase.colors[0];
       const nextImage = availableColor.image;
       const isImageChanging = nextImage && nextImage !== selectedCaseImage;

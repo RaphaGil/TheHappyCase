@@ -92,7 +92,8 @@
         },
         {
           "color": "#c49154",
-          "image": "/images/BusinessClassCase/businessclasscasebrown.webp"
+          "image": "/images/BusinessClassCase/businessclasscasebrown.webp",
+          "hidden": true
         },
         {
           "color": "#36312b",
