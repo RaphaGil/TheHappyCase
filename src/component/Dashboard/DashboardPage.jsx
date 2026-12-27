@@ -141,13 +141,20 @@ export default function DashboardPage() {
     setLoadingOrders(true);
     setOrdersError('');
     try {
-      const res = await fetch(getApiUrl('/get-orders'));
-      const data = await res.json();
-      if (res.ok && data.success && data.orders) {
-        setOrders(data.orders);
-      } else {
-        setOrdersError(data?.error || 'Failed to load orders');
+      // The list can come in parts: nextOffset says where the next one starts
+      let loaded = [];
+      let offset = 0;
+      while (offset !== null) {
+        const res = await fetch(getApiUrl(`/get-orders?offset=${offset}`));
+        const data = await res.json();
+        if (!res.ok || !data.success || !data.orders) {
+          setOrdersError(data?.error || data?.errorMessage || 'Failed to load orders');
+          return;
+        }
+        loaded = [...loaded, ...data.orders];
+        offset = data.orders.length > 0 ? data.nextOffset ?? null : null;
       }
+      setOrders(loaded);
     } catch (err) {
       setOrdersError(err.message || 'Failed to load orders');
     } finally {

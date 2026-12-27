@@ -5,6 +5,9 @@
  * Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
  *
  * Query params: email, user_id, limit, offset, status
+ *
+ * Netlify refuses responses over 6 MB, and some older orders hold their pictures inside the order.
+ * So the list stops before that size; when there is more, nextOffset says where to continue.
  */
 
 const { createClient } = require("@supabase/supabase-js");
@@ -14,6 +17,8 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "Content-Type",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
 };
+
+const MAX_ORDERS_BYTES = 4.5 * 1024 * 1024;
 
 function getSupabase() {
   const url = process.env.SUPABASE_URL;
@@ -114,6 +119,18 @@ exports.handler = async (event) => {
       };
     });
 
+    // Always send at least one order, so the caller moves forward
+    const page = [];
+    let bytes = 0;
+    for (const order of sanitizedOrders) {
+      bytes += Buffer.byteLength(JSON.stringify(order));
+      if (page.length > 0 && bytes > MAX_ORDERS_BYTES) break;
+      page.push(order);
+    }
+    const start = parseInt(offset, 10) || 0;
+    const pageLimit = parseInt(limit, 10) || 100;
+    const hasMore = page.length < sanitizedOrders.length || sanitizedOrders.length === pageLimit;
+
     let totalCount = 0;
     try {
       const { count } = await supabase.from("orders").select("*", { count: "exact", head: true });
@@ -122,10 +139,11 @@ exports.handler = async (event) => {
 
     return jsonResponse(200, {
       success: true,
-      orders: sanitizedOrders,
+      orders: page,
       total: totalCount,
-      limit: parseInt(limit, 10) || 100,
-      offset: parseInt(offset, 10) || 0,
+      limit: pageLimit,
+      offset: start,
+      nextOffset: hasMore ? start + page.length : null,
     });
   } catch (err) {
     console.error("get-orders error:", err);
