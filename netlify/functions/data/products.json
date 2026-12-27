@@ -98,6 +98,10 @@
         {
           "color": "#36312b",
           "image": "/images/BusinessClassCase/businessclasscaseblack.webp"
+        },
+        {
+          "color": "#d0c625",
+          "image": "/images/BusinessClassCase/bright/businessclasscaseyellow.webp"
         }
       ],
       "specifications": {

@@ -25,7 +25,7 @@ const PAGES = {
     title: 'Business Class Leather Passport Cover with Charms',
     shortName: 'Business Class',
     description:
-      'Slim genuine leather passport cover personalised with charms and your name. 4 card slots, 5 colours. A thoughtful travel gift from £15.',
+      'Slim genuine leather passport cover personalised with charms and your name. 4 card slots, 6 colours. A thoughtful travel gift from £15.',
   },
 };
 
