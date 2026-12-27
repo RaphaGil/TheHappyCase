@@ -82,7 +82,7 @@ const CaseItem = ({ item, index, formatPrice, onIncrement, onDecrement, onRemove
               )}
               {isCustom && (
                 <span className="rounded-full bg-[#eef0ff] px-2 py-0.5 font-semibold text-[#30279f]">
-                  {item.readyDesign ? 'Ready-made' : 'Custom design'}
+                  {item.setName || (item.readyDesign ? 'Ready-made' : 'Custom design')}
                 </span>
               )}
             </div>
@@ -92,7 +92,10 @@ const CaseItem = ({ item, index, formatPrice, onIncrement, onDecrement, onRemove
               </p>
             )}
           </div>
-          <RemoveButton onClick={() => onRemove(index)} label={`Remove ${caseName} from basket`} />
+          <RemoveButton
+            onClick={() => onRemove(index)}
+            label={item.setId ? `Remove ${item.setName} (both cases) from basket` : `Remove ${caseName} from basket`}
+          />
         </div>
 
         {groupedPins.length > 0 && (
@@ -135,6 +138,7 @@ const CaseItem = ({ item, index, formatPrice, onIncrement, onDecrement, onRemove
 
         <CartLineActions
           quantity={qty}
+          soldAsSet={Boolean(item.setId)}
           onDecrement={() => onDecrement(item.id !== undefined ? item.id : index)}
           onIncrement={() => onIncrement(item.id !== undefined ? item.id : index)}
           formatPrice={formatPrice}

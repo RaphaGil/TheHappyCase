@@ -58,3 +58,30 @@ export const getReadyDesignStock = (design, colour, cart) => {
   if (!check([])) return 'soldOut';
   return check(cart) ? 'available' : 'inBasket';
 };
+
+/** Designs sold only together. Each case is a normal design in readyDesigns.json with "set": "<id>". */
+export const readyDesignSets = {
+  couple: { id: 'couple', name: 'Couple Set', description: 'Two cases for two travellers, sold together.' },
+};
+
+/** One basket item per case, tied by setId so the basket keeps them together. `parts` is [{ design, colour }]. */
+export const toSetCartItems = (set, parts) => {
+  const setId = `set-${set.id}-${parts.map(({ colour }) => colour.color.slice(1)).join('-')}`;
+  return parts.map(({ design, colour }) => ({
+    ...toCartItem(design, colour),
+    id: `${setId}-${design.slug}`,
+    setId,
+    setName: set.name,
+  }));
+};
+
+/** Same answers as getReadyDesignStock, counting the cases and charms the set's own cases share. */
+export const getReadySetStock = (set, parts, cart) => {
+  const items = toSetCartItems(set, parts);
+  const check = (basket) =>
+    parts.every(
+      ({ design, colour }, i) => getReadyDesignStock(design, colour, [...basket, ...items.slice(0, i)]) === 'available'
+    );
+  if (!check([])) return 'soldOut';
+  return check(cart) ? 'available' : 'inBasket';
+};

@@ -201,7 +201,7 @@ const OrderSummaryItem = ({ item, index, formatPrice, onIncrement, onDecrement, 
                 onClick={() => onRemove(index)}
                 className="text-xs text-red-600 hover:text-red-700 font-normal font-inter transition-colors"
               >
-                Remove
+                {item.setId ? 'Remove both cases' : 'Remove'}
               </button>
             </div>
           )}

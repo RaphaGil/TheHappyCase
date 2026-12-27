@@ -100,6 +100,11 @@ export const getIndicesToRemoveWithDesign = (cart, index) => {
   const item = cart[index];
   if (!item) return [index];
 
+  // Cases sold as a set leave the basket together
+  if (item.setId) {
+    return cart.flatMap((cartItem, idx) => (cartItem.setId === item.setId ? [idx] : [])).reverse();
+  }
+
   const isCreateYoursCase = (item.customDesign || item.designImage) && item.id?.startsWith('case-');
   if (!isCreateYoursCase) return [index];
 
