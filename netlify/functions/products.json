@@ -162,7 +162,8 @@
         },
         {
           "color": "#272a34",
-          "image": "/images/FirstClassCase/firstclasscaseblack.webp"
+          "image": "/images/FirstClassCase/firstclasscaseblack.webp",
+          "hidden": true
         }
       ],
       "specifications": {

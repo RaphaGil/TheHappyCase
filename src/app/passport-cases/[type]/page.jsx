@@ -18,7 +18,7 @@ const PAGES = {
     title: 'First Class Leather Passport Case with Charms',
     shortName: 'First Class',
     description:
-      'Genuine leather passport wallet personalised with charms and your name. RFID protected, holds 2 passports, coin pouch, 9 colours. From £20.',
+      'Genuine leather passport wallet personalised with charms and your name. RFID protected, holds 2 passports, coin pouch, 8 colours. From £20.',
   },
   'business-class': {
     caseType: 'business',
