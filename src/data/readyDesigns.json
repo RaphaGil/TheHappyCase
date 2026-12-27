@@ -34,17 +34,15 @@
   {
     "slug": "disney",
     "name": "Disney",
-    "description": "Mickey and friends, ready for the magic.",
+    "description": "A castle, a sparkly Mickey and a packed suitcase.",
     "caseType": "business",
     "color": "#d33d72",
-    "price": 27,
+    "price": 23,
     "charms": [
-      {"category": "colorful", "id": 35, "x": 0.31, "y": 0.23, "rotate": -6},
-      {"category": "colorful", "id": 62, "x": 0.68, "y": 0.23, "rotate": 6},
-      {"category": "colorful", "id": 17, "x": 0.32, "y": 0.5, "rotate": 0},
-      {"category": "colorful", "id": 76, "x": 0.68, "y": 0.5, "rotate": 0},
-      {"category": "colorful", "id": 32, "x": 0.31, "y": 0.77, "rotate": -5},
-      {"category": "colorful", "id": 85, "x": 0.68, "y": 0.77, "rotate": 5}
+      {"category": "colorful", "id": 2, "x": 0.702, "y": 0.21, "rotate": 13},
+      {"category": "colorful", "id": 17, "x": 0.37, "y": 0.392, "rotate": 0},
+      {"category": "colorful", "id": 54, "x": 0.583, "y": 0.562, "rotate": 0},
+      {"category": "colorful", "id": 76, "x": 0.291, "y": 0.811, "rotate": 0}
     ]
   },
   {
@@ -112,19 +110,34 @@
     ]
   },
   {
+    "slug": "vintage-vibes",
+    "name": "Vintage Vibes",
+    "description": "A globe, a compass and an old-school briefcase.",
+    "caseType": "economy",
+    "color": "#9cb4b8",
+    "price": 16,
+    "charms": [
+      {"category": "colorful", "id": 79, "x": 0.699, "y": 0.211, "rotate": 0},
+      {"category": "colorful", "id": 69, "x": 0.235, "y": 0.288, "rotate": 0},
+      {"category": "colorful", "id": 6, "x": 0.367, "y": 0.425, "rotate": 0},
+      {"category": "colorful", "id": 81, "x": 0.254, "y": 0.667, "rotate": 0}
+    ]
+  },
+  {
     "slug": "boys",
     "name": "Boys",
-    "description": "Heroes, games and match day.",
+    "description": "Football, gaming and big adventures.",
     "caseType": "business",
     "color": "#36312b",
-    "price": 27,
+    "price": 29,
     "charms": [
-      {"category": "colorful", "id": 100, "x": 0.32, "y": 0.23, "rotate": -4},
-      {"category": "colorful", "id": 8, "x": 0.68, "y": 0.23, "rotate": 0},
-      {"category": "colorful", "id": 71, "x": 0.32, "y": 0.5, "rotate": -8},
-      {"category": "colorful", "id": 99, "x": 0.68, "y": 0.5, "rotate": 0},
-      {"category": "colorful", "id": 60, "x": 0.32, "y": 0.77, "rotate": 0},
-      {"category": "colorful", "id": 90, "x": 0.68, "y": 0.77, "rotate": 8}
+      {"category": "colorful", "id": 67, "x": 0.297, "y": 0.283, "rotate": 0},
+      {"category": "colorful", "id": 55, "x": 0.562, "y": 0.205, "rotate": 0},
+      {"category": "colorful", "id": 73, "x": 0.749, "y": 0.34, "rotate": 15},
+      {"category": "colorful", "id": 71, "x": 0.636, "y": 0.502, "rotate": 0},
+      {"category": "colorful", "id": 60, "x": 0.373, "y": 0.566, "rotate": 0},
+      {"category": "colorful", "id": 83, "x": 0.323, "y": 0.76, "rotate": 0},
+      {"category": "colorful", "id": 8, "x": 0.733, "y": 0.788, "rotate": 0}
     ]
   },
   {
@@ -144,19 +157,47 @@
     ]
   },
   {
+    "slug": "all-pink",
+    "name": "All Pink",
+    "description": "Flamingos, flip flops and everything pink.",
+    "caseType": "business",
+    "color": "#da8ca6",
+    "price": 25,
+    "charms": [
+      {"category": "colorful", "id": 58, "x": 0.31, "y": 0.235, "rotate": 0},
+      {"category": "colorful", "id": 9, "x": 0.68, "y": 0.2, "rotate": 8},
+      {"category": "colorful", "id": 54, "x": 0.66, "y": 0.47, "rotate": 0},
+      {"category": "colorful", "id": 69, "x": 0.31, "y": 0.51, "rotate": 0},
+      {"category": "colorful", "id": 57, "x": 0.49, "y": 0.75, "rotate": -8}
+    ]
+  },
+  {
+    "slug": "all-blue-green",
+    "name": "All Blue & Green",
+    "description": "Maps, a camper van and the great outdoors.",
+    "caseType": "economy",
+    "color": "#9cb4b8",
+    "price": 22,
+    "charms": [
+      {"category": "colorful", "id": 22, "x": 0.26, "y": 0.201, "rotate": 0},
+      {"category": "colorful", "id": 55, "x": 0.727, "y": 0.177, "rotate": 0},
+      {"category": "colorful", "id": 95, "x": 0.529, "y": 0.317, "rotate": 0},
+      {"category": "colorful", "id": 68, "x": 0.262, "y": 0.459, "rotate": 0},
+      {"category": "colorful", "id": 66, "x": 0.687, "y": 0.505, "rotate": 0},
+      {"category": "colorful", "id": 36, "x": 0.414, "y": 0.645, "rotate": 0},
+      {"category": "colorful", "id": 93, "x": 0.218, "y": 0.8, "rotate": 0}
+    ]
+  },
+  {
     "slug": "dad",
     "name": "Dad",
     "description": "For the best travel buddy there is.",
-    "caseType": "firstclass",
-    "color": "#d17956",
-    "price": 32,
+    "caseType": "business",
+    "color": "#c8b593",
+    "price": 19,
     "charms": [
-      {"category": "colorful", "id": 82, "x": 0.32, "y": 0.21, "rotate": -4},
-      {"category": "colorful", "id": 8, "x": 0.69, "y": 0.21, "rotate": 0},
-      {"category": "colorful", "id": 12, "x": 0.3, "y": 0.47, "rotate": 0},
-      {"category": "colorful", "id": 26, "x": 0.52, "y": 0.48, "rotate": 6},
-      {"category": "colorful", "id": 2, "x": 0.32, "y": 0.76, "rotate": -6},
-      {"category": "colorful", "id": 6, "x": 0.67, "y": 0.78, "rotate": 6}
+      {"category": "colorful", "id": 12, "x": 0.518, "y": 0.808, "rotate": 0},
+      {"category": "colorful", "id": 82, "x": 0.761, "y": 0.805, "rotate": 0}
     ]
   },
   {
@@ -239,20 +280,58 @@
     ]
   },
   {
-    "slug": "around-the-world",
-    "name": "Around the World",
-    "description": "One landmark from every corner.",
+    "slug": "explorer-chic",
+    "name": "Explorer Chic",
+    "description": "Lucky, stylish and always on the move.",
     "collection": "bronze",
     "caseType": "firstclass",
     "color": "#d17956",
-    "price": 26,
+    "price": 29,
     "charms": [
-      {"category": "bronze", "id": 9, "x": 0.32, "y": 0.21, "rotate": -4},
-      {"category": "bronze", "id": 20, "x": 0.69, "y": 0.21, "rotate": 0},
-      {"category": "bronze", "id": 12, "x": 0.29, "y": 0.47, "rotate": 0},
-      {"category": "bronze", "id": 18, "x": 0.52, "y": 0.48, "rotate": 0},
-      {"category": "bronze", "id": 16, "x": 0.32, "y": 0.76, "rotate": -3},
-      {"category": "bronze", "id": 7, "x": 0.67, "y": 0.77, "rotate": 0}
+      {"category": "bronze", "id": 4, "x": 0.238, "y": 0.185, "rotate": 0},
+      {"category": "bronze", "id": 1, "x": 0.69, "y": 0.2, "rotate": 33},
+      {"category": "bronze", "id": 5, "x": 0.486, "y": 0.327, "rotate": 0},
+      {"category": "bronze", "id": 3, "x": 0.253, "y": 0.407, "rotate": 0},
+      {"category": "bronze", "id": 10, "x": 0.771, "y": 0.436, "rotate": 0},
+      {"category": "bronze", "id": 2, "x": 0.394, "y": 0.567, "rotate": 0},
+      {"category": "bronze", "id": 35, "x": 0.664, "y": 0.655, "rotate": 0},
+      {"category": "bronze", "id": 8, "x": 0.272, "y": 0.731, "rotate": 0},
+      {"category": "bronze", "id": 25, "x": 0.627, "y": 0.847, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "disney-bronze",
+    "name": "Disney Bronze",
+    "description": "A sparkly Mickey with vintage travel charms.",
+    "collection": "bronze",
+    "caseType": "firstclass",
+    "color": "#c76f82",
+    "price": 28,
+    "charms": [
+      {"category": "bronze", "id": 4, "x": 0.442, "y": 0.15, "rotate": 0},
+      {"category": "bronze", "id": 1, "x": 0.698, "y": 0.237, "rotate": 33},
+      {"category": "colorful", "id": 76, "x": 0.264, "y": 0.387, "rotate": 0},
+      {"category": "bronze", "id": 25, "x": 0.408, "y": 0.517, "rotate": 0},
+      {"category": "bronze", "id": 5, "x": 0.583, "y": 0.706, "rotate": 0},
+      {"category": "bronze", "id": 8, "x": 0.719, "y": 0.819, "rotate": 0},
+      {"category": "bronze", "id": 26, "x": 0.23, "y": 0.807, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "around-the-world",
+    "name": "Around the World",
+    "description": "A ticket to anywhere. Enjoy the journey.",
+    "caseType": "firstclass",
+    "color": "#d17956",
+    "price": 33,
+    "charms": [
+      {"category": "colorful", "id": 3, "x": 0.245, "y": 0.192, "rotate": 0},
+      {"category": "colorful", "id": 2, "x": 0.696, "y": 0.213, "rotate": 13},
+      {"category": "colorful", "id": 78, "x": 0.346, "y": 0.414, "rotate": 12},
+      {"category": "colorful", "id": 6, "x": 0.795, "y": 0.443, "rotate": 0},
+      {"category": "colorful", "id": 96, "x": 0.56, "y": 0.627, "rotate": 0},
+      {"category": "colorful", "id": 77, "x": 0.239, "y": 0.787, "rotate": 0},
+      {"category": "bronze", "id": 25, "x": 0.652, "y": 0.826, "rotate": 0}
     ]
   },
   {
