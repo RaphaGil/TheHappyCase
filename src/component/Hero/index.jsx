@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { normalizeImagePath } from '../../utils/imagePath';
 // Defer slick carousel CSS - load asynchronously if needed
@@ -23,16 +22,10 @@ const HIDE_HOME_IMAGES_FOR_TEST = false;
 
 function Hero() {
   const videoRef = useRef(null);
-  const router = useRouter();
   const [buttonVisible, setButtonVisible] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const [mounted, setMounted] = useState(false);
 
-  const handleStartDesigning = () => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    router.push('/custom-passport');
-  };
-  
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -133,13 +126,13 @@ function Hero() {
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <button type="button" onClick={handleStartDesigning} className="btn-happy btn-sunny font-inter">
+            <Link href="/custom-passport" className="btn-happy btn-sunny font-inter">
               Design yours
               <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
                 <path d="M11 2.5l1.9 4.9 4.9 1.9-4.9 1.9L11 16.1l-1.9-4.9L4.2 9.3l4.9-1.9z" />
                 <path d="M18.5 14l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" />
               </svg>
-            </button>
+            </Link>
             <Link
               href="/passport-cases/economy"
               className="btn-happy btn-ghost font-inter"

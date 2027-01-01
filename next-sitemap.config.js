@@ -3,6 +3,8 @@
  * This is the single source for both files.
  * @type {import('next-sitemap').IConfig}
  */
+import fs from 'fs';
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://thehappycase.store';
 
 // Pages that should never be indexed (transactional, account or admin pages).
@@ -32,11 +34,16 @@ const NOT_IN_SITEMAP = [
 
 const img = (path) => siteUrl + path;
 
+// Every ready-made design picture is listed, so new designs are added by themselves
+const readyDesigns = JSON.parse(fs.readFileSync('src/data/readyDesigns.json', 'utf8'));
+const designImage = (slug) => img(`/images/ReadyDesigns/${slug}.webp`);
+
 // Representative images per page for Google Image search
 const PAGE_IMAGES = {
   '/': [img('/og-image.jpg'), img('/images/SmartCase/economycaselightpink.webp')],
   '/custom-passport': [img('/images/SmartCase/economycaselightpink.webp'), img('/images/FirstClassCase/firstclasscasebrown.webp')],
-  '/ready-made': [img('/images/ReadyDesigns/explorer.webp'), img('/images/ReadyDesigns/disney.webp'), img('/images/ReadyDesigns/london.webp')],
+  '/custom-passport-case': ['happy-traveller', 'world-traveller', 'travel-with-love', 'old-school-explorer'].map(designImage),
+  '/ready-made': readyDesigns.map((d) => designImage(d.slug)),
   '/passport-cases/economy': [img('/images/SmartCase/economycaselightpink.webp'), img('/images/SmartCase/economycasejeansblue.webp'), img('/images/SmartCase/economycaseblack.webp')],
   '/passport-cases/first-class': [img('/images/FirstClassCase/firstclasscasebrown.webp'), img('/images/FirstClassCase/firstclasscasepink.webp')],
   '/passport-cases/business-class': [img('/images/BusinessClassCase/businessclasscasegray.webp'), img('/images/BusinessClassCase/businessclasscasepink.webp')],
@@ -47,6 +54,7 @@ const PAGE_IMAGES = {
 
 const PRIORITY = {
   '/': 1,
+  '/custom-passport-case': 0.95,
   '/custom-passport': 0.95,
   '/passport-cases/economy': 0.9,
   '/passport-cases/first-class': 0.9,

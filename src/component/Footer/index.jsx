@@ -25,6 +25,7 @@ const COLUMNS = [
     title: 'Shop',
     links: [
       { href: '/custom-passport', label: 'Create yours' },
+      { href: '/custom-passport-case', label: 'Custom passport cases' },
       { href: '/ready-made', label: 'Ready to go' },
       { href: '/passport-cases/economy', label: 'Passport cases' },
       { href: '/charms/colorful', label: 'Charms' },

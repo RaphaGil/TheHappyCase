@@ -50,6 +50,7 @@ export default function HomePage() {
       <PageStory
         title="Personalised passport holders, handmade for you"
         links={[
+          { href: '/custom-passport-case', label: 'Custom passport cases' },
           { href: '/passport-cases/economy', label: 'Economy passport holder' },
           { href: '/passport-cases/first-class', label: 'First Class leather holder' },
           { href: '/passport-cases/business-class', label: 'Business Class leather cover' },
@@ -57,8 +58,8 @@ export default function HomePage() {
         ]}
       >
         <p>
-          Every passport holder we make starts with your idea.{' '}
-          <Link href="/custom-passport" className={linkClass}>Design your own passport cover</Link> online: choose the
+          Every <Link href="/custom-passport-case" className={linkClass}>custom passport case</Link> we make starts with your
+          idea. <Link href="/custom-passport" className={linkClass}>Design your own passport cover</Link> online: choose the
           case and colour, place your charms where you want them and add a name, initials or a short phrase. We glue the
           charms on by hand and send it to you in the UK or the USA.
         </p>

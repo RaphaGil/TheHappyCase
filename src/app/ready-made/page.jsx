@@ -65,6 +65,7 @@ export default function ReadyMadePage() {
       <PageStory
         title="Handmade gifts for travellers"
         links={[
+          { href: '/custom-passport-case', label: 'Custom passport cases' },
           { href: '/passport-cases/economy', label: 'Economy passport holder' },
           { href: '/passport-cases/first-class', label: 'First Class leather holder' },
           { href: '/passport-cases/business-class', label: 'Business Class leather cover' },
