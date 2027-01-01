@@ -18,6 +18,9 @@ export const metadata = buildMetadata({
 });
 
 const SECTIONS = [
+  { id: 'under-15', title: 'Designs under £15' },
+  { id: 'under-20', title: 'Designs under £20' },
+  { id: 'under-30', title: 'Designs under £30' },
   { id: 'colourful', title: 'Colourful designs' },
   { id: 'countries', title: 'Country designs' },
   { id: 'bronze', title: 'Bronze designs' },

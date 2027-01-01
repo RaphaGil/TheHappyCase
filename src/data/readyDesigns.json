@@ -717,5 +717,231 @@
       {"category": "bronze", "id": 13, "x": 0.28, "y": 0.48, "rotate": 0},
       {"category": "bronze", "id": 14, "x": 0.27, "y": 0.73, "rotate": 0}
     ]
+  },
+  {
+    "slug": "happy-traveller",
+    "name": "Happy Traveller",
+    "description": "A ticket to anywhere and a smile to match.",
+    "collection": "under-30",
+    "caseType": "business",
+    "color": "#1e3a5f",
+    "price": 29,
+    "charms": [
+      {"category": "colorful", "id": 78, "x": 0.336, "y": 0.18, "rotate": -11},
+      {"category": "colorful", "id": 6, "x": 0.724, "y": 0.149, "rotate": 3},
+      {"category": "colorful", "id": 45, "x": 0.644, "y": 0.319, "rotate": 10},
+      {"category": "colorful", "id": 3, "x": 0.368, "y": 0.449, "rotate": 3},
+      {"category": "colorful", "id": 2, "x": 0.589, "y": 0.57, "rotate": 10},
+      {"category": "colorful", "id": 46, "x": 0.33, "y": 0.787, "rotate": 0},
+      {"category": "colorful", "id": 72, "x": 0.703, "y": 0.783, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "world-traveller",
+    "name": "World Traveller",
+    "description": "Two favourites, one big world.",
+    "collection": "under-20",
+    "caseType": "business",
+    "color": "#36312b",
+    "price": 19,
+    "charms": [
+      {"category": "colorful", "id": 3, "x": 0.386, "y": 0.427, "rotate": 0},
+      {"category": "colorful", "id": 2, "x": 0.589, "y": 0.57, "rotate": 8}
+    ]
+  },
+  {
+    "slug": "travel-with-love",
+    "name": "Travel with Love",
+    "description": "To travel is to live.",
+    "collection": "under-30",
+    "caseType": "economy",
+    "color": "#f49f90",
+    "price": 20,
+    "charms": [
+      {"category": "colorful", "id": 54, "x": 0.229, "y": 0.208, "rotate": 0},
+      {"category": "colorful", "id": 39, "x": 0.693, "y": 0.215, "rotate": 0},
+      {"category": "colorful", "id": 6, "x": 0.466, "y": 0.365, "rotate": 2},
+      {"category": "colorful", "id": 3, "x": 0.218, "y": 0.545, "rotate": 0},
+      {"category": "colorful", "id": 24, "x": 0.733, "y": 0.513, "rotate": 0},
+      {"category": "colorful", "id": 2, "x": 0.395, "y": 0.713, "rotate": 8}
+    ]
+  },
+  {
+    "slug": "old-school-explorer",
+    "name": "Old-School Explorer",
+    "description": "A compass in the middle and the world all around.",
+    "collection": "under-30",
+    "caseType": "business",
+    "color": "#c8b593",
+    "price": 20,
+    "charms": [
+      {"category": "bronze", "id": 4, "x": 0.24, "y": 0.161, "rotate": 0},
+      {"category": "bronze", "id": 1, "x": 0.752, "y": 0.185, "rotate": 8},
+      {"category": "bronze", "id": 2, "x": 0.496, "y": 0.485, "rotate": 0},
+      {"category": "bronze", "id": 3, "x": 0.251, "y": 0.811, "rotate": 0},
+      {"category": "bronze", "id": 8, "x": 0.781, "y": 0.82, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "lucky-voyage",
+    "name": "Lucky Voyage",
+    "description": "A lucky clover on the strap and spending money for the trip.",
+    "collection": "under-20",
+    "caseType": "economy",
+    "color": "#9cb4b8",
+    "price": 15,
+    "charms": [
+      {"category": "bronze", "id": 4, "x": 0.218, "y": 0.165, "rotate": 0},
+      {"category": "bronze", "id": 1, "x": 0.718, "y": 0.189, "rotate": 0},
+      {"category": "bronze", "id": 35, "x": 0.394, "y": 0.336, "rotate": 0},
+      {"category": "bronze", "id": 10, "x": 0.655, "y": 0.5, "rotate": 0},
+      {"category": "bronze", "id": 3, "x": 0.274, "y": 0.56, "rotate": 0},
+      {"category": "bronze", "id": 8, "x": 0.581, "y": 0.727, "rotate": 0},
+      {"category": "bronze", "id": 2, "x": 0.235, "y": 0.799, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "take-off",
+    "name": "Take Off",
+    "description": "Bag packed, camera ready, next stop anywhere.",
+    "collection": "under-15",
+    "caseType": "economy",
+    "color": "#9cb4b8",
+    "price": 13,
+    "charms": [
+      {"category": "bronze", "id": 1, "x": 0.32, "y": 0.2, "rotate": -8},
+      {"category": "colorful", "id": 55, "x": 0.7, "y": 0.21, "rotate": 0},
+      {"category": "bronze", "id": 3, "x": 0.36, "y": 0.46, "rotate": -4},
+      {"category": "bronze", "id": 8, "x": 0.27, "y": 0.72, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "weekend-away",
+    "name": "Weekend Away",
+    "description": "Bag packed, camera ready, off we go.",
+    "collection": "under-20",
+    "caseType": "economy",
+    "color": "#cb0025",
+    "price": 16,
+    "charms": [
+      {"category": "colorful", "id": 73, "x": 0.32, "y": 0.2, "rotate": -6},
+      {"category": "colorful", "id": 6, "x": 0.7, "y": 0.22, "rotate": 5},
+      {"category": "colorful", "id": 29, "x": 0.38, "y": 0.46, "rotate": 0},
+      {"category": "colorful", "id": 49, "x": 0.27, "y": 0.72, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "island-hopper",
+    "name": "Island Hopper",
+    "description": "Sails up, flip flops on, sun out.",
+    "collection": "under-20",
+    "caseType": "economy",
+    "color": "#627386",
+    "price": 16,
+    "charms": [
+      {"category": "colorful", "id": 84, "x": 0.32, "y": 0.2, "rotate": 0},
+      {"category": "colorful", "id": 49, "x": 0.69, "y": 0.21, "rotate": 0},
+      {"category": "colorful", "id": 72, "x": 0.34, "y": 0.46, "rotate": 0},
+      {"category": "colorful", "id": 57, "x": 0.27, "y": 0.72, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "mountain-escape",
+    "name": "Mountain Escape",
+    "description": "A map, a backpack and fresh mountain air.",
+    "collection": "under-20",
+    "caseType": "economy",
+    "color": "#f49f90",
+    "price": 15,
+    "charms": [
+      {"category": "colorful", "id": 22, "x": 0.31, "y": 0.2, "rotate": -5},
+      {"category": "bronze", "id": 2, "x": 0.69, "y": 0.21, "rotate": 0},
+      {"category": "colorful", "id": 67, "x": 0.34, "y": 0.46, "rotate": 0},
+      {"category": "colorful", "id": 66, "x": 0.27, "y": 0.72, "rotate": -5}
+    ]
+  },
+  {
+    "slug": "dream-trip",
+    "name": "Dream Trip",
+    "description": "The one you have been saving for.",
+    "collection": "under-20",
+    "caseType": "economy",
+    "color": "#9cb4b8",
+    "price": 16,
+    "charms": [
+      {"category": "colorful", "id": 3, "x": 0.32, "y": 0.2, "rotate": 0},
+      {"category": "colorful", "id": 2, "x": 0.68, "y": 0.21, "rotate": 6},
+      {"category": "colorful", "id": 54, "x": 0.34, "y": 0.45, "rotate": 0},
+      {"category": "colorful", "id": 9, "x": 0.3, "y": 0.7, "rotate": -5}
+    ]
+  },
+  {
+    "slug": "bucket-list",
+    "name": "Bucket List",
+    "description": "Balloon rides, new maps and far-away places.",
+    "collection": "under-30",
+    "caseType": "business",
+    "color": "#1e3a5f",
+    "price": 25,
+    "charms": [
+      {"category": "colorful", "id": 85, "x": 0.32, "y": 0.24, "rotate": 0},
+      {"category": "colorful", "id": 3, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "colorful", "id": 22, "x": 0.32, "y": 0.5, "rotate": -6},
+      {"category": "bronze", "id": 3, "x": 0.68, "y": 0.5, "rotate": 5},
+      {"category": "bronze", "id": 5, "x": 0.32, "y": 0.77, "rotate": -5},
+      {"category": "colorful", "id": 2, "x": 0.68, "y": 0.77, "rotate": 6}
+    ]
+  },
+  {
+    "slug": "grand-tour",
+    "name": "Grand Tour",
+    "description": "Paris, London, New York and the pyramids.",
+    "collection": "under-30",
+    "caseType": "business",
+    "color": "#c8b593",
+    "price": 22,
+    "charms": [
+      {"category": "bronze", "id": 12, "x": 0.28, "y": 0.22, "rotate": 0},
+      {"category": "bronze", "id": 1, "x": 0.69, "y": 0.2, "rotate": 8},
+      {"category": "bronze", "id": 9, "x": 0.68, "y": 0.42, "rotate": 0},
+      {"category": "bronze", "id": 2, "x": 0.3, "y": 0.49, "rotate": 0},
+      {"category": "bronze", "id": 7, "x": 0.3, "y": 0.77, "rotate": 0},
+      {"category": "bronze", "id": 20, "x": 0.68, "y": 0.63, "rotate": 0},
+      {"category": "bronze", "id": 4, "x": 0.7, "y": 0.83, "rotate": 0}
+    ]
+  },
+  {
+    "slug": "frequent-flyer",
+    "name": "Frequent Flyer",
+    "description": "For the one who knows every airport by heart.",
+    "collection": "under-30",
+    "caseType": "business",
+    "color": "#36312b",
+    "price": 25,
+    "charms": [
+      {"category": "colorful", "id": 73, "x": 0.32, "y": 0.23, "rotate": -6},
+      {"category": "colorful", "id": 79, "x": 0.68, "y": 0.23, "rotate": 0},
+      {"category": "colorful", "id": 81, "x": 0.32, "y": 0.5, "rotate": 0},
+      {"category": "bronze", "id": 5, "x": 0.68, "y": 0.5, "rotate": 5},
+      {"category": "colorful", "id": 78, "x": 0.33, "y": 0.77, "rotate": -5},
+      {"category": "bronze", "id": 3, "x": 0.68, "y": 0.77, "rotate": 5}
+    ]
+  },
+  {
+    "slug": "road-trip",
+    "name": "Road Trip",
+    "description": "A camper van, a map and the sun on your face.",
+    "collection": "under-30",
+    "caseType": "business",
+    "color": "#d0c625",
+    "price": 27,
+    "charms": [
+      {"category": "colorful", "id": 36, "x": 0.32, "y": 0.23, "rotate": 0},
+      {"category": "colorful", "id": 49, "x": 0.68, "y": 0.22, "rotate": 0},
+      {"category": "colorful", "id": 22, "x": 0.68, "y": 0.5, "rotate": 6},
+      {"category": "colorful", "id": 67, "x": 0.32, "y": 0.5, "rotate": -4},
+      {"category": "colorful", "id": 26, "x": 0.32, "y": 0.77, "rotate": 0},
+      {"category": "colorful", "id": 6, "x": 0.68, "y": 0.77, "rotate": 5}
+    ]
   }
 ]

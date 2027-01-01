@@ -113,7 +113,7 @@ const DesignCard = ({ design, headingAs }) => {
         name={design.name}
         price={design.price}
         description={design.description}
-        info={`${design.caseLabel}, ${design.pins.length} charms`}
+        info={`${design.caseLabel}, ${design.pins.length} ${design.pins.length === 1 ? 'charm' : 'charms'}`}
         stock={stock}
         addLabel="Add to Cart"
         onAdd={() => addToCart(toCartItem(design, selected))}
