@@ -7,10 +7,10 @@ import { normalizeImagePath } from '../../../utils/imagePath';
 import { designIdeasImages } from '../../../data/data';
 
 const COLLECTIONS = [
-  { label: 'Colourful charms', sub: 'Bright & playful', href: '/charms/colorful', image: designIdeasImages[0] },
-  { label: 'Bronze charms', sub: 'Timeless & elegant', href: '/charms/bronze', image: designIdeasImages[1] },
-  { label: 'Flag charms', sub: 'Every place you love', href: '/charms/flags', image: designIdeasImages[3] },
-  { label: 'Ready to go', sub: 'Already designed for you', href: '/ready-made', image: designIdeasImages[2] },
+  { label: 'Colourful charms', sub: 'Bright & playful', alt: 'Passport holder with colourful charms', href: '/charms/colorful', image: designIdeasImages[0] },
+  { label: 'Bronze charms', sub: 'Timeless & elegant', alt: 'Passport holder with bronze charms', href: '/charms/bronze', image: designIdeasImages[1] },
+  { label: 'Flag charms', sub: 'Every place you love', alt: 'Passport holder with country flag charms', href: '/charms/flags', image: designIdeasImages[3] },
+  { label: 'Ready to go', sub: 'Already designed for you', alt: 'Ready-made passport holder with charms', href: '/ready-made', image: designIdeasImages[2] },
 ];
 
 const ShopByCollection = () => (
@@ -18,7 +18,7 @@ const ShopByCollection = () => (
     <SectionHeader
       eyebrow="Find your style"
       title="Shop by collection"
-      linkHref="/charms"
+      linkHref="/charms/colorful"
       linkLabel="Shop all charms"
     />
     <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:-mx-8 md:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -31,7 +31,7 @@ const ShopByCollection = () => (
           <div className="aspect-[4/5] overflow-hidden">
             <img
               src={normalizeImagePath(c.image)}
-              alt={c.label}
+              alt={c.alt}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
               decoding="async"

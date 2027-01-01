@@ -14,7 +14,7 @@ const CharmGridItem = ({ charm, index, onAddToCart, isSelected, onSelect, isSold
       <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-white">
         <img
           src={normalizeImagePath(charm.src)}
-          alt={charm.name}
+          alt={`${charm.name} charm for passport holders`}
           className={`w-full h-full object-contain p-5 transition-transform duration-300 group-hover:scale-105 ${isSoldOut ? 'opacity-40' : ''}`}
           loading={loadingStrategy}
           fetchPriority={fetchPriority}

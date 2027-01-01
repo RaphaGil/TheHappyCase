@@ -8,30 +8,31 @@ const DEFAULT_IMAGE = `${SITE_URL}/assets/logo.webp`;
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Personalised Passport Cases with Charms | The Happy Case',
+    default: 'Personalised Passport Holders with Charms | The Happy Case',
     template: '%s | The Happy Case',
   },
   description:
-    'Design a personalised passport case with charms and your name. Colourful, bronze and flag charms, RFID protection and UK delivery. The perfect travel gift.',
+    'Design a personalised passport holder or cover with charms and your name. Handmade cases from £8, genuine leather from £15. UK and USA delivery.',
   applicationName: 'The Happy Case',
   authors: [{ name: 'The Happy Case' }],
   openGraph: {
     type: 'website',
     siteName: 'The Happy Case',
     locale: 'en_GB',
-    title: 'Personalised Passport Cases with Charms | The Happy Case',
+    title: 'Personalised Passport Holders with Charms | The Happy Case',
     description:
-      'Design a personalised passport case with charms and your name. Colourful, bronze and flag charms, RFID protection and UK delivery.',
+      'Design a personalised passport holder or cover with charms and your name. Handmade cases from £8, genuine leather from £15. UK and USA delivery.',
     images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Personalised passport case with bronze charms and a name' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Personalised Passport Cases with Charms | The Happy Case',
+    title: 'Personalised Passport Holders with Charms | The Happy Case',
     description:
-      'Design a personalised passport case with charms and your name. Colourful, bronze and flag charms, RFID protection and UK delivery.',
+      'Design a personalised passport holder or cover with charms and your name. Handmade cases from £8, genuine leather from £15. UK and USA delivery.',
     images: ['/og-image.jpg'],
   },
-  robots: { index: true, follow: true, 'max-image-preview': 'large' },
+  // Pages are indexable by default; private pages and the 404 page add their own noindex
+  robots: { 'max-image-preview': 'large' },
 };
 
 export default function RootLayout({ children }) {
@@ -76,13 +77,15 @@ export default function RootLayout({ children }) {
               '@graph': [
                 {
                   '@type': 'Organization',
+                  '@id': `${SITE_URL}/#organization`,
                   name: 'The Happy Case',
                   url: SITE_URL,
                   logo: DEFAULT_IMAGE,
                   image: `${SITE_URL}/og-image.jpg`,
                   description:
                     'Personalised passport cases with charms and names, designed by you. Economy, First Class and Business Class cases with colourful, bronze and flag charms.',
-                  areaServed: 'GB',
+                  email: 'thehappycase.shop@gmail.com',
+                  areaServed: ['GB', 'US'],
                   sameAs: [
                     'https://www.etsy.com/shop/TheHappyCaseShop',
                     'https://instagram.com/thehappycase.store',
@@ -92,42 +95,13 @@ export default function RootLayout({ children }) {
                 },
                 {
                   '@type': 'WebSite',
+                  '@id': `${SITE_URL}/#website`,
+                  publisher: { '@id': `${SITE_URL}/#organization` },
                   name: 'The Happy Case',
                   url: SITE_URL,
                   inLanguage: 'en-GB',
                   description:
                     'Design your own personalised passport case with charms, flags and a name.',
-                },
-                {
-                  '@type': 'ItemList',
-                  name: 'Custom Passport Cases',
-                  description:
-                    'Economy, First Class, and Business Class passport holders with personalized charms.',
-                  url: `${SITE_URL}/passport-cases`,
-                  numberOfItems: 3,
-                  itemListElement: [
-                    {
-                      '@type': 'ListItem',
-                      position: 1,
-                      name: 'Economy Passport Case',
-                      url: `${SITE_URL}/passport-cases/economy`,
-                      image: `${SITE_URL}/images/SmartCase/economycaselightpink.webp`,
-                    },
-                    {
-                      '@type': 'ListItem',
-                      position: 2,
-                      name: 'First Class Passport Case',
-                      url: `${SITE_URL}/passport-cases/first-class`,
-                      image: `${SITE_URL}/images/FirstClassCase/firstclasscasebrown.webp`,
-                    },
-                    {
-                      '@type': 'ListItem',
-                      position: 3,
-                      name: 'Business Class Passport Case',
-                      url: `${SITE_URL}/passport-cases/business-class`,
-                      image: `${SITE_URL}/images/BusinessClassCase/businessclasscasegray.webp`,
-                    },
-                  ],
                 },
               ],
             }),

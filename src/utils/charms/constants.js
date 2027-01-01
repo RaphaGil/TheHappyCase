@@ -1,6 +1,6 @@
 // Charm type options
 export const CHARM_TYPES = [
-  { value: 'colorful', label: 'Colorful Charms' },
+  { value: 'colorful', label: 'Colourful Charms' },
   { value: 'bronze', label: 'Bronze Charms' },
   { value: 'flags', label: 'Flags Collection' }
 ];

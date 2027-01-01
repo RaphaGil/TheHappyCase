@@ -36,7 +36,7 @@ const getShippingCost = (items, country, method) => {
 
 const getDeliveryEstimate = (country, method) => {
   if (isUS(country)) return isExpress(method) ? "3-4 business days after dispatch" : "10-15 business days after dispatch";
-  return isExpress(method) ? "1 business day after dispatch" : "3-5 business days";
+  return isExpress(method) ? "1 business day after dispatch" : "3-5 business days after dispatch";
 };
 
 module.exports = {

@@ -20,7 +20,7 @@ const About = () => {
           </h1>
           <div className="w-16 sm:w-20 md:w-24 h-px bg-gray-200 mx-auto mb-4"></div>
           <p className="text-gray-600 max-w-3xl mx-auto mt-4 font-inter">
-            Our story creating custom passport cases with personalized charms. Founded by a travel enthusiast, we design RFID-protected passport holders that combine style, functionality, and personalization.
+            Our story creating custom passport cases with personalised charms. Founded by a travel enthusiast, we design passport holders that combine style, functionality, and personalization.
           </p>
         </div>
 
@@ -38,7 +38,7 @@ const About = () => {
               <section>
                 <h2 className="text-xl font-semibold text-gray-900 mb-4">What We Offer</h2>
                 <p className="text-gray-600 font-normal">
-                  Choose from Economy, First Class, and Business Class passport cases. Personalize with 40+ travel-themed charms, bronze pins, colorful designs, and custom text. All our cases are RFID-protected and water-resistant.
+                  Choose from Economy, First Class, and Business Class passport cases. Personalise with 40+ travel-themed charms, bronze pins, colourful designs, and custom text. Our Economy and First Class cases have RFID protection and are water-resistant.
                 </p>
               </section>
 

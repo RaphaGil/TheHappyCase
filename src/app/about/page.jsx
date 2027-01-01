@@ -2,8 +2,8 @@ import { buildMetadata } from '@/lib/seo';
 import About from '@/component/About';
 
 export const metadata = buildMetadata({
-  title: "About Us",
-  description: 'Meet The Happy Case: personalised passport cases with charms, designed by you and made with love for every journey.',
+  title: "About Us: Handmade Passport Holders",
+  description: 'Meet The Happy Case: personalised passport holders with charms, started by a travel enthusiast, designed by you and handmade with love for every journey.',
   path: '/about',
 });
 

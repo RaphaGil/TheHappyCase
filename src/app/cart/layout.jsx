@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Cart | The Happy Case',
+  title: 'Cart',
   description: 'Review your selected custom passport cases before checkout.',
   robots: {
     index: false,

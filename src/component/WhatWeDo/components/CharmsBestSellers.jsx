@@ -16,7 +16,7 @@ const CharmsBestSellers = () => (
         eyebrow="Customer favourites"
         title="Best selling charms"
         subtitle="The charms our travellers pick again and again."
-        linkHref="/charms"
+        linkHref="/charms/colorful"
         linkLabel="View all charms"
       />
       <ul className="mx-auto flex max-w-[36rem] flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 lg:max-w-[60rem]">
@@ -34,7 +34,7 @@ const CharmsBestSellers = () => (
                 <div className="relative aspect-square bg-white">
                   <img
                     src={normalizeImagePath(charm.src)}
-                    alt={charm.name}
+                    alt={`${charm.name} ${collectionFor(charm.src).toLowerCase()} charm`}
                     className="absolute inset-0 m-auto h-[56%] w-[56%] object-contain transition-transform duration-300 group-hover:scale-110"
                     loading="lazy"
                     decoding="async"

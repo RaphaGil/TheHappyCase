@@ -36,7 +36,7 @@ export const getShippingCost = (items, country = 'GB', method = 'standard') => {
 export const getDeliveryOptions = (items, country) => {
   const options = {
     GB: [
-      { id: 'standard', name: 'Standard delivery', time: 'Arrives in 2–4 days' },
+      { id: 'standard', name: 'Standard delivery', time: 'Arrives in 3–5 business days after dispatch' },
       { id: 'express', name: 'Next business day delivery', time: 'Arrives 1 business day after dispatch' },
     ],
     US: [

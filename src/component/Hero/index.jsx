@@ -12,6 +12,9 @@ import { normalizeImagePath } from '../../utils/imagePath';
 const videoMp4Src = normalizeImagePath('/assets/videos/hero.mp4');
 const videoWebmSrc = normalizeImagePath('/assets/videos/hero.webm');
 const heroFallbackImage = normalizeImagePath('/images/heroimage.png');
+const heroImageMobile = normalizeImagePath('/images/heroimage-mobile.webp');
+// Transparent pixel: larger screens show the video, so they should not download the phone picture
+const EMPTY_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 const heroImageWebP = normalizeImagePath('/images/heroimage.webp');
 const ETSY_SHOP_URL = 'https://www.etsy.com/shop/TheHappyCaseShop';
 
@@ -47,24 +50,22 @@ function Hero() {
     <section className="relative w-full overflow-hidden h-[86vh] min-h-[560px] max-h-[820px] md:h-[78vh]">
       {/* Video / image background (temporarily hidden for speed testing) */}
       <div className="absolute inset-0 w-full h-full">
+        {/* Static hero image on small screens; video only on md+ */}
+        {!HIDE_HOME_IMAGES_FOR_TEST && (
+          <picture className="md:hidden absolute inset-0 block w-full h-full">
+            <source media="(max-width: 767px)" type="image/webp" srcSet={heroImageMobile} />
+            <img
+              src={EMPTY_IMAGE}
+              alt="Personalised passport holders with charms from The Happy Case"
+              className="w-full h-full object-cover object-center"
+              width={1080}
+              height={1080}
+              fetchPriority="high"
+            />
+          </picture>
+        )}
         {!HIDE_HOME_IMAGES_FOR_TEST && mounted && (
           <>
-            {/* Static hero image on small screens; video only on md+ */}
-            <picture className="md:hidden absolute inset-0 block w-full h-full">
-              <source
-                type="image/webp"
-                srcSet={heroImageWebP}
-                sizes="(max-width: 768px) 100vw"
-              />
-              <img
-                src={heroFallbackImage}
-                alt="Custom passport cases with charms from The Happy Case"
-                className="w-full h-full object-cover object-center"
-                width={1600}
-                height={900}
-                fetchPriority="high"
-              />
-            </picture>
             {/* Video on md and up; fallback image if video errors */}
             <div className="hidden md:block absolute inset-0 w-full h-full">
               {!videoError ? (
@@ -140,7 +141,7 @@ function Hero() {
               </svg>
             </button>
             <Link
-              href="/passport-cases"
+              href="/passport-cases/economy"
               className="btn-happy btn-ghost font-inter"
             >
               Shop passport cases

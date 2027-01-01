@@ -68,7 +68,7 @@ force = true
 
 [[redirects]]
 from = "/PassportCases"
-to = "/passport-cases"
+to = "/passport-cases/economy"
 status = 301
 force = true
 
@@ -92,7 +92,7 @@ force = true
 
 [[redirects]]
 from = "/Charms"
-to = "/charms"
+to = "/charms/colorful"
 status = 301
 force = true
 
@@ -129,19 +129,19 @@ force = true
 
 [[redirects]]
 from = "/ColorfulCharms"
-to = "/colorful-charms"
+to = "/charms/colorful"
 status = 301
 force = true
 
 [[redirects]]
 from = "/BronzeCharms"
-to = "/bronze-charms"
+to = "/charms/bronze"
 status = 301
 force = true
 
 [[redirects]]
 from = "/Flags"
-to = "/flags"
+to = "/charms/flags"
 status = 301
 force = true
 
@@ -153,13 +153,13 @@ force = true
 
 [[redirects]]
 from = "/Privacy-policy"
-to = "/privacy-policy"
+to = "/privacypolicy"
 status = 301
 force = true
 
 [[redirects]]
 from = "/Refund-policy"
-to = "/refund-policy"
+to = "/returns"
 status = 301
 force = true
 
@@ -171,6 +171,67 @@ force = true
 
 [[redirects]]
 from = "/Returns"
+to = "/returns"
+status = 301
+force = true
+
+# Duplicate and old addresses: send each one straight to its main page
+[[redirects]]
+from = "/passport-cases"
+to = "/passport-cases/economy"
+status = 301
+force = true
+
+[[redirects]]
+from = "/charms"
+to = "/charms/colorful"
+status = 301
+force = true
+
+[[redirects]]
+from = "/colorfulcharms"
+to = "/charms/colorful"
+status = 301
+force = true
+
+[[redirects]]
+from = "/colorful-charms"
+to = "/charms/colorful"
+status = 301
+force = true
+
+[[redirects]]
+from = "/bronzecharms"
+to = "/charms/bronze"
+status = 301
+force = true
+
+[[redirects]]
+from = "/bronze-charms"
+to = "/charms/bronze"
+status = 301
+force = true
+
+[[redirects]]
+from = "/flags"
+to = "/charms/flags"
+status = 301
+force = true
+
+[[redirects]]
+from = "/privacy-policy"
+to = "/privacypolicy"
+status = 301
+force = true
+
+[[redirects]]
+from = "/refund-policy"
+to = "/returns"
+status = 301
+force = true
+
+[[redirects]]
+from = "/refundpolicy"
 to = "/returns"
 status = 301
 force = true

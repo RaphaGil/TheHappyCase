@@ -3,7 +3,7 @@ import Dashboard from '@/component/Dashboard/DashboardPage';
 import AirplaneLoading from '@/component/Shared/AirplaneLoading';
 
 export const metadata = {
-  title: 'Dashboard | The Happy Case',
+  title: 'Dashboard',
   description: 'Admin dashboard for The Happy Case. Manage inventory and orders.',
   robots: {
     index: false,

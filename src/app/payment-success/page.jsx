@@ -3,7 +3,7 @@ import PaymentSuccess from '@/component/Payment-Sucess';
 import AirplaneLoading from '@/component/Shared/AirplaneLoading';
 
 export const metadata = {
-  title: 'Payment Successful | The Happy Case',
+  title: 'Payment Successful',
   description: 'Order confirmation and next steps for your The Happy Case purchase.',
   robots: {
     index: false,

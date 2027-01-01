@@ -10,8 +10,8 @@ const Icon = ({ children }) => (
 
 const ITEMS = [
   {
-    title: 'UK delivery in 2–4 days',
-    text: 'USA delivery in 10–15 business days',
+    title: 'UK delivery in 3–5 business days',
+    text: 'USA in 10–15 business days. Times are after dispatch',
     icon: (
       <>
         <path d="M3 7h11v9H3z" />

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import AirplaneLoading from '@/component/Shared/AirplaneLoading';
+import CreateYoursHeader from './CreateYoursHeader';
 
 /**
  * Full-page loading state for the Create Yours page.
@@ -10,12 +11,8 @@ import AirplaneLoading from '@/component/Shared/AirplaneLoading';
 export default function CreateYoursLoading() {
   return (
     <div className="min-h-screen bg-white flex flex-col overflow-hidden">
-      {/* Header skeleton - matches CreateYoursHeader */}
-      <div className="flex-shrink-0 pt-4 pb-2 px-4 text-center">
-        <div className="h-8 w-48 bg-gray-100 rounded mx-auto animate-pulse" aria-hidden />
-        <div className="h-px w-20 bg-gray-100 mx-auto mt-4 mb-2" aria-hidden />
-        <div className="h-4 w-72 max-w-full bg-gray-50 rounded mx-auto hidden md:block" aria-hidden />
-      </div>
+      {/* Real heading, so it is readable before the designer loads */}
+      <CreateYoursHeader />
 
       {/* Main content skeleton: canvas (left) + options (right) */}
       <div className="flex-1 flex flex-col md:flex-row min-h-0 gap-4 md:gap-6 px-4 md:px-6 max-w-7xl w-full mx-auto">

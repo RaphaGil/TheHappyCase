@@ -3,7 +3,7 @@ import Checkout from '@/component/Checkout';
 import AirplaneLoading from '@/component/Shared/AirplaneLoading';
 
 export const metadata = {
-  title: 'Checkout | The Happy Case',
+  title: 'Checkout',
   description: 'Secure checkout for your custom passport case order at The Happy Case.',
   robots: {
     index: false,

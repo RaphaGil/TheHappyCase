@@ -14,6 +14,7 @@ import CharmsBestSellers from '../../component/WhatWeDo/components/CharmsBestSel
 import Reviews from '../../component/Review';
 import { usePassportCases } from '../../hooks/passportcases/usePassportCases';
 import { getCaseDisplayName, getColorName } from '../../utils/passportcases/helpers';
+import { CASE_PAGE_NAMES } from '../../data/seoPages';
 
 const PassportCases = () => {
   const {
@@ -42,14 +43,14 @@ const PassportCases = () => {
     return <LoadingState />;
   }
 
+  const pageName = CASE_PAGE_NAMES[selectedCaseType];
+  const colorName = getColorName(selectedCase.colors?.find((c) => c.color === selectedColor)?.image);
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Same header band as the other shop pages; the product name stays as the page's h1 below */}
       <PageHeader
-        title="Passport Cases"
-        headingAs="p"
-        crumbs={[{ href: '/', label: 'Home' }, { href: '/passport-cases', label: 'Passport cases' }]}
+        title={pageName}
+        crumbs={[{ href: '/', label: 'Home' }, { href: '/passport-cases/economy', label: pageName }]}
         subtitle="Handmade passport cases you can personalise with charms and a name. Pick a style and colour to get started."
       />
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 pb-14 md:py-10 md:pb-20">
@@ -78,7 +79,7 @@ const PassportCases = () => {
               currentImage={currentImage}
               detailImages={detailImages}
               selectedDetailImage={selectedDetailImage}
-              selectedCase={selectedCase}
+              photoName={colorName ? `${pageName} in ${colorName}` : pageName}
               isSelectedColorSoldOut={isSelectedColorSoldOut}
               onDetailImageClick={handleDetailImageClick}
             />
@@ -88,12 +89,6 @@ const PassportCases = () => {
           </div>
 
           <div className="rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgba(48,39,159,0.08)] ring-1 ring-[#30279f]/10 sm:p-7 md:sticky md:top-24">
-            {/* Visually hidden: the style control shows the case name and the price is on Add to Cart,
-                but search engines and screen readers still need the page heading */}
-            <h1 className="sr-only">
-              {getCaseDisplayName(selectedCaseType)} Passport Case
-            </h1>
-
             <div className="hidden md:block">
               <StyleSelector
                 cases={productsWithQuantities.cases}

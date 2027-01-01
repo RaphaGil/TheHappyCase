@@ -8,12 +8,13 @@ const links = [
   { href: '/', label: 'Home' },
   { href: '/custom-passport', label: 'Create Yours' },
   { href: '/ready-made', label: 'Ready to Go' },
-  { href: '/passport-cases', label: 'Passport Cases' },
-  { href: '/charms', label: 'Charms' },
+  { href: '/passport-cases/economy', section: '/passport-cases', label: 'Passport Cases' },
+  { href: '/charms/colorful', section: '/charms', label: 'Charms' },
 ];
 
-const isActive = (pathname, href) =>
-  href === '/' ? pathname === '/' : pathname === href || pathname?.startsWith(`${href}/`);
+// `section` keeps the link highlighted on every page of that section
+const isActive = (pathname, { href, section = href }) =>
+  href === '/' ? pathname === '/' : pathname === section || pathname?.startsWith(`${section}/`);
 
 const NavigationLinks = ({ isMobile = false, onLinkClick }) => {
   const pathname = usePathname();
@@ -22,7 +23,7 @@ const NavigationLinks = ({ isMobile = false, onLinkClick }) => {
     return (
       <ul className="flex flex-col space-y-1 font-inter">
         {links.map((link) => {
-          const active = isActive(pathname, link.href);
+          const active = isActive(pathname, link);
           return (
             <li key={link.href}>
               <Link
@@ -47,7 +48,7 @@ const NavigationLinks = ({ isMobile = false, onLinkClick }) => {
   return (
     <ul className="hidden lg:flex lg:items-center lg:gap-1 flex-1 justify-center font-inter">
       {links.map((link) => {
-        const active = isActive(pathname, link.href);
+        const active = isActive(pathname, link);
         return (
           <li key={link.href}>
             <Link

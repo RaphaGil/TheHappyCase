@@ -60,7 +60,7 @@ const CartDrawerFooter = ({ totalPrice, formatPrice, cartLength, onClose }) => {
         <dl id="basket-delivery-info" className="mt-3 space-y-3 rounded-2xl bg-[#eef0ff] px-4 py-3 text-sm text-gray-800 font-inter">
           <div>
             <dt className="font-semibold text-[#30279f]">United Kingdom</dt>
-            <dd>£{UK_DELIVERY_GBP} per order, arrives in 2–4 days</dd>
+            <dd>£{UK_DELIVERY_GBP} per order, arrives in 3–5 business days after dispatch</dd>
             <dd>£{UK_EXPRESS_DELIVERY_GBP.toFixed(2)} for next business day delivery, arrives 1 business day after dispatch</dd>
           </div>
           <div>

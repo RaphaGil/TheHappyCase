@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useScrollAnimation } from '../../../hooks/useScrollAnimation';
 import { normalizeImagePath } from '../../../utils/imagePath';
@@ -22,11 +22,6 @@ const CaseOptionsSection = () => {
   const [sectionRef] = useScrollAnimation({ threshold: 0.1 });
   const cases = Products?.cases ?? [];
   const [selectedColorByCase, setSelectedColorByCase] = useState({});
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const handleColorDotClick = useCallback((caseType, index, e) => {
     e.preventDefault();
@@ -41,7 +36,7 @@ const CaseOptionsSection = () => {
         eyebrow="Our cases"
         title="Discover our cases"
         subtitle="Choose the style that fits your journey."
-        linkHref="/passport-cases"
+        linkHref="/passport-cases/economy"
         linkLabel="Shop all cases"
       />
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 md:gap-8 w-full">
@@ -80,12 +75,12 @@ const CaseOptionsSection = () => {
                     )}
                   </span>
                 )}
-                {!HIDE_HOME_IMAGES_FOR_TEST && mounted && displayImage && (
+                {!HIDE_HOME_IMAGES_FOR_TEST && displayImage && (
                   <img
                     key={displayImage}
                     src={normalizeImagePath(displayImage)}
                     className="w-full h-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
-                    alt={getColorName(displayImage) ? `${displayName} in ${getColorName(displayImage)}` : displayName}
+                    alt={getColorName(displayImage) ? `${displayName} passport holder in ${getColorName(displayImage)}` : `${displayName} passport holder`}
                     loading="lazy"
                     decoding="async"
                     width="400"

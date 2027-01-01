@@ -59,8 +59,8 @@ const SpecificationsDropdown = ({
             <ChevronIcon isOpen={cardOpen} />
           </span>
         </button>
-        {cardOpen && (
-          <dl id="case-details-list" className="flex flex-col px-5 pb-4 sm:px-6">
+        {/* Always in the page (just hidden when closed) so search engines can read the details */}
+          <dl id="case-details-list" className={`${cardOpen ? 'flex' : 'hidden'} flex-col px-5 pb-4 sm:px-6`}>
             {rows.map(([label, value]) => (
               <div key={label} className="flex items-start justify-between gap-6 border-t border-[#30279f]/10 py-2">
                 <dt className="text-xs text-gray-600 font-inter">{label}</dt>
@@ -68,7 +68,6 @@ const SpecificationsDropdown = ({
               </div>
             ))}
           </dl>
-        )}
       </section>
     );
   }

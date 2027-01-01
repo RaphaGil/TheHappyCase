@@ -17,7 +17,7 @@ const EmptyCart = ({ onClose }) => (
     </p>
     <div className="mt-6 flex w-full max-w-xs flex-col gap-3">
       <Link href="/custom-passport" onClick={onClose} className="btn-happy w-full font-inter">Design yours</Link>
-      <Link href="/charms" onClick={onClose} className="btn-happy btn-soft w-full font-inter">Browse charms</Link>
+      <Link href="/charms/colorful" onClick={onClose} className="btn-happy btn-soft w-full font-inter">Browse charms</Link>
     </div>
   </div>
 );

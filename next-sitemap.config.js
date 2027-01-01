@@ -5,7 +5,8 @@
  */
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://thehappycase.store';
 
-// Pages that should never be indexed (transactional, account or admin pages)
+// Pages that should never be indexed (transactional, account or admin pages).
+// They carry a noindex tag. Do not block them in robots.txt: Google must open a page to see that tag.
 const PRIVATE_PATHS = [
   '/cart',
   '/checkout',
@@ -14,7 +15,6 @@ const PRIVATE_PATHS = [
   '/my-orders',
   '/authentication',
   '/dashboard',
-  '/AddText',
 ];
 
 // Redirect-only or duplicate pages: kept out of the sitemap so Google indexes the main URL
@@ -69,7 +69,7 @@ export default {
   generateIndexSitemap: false,
   exclude: NOT_IN_SITEMAP,
   robotsTxtOptions: {
-    policies: [{ userAgent: '*', allow: '/', disallow: PRIVATE_PATHS }],
+    policies: [{ userAgent: '*', allow: '/' }],
   },
   transform: async (config, path) => {
     // Next exports some folders with their original casing; always publish lowercase URLs
@@ -79,7 +79,6 @@ export default {
       loc,
       changefreq,
       priority: PRIORITY[loc] ?? 0.5,
-      lastmod: new Date().toISOString(),
       images: (PAGE_IMAGES[loc] || []).map((url) => ({ loc: new URL(url) })),
     };
   },

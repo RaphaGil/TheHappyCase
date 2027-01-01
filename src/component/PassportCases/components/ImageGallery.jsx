@@ -5,7 +5,7 @@ const ImageGallery = ({
   currentImage, 
   detailImages, 
   selectedDetailImage, 
-  selectedCase,
+  photoName,
   isSelectedColorSoldOut,
   onDetailImageClick 
 }) => {
@@ -18,7 +18,7 @@ const ImageGallery = ({
         >
           <img
             src={normalizeImagePath(currentImage)}
-            alt={`${selectedCase.name} - View`}
+            alt={photoName}
             className={`h-full w-full object-contain transition-opacity duration-200 drop-shadow-xl ${isSelectedColorSoldOut() ? 'pointer-events-none cursor-not-allowed' : ''}`}
             loading="eager"
             fetchPriority="high"
@@ -66,7 +66,7 @@ const ImageGallery = ({
             >
               <img
                 src={normalizeImagePath(image)}
-                alt={`${selectedCase.name} - Detail ${index + 1}`}
+                alt={`${photoName}, photo ${index + 1}`}
                 className="w-full h-full object-contain"
                 loading="lazy"
                 fetchPriority="low"

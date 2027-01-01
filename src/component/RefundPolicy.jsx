@@ -62,8 +62,7 @@ const RefundPolicy = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                {openSections.customised && (
-                  <div className="p-6 bg-white border-t border-gray-200">
+                <div className={`${openSections.customised ? 'block' : 'hidden'} p-6 bg-white border-t border-gray-200`}>
                     <p className="text-gray-700 leading-relaxed mb-4 font-inter">
                       Customised or made-to-order products cannot be returned or cancelled once the order is placed.
                     </p>
@@ -84,8 +83,7 @@ const RefundPolicy = () => {
                         <li>Minor variations in finish due to the handcrafted process</li>
                       </ul>
                     </div>
-                  </div>
-                )}
+                </div>
               </div>
 
               {/* Section 2: Non-Customised Products */}
@@ -108,8 +106,7 @@ const RefundPolicy = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                {openSections.nonCustomised && (
-                  <div className="p-6 bg-white border-t border-gray-200">
+                <div className={`${openSections.nonCustomised ? 'block' : 'hidden'} p-6 bg-white border-t border-gray-200`}>
                     <p className="text-gray-700 leading-relaxed mb-4 font-inter">
                       You have the legal right to cancel within 14 days of receiving your order.
                     </p>
@@ -129,8 +126,7 @@ const RefundPolicy = () => {
                         <li>Faulty items must be reported within 30 days</li>
                       </ul>
                     </div>
-                  </div>
-                )}
+                </div>
               </div>
 
               {/* Section 3: How to Return or Exchange */}
@@ -153,8 +149,7 @@ const RefundPolicy = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                {openSections.howToReturn && (
-                  <div className="p-6 bg-white border-t border-gray-200">
+                <div className={`${openSections.howToReturn ? 'block' : 'hidden'} p-6 bg-white border-t border-gray-200`}>
                     <div className="space-y-4">
                       <div>
                         <p className="text-gray-700 leading-relaxed mb-3 font-inter">
@@ -186,8 +181,7 @@ const RefundPolicy = () => {
                         <strong>Return shipping:</strong> We will provide instructions or a postage label. Send items within 14 days of approval.
                       </p>
                     </div>
-                  </div>
-                )}
+                </div>
               </div>
 
               {/* Section 4: Refunds */}
@@ -210,8 +204,7 @@ const RefundPolicy = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                {openSections.refunds && (
-                  <div className="p-6 bg-white border-t border-gray-200">
+                <div className={`${openSections.refunds ? 'block' : 'hidden'} p-6 bg-white border-t border-gray-200`}>
                     <div className="space-y-4">
                       <p className="text-gray-700 leading-relaxed font-inter">
                         Refunds issued after approval and inspection of the returned item.
@@ -234,8 +227,7 @@ const RefundPolicy = () => {
                         Postage costs refunded only if the item was faulty or sent incorrectly.
                       </p>
                     </div>
-                  </div>
-                )}
+                </div>
               </div>
 
               {/* Section 5: Items Not Eligible */}
@@ -258,8 +250,7 @@ const RefundPolicy = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                {openSections.notEligible && (
-                  <div className="p-6 bg-white border-t border-gray-200">
+                <div className={`${openSections.notEligible ? 'block' : 'hidden'} p-6 bg-white border-t border-gray-200`}>
                     <p className="text-gray-700 leading-relaxed mb-3 font-inter">
                       Returns or exchanges are not accepted for:
                     </p>
@@ -270,8 +261,7 @@ const RefundPolicy = () => {
                       <li>Change of mind for customised products</li>
                       <li>Errors in customer-provided personalisation details</li>
                     </ul>
-                  </div>
-                )}
+                </div>
               </div>
 
               {/* UK Legal Notes */}

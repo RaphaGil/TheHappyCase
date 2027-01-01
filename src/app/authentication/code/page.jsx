@@ -3,7 +3,7 @@ import Login from '@/component/LoginPage';
 import AirplaneLoading from '@/component/Shared/AirplaneLoading';
 
 export const metadata = {
-  title: 'Verify Login Code | The Happy Case',
+  title: 'Verify Login Code',
   description: 'Enter your verification code to securely access your The Happy Case account.',
   robots: {
     index: false,

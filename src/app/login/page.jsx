@@ -3,7 +3,7 @@ import Login from '@/component/LoginPage';
 import AirplaneLoading from '@/component/Shared/AirplaneLoading';
 
 export const metadata = {
-  title: 'Login | The Happy Case',
+  title: 'Login',
   description: 'Sign in to your The Happy Case account to access orders and account details.',
   robots: {
     index: false,

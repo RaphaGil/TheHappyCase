@@ -21,9 +21,9 @@ const CreateYoursHeader = ({ isMobile = false, onClose }) => {
           </ol>
         </nav>
 
-        <h1 className="text-h2 pr-12 text-[#30279f] md:pr-0">Create yours</h1>
+        <h1 className="text-h2 pr-12 text-[#30279f] md:pr-0">Design your own passport holder</h1>
         <p className="mt-1 hidden text-sm text-gray-600 font-inter md:block">
-          Design your perfect passport case: pick a case, add charms and finish it with a name.
+          Pick a passport case, add your favourite charms and finish it with a name. Handmade just for you.
         </p>
       </div>
 

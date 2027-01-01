@@ -71,7 +71,7 @@ const GlobeIcon = () => (
 const { average, count } = etsyReviews.summary;
 
 const BANNER_MESSAGES = [
-  { id: 'uk', icon: <TruckIcon />, label: 'UK delivery in 2–4 days' },
+  { id: 'uk', icon: <TruckIcon />, label: 'UK delivery in 3–5 business days after dispatch', short: 'UK delivery in 3–5 business days' },
   {
     id: 'usa',
     icon: <TruckIcon />,

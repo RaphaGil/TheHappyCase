@@ -7,7 +7,7 @@ const FAQ_ITEMS = [
   {
     id: 'products',
     question: 'What products does The Happy Case offer?',
-    answer: 'We offer custom passport cases in three styles: Economy (slim and lightweight), First Class (extra space for stamps and visas), and Business Class (premium luxury design). Firts and Business class cases are RFID-protected, water-resistant. All cases can be personalized with charms, flags and custom text. We also have travel-themed charms in bronze and colorful designs to go with your case.',
+    answer: 'We offer custom passport cases in three styles: Economy (slim and lightweight), First Class (extra space for stamps and visas), and Business Class (premium luxury design). Economy and First Class cases have RFID protection and are water-resistant. All cases can be personalised with charms, flags and custom text. We also have travel-themed charms in bronze and colourful designs to go with your case.',
   },
   // {
   //   id: 'separately',
@@ -21,13 +21,13 @@ const FAQ_ITEMS = [
   },
   {
     id: 'customization',
-    question: 'How does customization work?',
-    answer: 'Use our Create Yours designer to build your passport case. Choose your case style and color from our collection (bronze, colorful, or flags), and add custom text (name, initials, or a short phrase). Preview your design before adding to cart. Customised products are made to order and cannot be returned unless faulty.',
+    question: 'How do I personalise a passport holder?',
+    answer: 'Use our Create Yours designer to build your passport case. Choose your case style and colour, add charms from our collections (bronze, colourful or flags), and add custom text (name, initials, or a short phrase). Preview your design before adding to cart. Customised products are made to order and cannot be returned unless faulty.',
   },
   {
     id: 'shipping',
     question: 'How long does shipping take?',
-    answer: 'Processing time is typically 3–5 business days. Delivery times vary by destination: UK orders usually arrive within 5–7 business days, or 1 business day after dispatch if you choose next business day delivery (£7.30), and USA orders within 10–15 business days after dispatch, or 3–4 with express delivery. You\'ll receive tracking information once your order ships. See our Shipping page for full details.',
+    answer: 'We dispatch orders within 2–3 business days. Delivery times vary by destination: UK orders usually arrive within 3–5 business days after dispatch, or 1 business day after dispatch if you choose next business day delivery (£7.30), and USA orders within 10–15 business days after dispatch, or 3–4 with express delivery. You\'ll receive tracking information once your order ships. See our Shipping page for full details.',
   },
   {
     id: 'usa-delivery',
@@ -52,7 +52,7 @@ const FAQ_ITEMS = [
   {
     id: 'leather',
     question: 'Is the passport holder made of real leather?',
-    answer: 'Yes, the Business and First Class are made by genuine leather.Economy class is made by PU leather',
+    answer: 'Yes, our Business Class and First Class cases are made of genuine leather. The Economy Class case is made of PU leather.',
   },
   {
     id: 'care',
@@ -143,11 +143,10 @@ const FAQ = () => {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
-                  {openId === item.id && (
-                    <div className="p-6 bg-white border-t border-gray-200">
-                      <p className="text-gray-700 leading-relaxed font-inter">{item.answer}</p>
-                    </div>
-                  )}
+                  {/* Always in the page (just hidden when closed) so search engines can read the answer */}
+                  <div className={`${openId === item.id ? 'block' : 'hidden'} p-6 bg-white border-t border-gray-200`}>
+                    <p className="text-gray-700 leading-relaxed font-inter">{item.answer}</p>
+                  </div>
                 </div>
               ))}
             </div>
