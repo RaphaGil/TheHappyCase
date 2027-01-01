@@ -138,6 +138,7 @@ export default function CustomPassportCasePage() {
       <PageStory
         title="A personalised gift for someone who loves to travel"
         links={[
+          { href: '/gifts-for-travellers', label: 'Gifts for travellers' },
           { href: '/charms/colorful', label: 'Colourful charms' },
           { href: '/charms/bronze', label: 'Bronze charms' },
           { href: '/charms/flags', label: 'Country flag charms' },
@@ -145,8 +146,8 @@ export default function CustomPassportCasePage() {
         ]}
       >
         <p>
-          Some people call it a passport holder, others a passport cover or a passport wallet. Whatever you call it, yours
-          can tell your own story: the flags of places you have been, a plane for the next trip, or the name of the person
+          Some people call it a personalised passport holder, others a passport cover with charms or a passport wallet.
+          Whatever you call it, yours can tell your own story: the flags of places you have been, a plane for the next trip, or the name of the person
           you are giving it to.
         </p>
         <p>

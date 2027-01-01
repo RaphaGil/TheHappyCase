@@ -63,8 +63,9 @@ export default function ReadyMadePage() {
         </div>
       </div>
       <PageStory
-        title="Handmade gifts for travellers"
+        title="An easy gift, already designed"
         links={[
+          { href: '/gifts-for-travellers', label: 'Gifts for travellers' },
           { href: '/custom-passport-case', label: 'Custom passport cases' },
           { href: '/passport-cases/economy', label: 'Economy passport holder' },
           { href: '/passport-cases/first-class', label: 'First Class leather holder' },

@@ -18,7 +18,7 @@ const BANNERS = [
     title: 'The perfect gift',
     text: 'For birthdays, honeymoons, graduations and every adventure in between.',
     cta: 'Find gift ideas',
-    href: '/ready-made',
+    href: '/gifts-for-travellers',
     image: designIdeasImages[4],
     variant: 'btn-happy btn-sunny',
   },

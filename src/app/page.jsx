@@ -64,7 +64,8 @@ export default function HomePage() {
           charms on by hand and send it to you in the UK or the USA.
         </p>
         <p>
-          Looking for a gift for someone who loves to travel? Our{' '}
+          Looking for{' '}
+          <Link href="/gifts-for-travellers" className={linkClass}>gifts for travellers</Link>? Our{' '}
           <Link href="/ready-made" className={linkClass}>ready-made passport holders</Link> come with the charms already
           chosen, for birthdays, honeymoons, graduations and every adventure in between.
         </p>
