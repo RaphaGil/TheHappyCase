@@ -1,4 +1,5 @@
 import React from 'react';
+import { UK_EXPRESS_DELIVERY_GBP } from '@/utils/shipping';
 
 // Inline SVGs - avoid FontAwesome flash on page load
 const TruckIcon = () => (
@@ -51,7 +52,7 @@ const ProductInfo = ({ specifications, plain = false }) => {
       )}
       <li className="flex items-center gap-3">
         <TruckIcon />
-        <span><span className="font-semibold">UK delivery £3</span>, arrives in 3–5 business days after dispatch, or 1 business day for £7.30</span>
+        <span><span className="font-semibold">UK delivery £3</span>, arrives in 3–5 business days after dispatch, or 1 business day for £{UK_EXPRESS_DELIVERY_GBP.toFixed(2)}</span>
       </li>
       <li className="flex items-center gap-3">
         <TruckIcon />

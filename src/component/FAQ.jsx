@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { UK_EXPRESS_DELIVERY_GBP } from '@/utils/shipping';
 
 const FAQ_ITEMS = [
   {
@@ -27,7 +28,7 @@ const FAQ_ITEMS = [
   {
     id: 'shipping',
     question: 'How long does shipping take?',
-    answer: 'We dispatch orders within 2–3 business days. Delivery times vary by destination: UK orders usually arrive within 3–5 business days after dispatch, or 1 business day after dispatch if you choose next business day delivery (£7.30), and USA orders within 10–15 business days after dispatch, or 3–4 with express delivery. You\'ll receive tracking information once your order ships. See our Shipping page for full details.',
+    answer: 'We dispatch orders within 2–3 business days. Delivery times vary by destination: UK orders usually arrive within 3–5 business days after dispatch, or 1 business day after dispatch if you choose next business day delivery (£' + UK_EXPRESS_DELIVERY_GBP.toFixed(2) + '), and USA orders within 10–15 business days after dispatch, or 3–4 with express delivery. You\'ll receive tracking information once your order ships. See our Shipping page for full details.',
   },
   {
     id: 'usa-delivery',

@@ -29,7 +29,7 @@ const getDeliveryName = (country, method) => {
 
 const getShippingCost = (items, country, method) => {
   if (!Array.isArray(items) || items.length === 0) return 0;
-  if (!isUS(country)) return isExpress(method) ? 7.3 : 3;
+  if (!isUS(country)) return isExpress(method) ? 3.9 : 3;
   if (isExpress(method)) return 38; // per order, however many cases
   return countCases(items) > 1 ? 25 : 14;
 };

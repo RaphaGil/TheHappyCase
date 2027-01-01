@@ -1,6 +1,6 @@
 // Delivery fees in GBP. Keep in sync with netlify/functions/utils/shipping.cjs
 export const UK_DELIVERY_GBP = 3;
-export const UK_EXPRESS_DELIVERY_GBP = 7.3;
+export const UK_EXPRESS_DELIVERY_GBP = 3.9;
 export const US_DELIVERY_ONE_CASE_GBP = 14;
 export const US_DELIVERY_MORE_CASES_GBP = 25;
 export const US_EXPRESS_DELIVERY_GBP = 38; // per order, however many cases
